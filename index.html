@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calvine Computers</title>
+  <meta name="description" content="Remote computer help from a workshop in Lake of the Woods, California. Virus cleanup, slow computers, websites, PC repair, phone screens, Xbox and PlayStation, Starlink, Wi-Fi, and cameras. House calls for repairs, delivery, and installs.">
+  <meta name="theme-color" content="#1d322d">
+  <meta property="og:title" content="Calvine Computers">
+  <meta property="og:description" content="Computer repair and tech help for the Mountain Communities, from a workshop in Lake of the Woods, CA.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d322d'/%3E%3Cpath fill='%23f3eee6' d='M0 23l7-9 6 6 8-11 11 9v7a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z'/%3E%3Cpath fill='%23e9b949' d='M21 9l3 2.4-3 .9-2.2-1.4z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+  <style>
+    :root {
+      --paper: #f3eee6;
+      --card: #fbf8f3;
+      --ink: #2a241e;
+      --muted: #51483e;
+      --line: #e0d5c8;
+      --leader: #cbbba8;
+      --spruce: #1d322d;
+      --spruce-2: #243c36;
+      --spruce-ink: #f3eee6;
+      --sand: #e8ddcf;
+      --copper: #8a5634;
+      --sign: #0d5c3f;
+      --sign-ink: #ffffff;
+      --gold: #e9b949;
+      --gold-ink: #2a1f00;
+      --shadow: 0 1px 2px rgba(42,36,30,.06), 0 18px 40px -22px rgba(42,36,30,.38);
+      --serif: "Source Serif 4", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #141815; --card: #1b201c; --ink: #ece6dc; --muted: #c2b8ab; --line: #2c332e; --leader: #4a514b;
+        --spruce: #0e1a17; --spruce-2: #13221e; --sand: #ddd1c1; --copper: #d9a27a;
+        --sign: #0f6646; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -22px rgba(0,0,0,.8);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --paper: #141815; --card: #1b201c; --ink: #ece6dc; --muted: #c2b8ab; --line: #2c332e; --leader: #4a514b;
+      --spruce: #0e1a17; --spruce-2: #13221e; --sand: #ddd1c1; --copper: #d9a27a;
+      --sign: #0f6646; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -22px rgba(0,0,0,.8);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.125rem;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    ::selection { background: var(--gold); color: var(--gold-ink); }
+    a { color: var(--copper); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); line-height: 1.02; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+    h3 { font-size: 1.35rem; }
+    p { text-wrap: pretty; }
+
+    .wrap {
+      width: min(1120px, 100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));
+      margin-inline: auto;
+    }
+    .label {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+    section[id] { scroll-margin-top: 76px; }
+    .skip { position: absolute; left: 12px; top: -60px; background: var(--card); color: var(--ink); padding: 10px 14px; z-index: 50; border-radius: 4px; }
+    .skip:focus { top: calc(12px + env(safe-area-inset-top)); }
+
+    /* ---------- Header ---------- */
+    .top {
+      position: fixed; inset: 0 0 auto; z-index: 20;
+      padding-top: env(safe-area-inset-top);
+      color: var(--spruce-ink);
+      transition: background-color .3s ease, box-shadow .3s ease;
+    }
+    .top.solid {
+      background: color-mix(in srgb, var(--spruce) 88%, transparent);
+      backdrop-filter: blur(14px) saturate(1.3);
+      -webkit-backdrop-filter: blur(14px) saturate(1.3);
+      box-shadow: 0 1px 0 rgba(243,238,230,.08);
+    }
+    .bar { display: flex; align-items: center; gap: 12px 28px; padding-block: 14px; }
+    .logo { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--spruce-ink); text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 1.28rem; letter-spacing: -.02em; }
+    .logo svg { width: 30px; height: 30px; flex: none; }
+    .top nav { display: flex; gap: 24px; font-size: 1rem; }
+    .top nav a { color: var(--sand); text-decoration: none; position: relative; }
+    .top nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .top nav a:hover { color: var(--spruce-ink); }
+    .top nav a:hover::after, .top nav a[aria-current]::after { transform: scaleX(1); }
+    .top nav a[aria-current] { color: var(--spruce-ink); }
+    @media (max-width: 880px) { .top nav { display: none; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 20px; border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-family: var(--sans); font-weight: 700; font-size: 1.05rem; line-height: 1;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: transform .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-gold { background: var(--gold); color: var(--gold-ink); box-shadow: 0 8px 24px -10px rgba(233,185,73,.7); }
+    .btn-gold:hover { background: #f2c75b; }
+    .btn-line { color: var(--spruce-ink); border-color: rgba(243,238,230,.4); background: rgba(243,238,230,.04); }
+    .btn-line:hover { border-color: var(--spruce-ink); background: rgba(243,238,230,.1); }
+    .btn-sm { min-height: 40px; padding: 0 16px; font-size: .98rem; }
+    .btn-ink { background: var(--spruce-2); color: var(--spruce-ink); }
+    .btn-ghost { color: var(--ink); border-color: var(--line); background: var(--card); }
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      --sky-top: #0f1d22; --sky-bot: #2a4640; --far: #2b4a44; --mid: #213a35; --near-tree: #182b27; --glow: rgba(233,185,73,0);
+      position: relative; overflow: hidden; isolation: isolate;
+      color: var(--spruce-ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 78%);
+      transition: background .8s ease;
+    }
+    .hero[data-sky="dawn"]  { --sky-top: #273449; --sky-bot: #9b6a5a; --far: #4e5560; --mid: #36403f; --near-tree: #22302c; --glow: rgba(244,170,120,.45); }
+    .hero[data-sky="day"]   { --sky-top: #24505a; --sky-bot: #5f8a86; --far: #3f6862; --mid: #2d4e48; --near-tree: #1d3530; --glow: rgba(255,240,200,.18); }
+    .hero[data-sky="dusk"]  { --sky-top: #1f2840; --sky-bot: #8c5a4d; --far: #47465a; --mid: #2f3a3d; --near-tree: #1d2a28; --glow: rgba(233,150,90,.5); }
+    .hero[data-sky="night"] { --sky-top: #0b151b; --sky-bot: #1f3833; --far: #233d39; --mid: #1a2f2b; --near-tree: #132320; }
+    .hero::before {
+      content: ""; position: absolute; inset: auto -10% 18% -10%; height: 60%; z-index: -1;
+      background: radial-gradient(60% 70% at 70% 100%, var(--glow), transparent 70%);
+      transition: background .8s ease;
+    }
+    .stars { position: absolute; inset: 0 0 35% 0; z-index: -1; opacity: 0; transition: opacity 1s ease;
+      background-image:
+        radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 27% 42%, #fff 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 41% 12%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 55% 30%, #fff 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 68% 8%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 79% 36%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 88% 16%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 6% 52%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 33% 64%, #fff 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 94% 48%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 61% 56%, #fff 50%, transparent 51%),
+        radial-gradient(1.3px 1.3px at 19% 6%, #fff 50%, transparent 51%);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    .hero[data-sky="night"] .stars { opacity: .75; }
+    .hero[data-sky="dusk"] .stars, .hero[data-sky="dawn"] .stars { opacity: .25; }
+    @keyframes twinkle { to { filter: brightness(.6); } }
+    #snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      gap: clamp(32px, 5vw, 72px); align-items: center;
+      padding-top: calc(env(safe-area-inset-top) + clamp(110px, 14vw, 150px));
+      padding-bottom: clamp(24px, 4vw, 40px);
+    }
+    .hero-copy { display: grid; gap: 22px; }
+    .where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--sand); }
+    .where .label { color: var(--gold); }
+    .clock { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .8rem; color: var(--sand); background: rgba(243,238,230,.08); border: 1px solid rgba(243,238,230,.16); border-radius: 99px; padding: 4px 12px 4px 10px; }
+    .clock i { width: 7px; height: 7px; border-radius: 50%; background: #6cc79f; box-shadow: 0 0 0 0 rgba(108,199,159,.6); animation: ping-g 2s infinite; flex: none; }
+    @keyframes ping-g { 70% { box-shadow: 0 0 0 6px rgba(108,199,159,0); } 100% { box-shadow: 0 0 0 0 rgba(108,199,159,0); } }
+    .clock time { color: var(--spruce-ink); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 9.5ch; }
+    .clock #clockWords:not(:empty)::before { content: "· "; }
+
+    /* ---------- About ---------- */
+    .about { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 40px 64px; align-items: start; }
+    .about-intro { display: grid; gap: 16px; position: sticky; top: 100px; }
+    .about-intro p { color: var(--muted); font-size: 1.12rem; max-width: 34rem; }
+    .about-intro .sig { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--ink); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+    .stats div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .stats dd { font-family: var(--serif); font-weight: 700; font-size: 2.2rem; line-height: 1; letter-spacing: -.02em; color: var(--copper); font-variant-numeric: tabular-nums; }
+    .stats dt { font-size: .88rem; color: var(--muted); line-height: 1.25; }
+    .clock .temp { color: var(--spruce-ink); }
+    .clock .temp::before { content: "· "; color: var(--sand); }
+    .log { list-style: none; padding: 0; display: grid; }
+    .log li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 18px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .log li:last-child { border-bottom: 1px solid var(--line); }
+    .log .ico { grid-row: span 3; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--copper) 12%, transparent); color: var(--copper); }
+    .log .ico svg { width: 22px; height: 22px; }
+    .log h3 { font-size: 1.3rem; }
+    .log p { color: var(--muted); font-size: 1.02rem; }
+    .log .why { margin-top: 6px; font-size: .98rem; color: var(--ink); }
+    .log .why b { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--copper); margin-right: 8px; }
+    .hero h1 em { font-style: italic; color: var(--gold); font-weight: 600; }
+    .deck { max-width: 36rem; font-size: 1.22rem; line-height: 1.5; color: #f7f3ec; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .promises { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; color: var(--sand); font-size: .98rem; }
+    .promises li { display: flex; align-items: center; gap: 8px; }
+    .promises svg { width: 16px; height: 16px; color: var(--gold); flex: none; }
+
+    .desk {
+      background: var(--card); color: var(--ink);
+      border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), 0 2px 0 rgba(255,255,255,.04) inset;
+      overflow: hidden; transform: rotate(1.2deg);
+      transition: transform .4s cubic-bezier(.2,.8,.2,1);
+    }
+    .desk:hover { transform: rotate(0) translateY(-4px); }
+    .desk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: var(--sign); color: var(--sign-ink); }
+    .desk-head b { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: -.015em; }
+    .live { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.12); padding: 4px 10px; border-radius: 99px; }
+    .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(233,185,73,.7); animation: ping 2s infinite; }
+    @keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(233,185,73,0); } 100% { box-shadow: 0 0 0 0 rgba(233,185,73,0); } }
+    .desk dl { padding: 6px 20px 4px; }
+    .desk dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+    .desk dl div:last-child { border-bottom: 0; }
+    .desk dd { font-family: var(--mono); font-weight: 700; font-size: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .desk-foot { padding: 14px 20px 18px; font-size: .95rem; color: var(--muted); background: color-mix(in srgb, var(--line) 35%, transparent); }
+
+    .ridges { position: relative; z-index: 1; display: block; width: 100%; height: clamp(110px, 16vw, 200px); margin-top: -10px; }
+    .ridges .r1 { fill: var(--far); transition: fill .8s ease; }
+    .ridges .r2 { fill: var(--mid); transition: fill .8s ease; }
+    .ridges .r3 { fill: var(--near-tree); transition: fill .8s ease; }
+    .ridges .r4 { fill: var(--paper); }
+    .ridges .snowcap { fill: rgba(243,238,230,.55); }
+
+    .snow-toggle {
+      position: absolute; z-index: 3; right: max(16px, env(safe-area-inset-right)); bottom: clamp(40px, 7vw, 80px);
+      display: inline-flex; align-items: center; gap: 6px;
+      font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase;
+      color: var(--ink); background: color-mix(in srgb, var(--card) 80%, transparent);
+      border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; cursor: pointer;
+    }
+    .snow-toggle svg { width: 14px; height: 14px; }
+    .snow-toggle[aria-pressed="false"] { opacity: .7; }
+
+    /* ---------- Reveal ---------- */
+    /* Content is always visible at rest; only a gentle lift plays as it scrolls in. */
+    .js .reveal { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+    .js .reveal.pre { transform: translateY(14px); }
+
+    /* ---------- Garage tiles ---------- */
+    .block > .wrap { padding-block: clamp(56px, 8vw, 104px); }
+    .head { display: grid; gap: 12px; max-width: 44rem; }
+    .head p { font-size: 1.15rem; color: var(--muted); }
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 36px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }
+    .tile .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--sign) 12%, transparent); color: var(--sign); }
+    [data-theme="dark"] .tile .ico { color: #6cc79f; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile .ico { color: #6cc79f; } }
+    .tile .ico svg { width: 24px; height: 24px; }
+    .tile h3 { font-size: 1.25rem; }
+    .tile p { color: var(--muted); font-size: 1rem; }
+    .tile .from { font-family: var(--mono); font-size: .85rem; font-weight: 700; color: var(--ink); margin-top: 4px; }
+
+    /* ---------- Price sheet ---------- */
+    .sheet { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; margin-top: 40px; }
+    .menu { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3vw, 32px); position: relative; }
+    .menu::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line); border-radius: 12px; pointer-events: none; }
+    .menu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; position: relative; }
+    .menu-head h3 { font-size: 1.6rem; }
+    .tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--sign) 12%, transparent); color: var(--sign); white-space: nowrap; }
+    .tag.warm { background: color-mix(in srgb, var(--copper) 14%, transparent); color: var(--copper); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag:not(.warm) { color: #6cc79f; } }
+    [data-theme="dark"] .tag:not(.warm) { color: #6cc79f; }
+    .rate { display: flex; align-items: baseline; gap: .55rem; padding-top: .8rem; position: relative; }
+    .rate .name { min-width: 0; }
+    .rate .leader { flex: 1; border-bottom: 2px dotted var(--leader); transform: translateY(-.3em); min-width: .75rem; }
+    .rate .cost { font-family: var(--mono); font-weight: 700; font-size: .98rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .menu .note { margin-top: 18px; color: var(--muted); font-size: 1rem; position: relative; }
+    .guarantee { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); font-size: 1rem; }
+    .guarantee span { display: inline-flex; align-items: center; gap: 8px; }
+    .guarantee svg { width: 18px; height: 18px; color: var(--copper); flex: none; }
+
+    /* ---------- Out-on-the-road band ---------- */
+    .band { background: var(--spruce-2); color: var(--spruce-ink); position: relative; overflow: hidden; }
+    .band .head p { color: var(--sand); }
+    .band .label { color: var(--gold); }
+    .band::after {
+      content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(233,185,73,.12), transparent 65%); pointer-events: none;
+    }
+    .jobs { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+    .job { border: 1px solid rgba(243,238,230,.14); background: rgba(243,238,230,.04); border-radius: 16px; padding: 22px; display: grid; gap: 12px; align-content: start; transition: background-color .2s ease, border-color .2s ease; }
+    .job:hover { background: rgba(243,238,230,.08); border-color: rgba(243,238,230,.26); }
+    .job .ico { color: var(--gold); width: 28px; height: 28px; }
+    .job p { color: var(--sand); font-size: 1rem; }
+    .pill { justify-self: start; font-family: var(--mono); font-weight: 700; font-size: .8rem; background: var(--gold); color: var(--gold-ink); padding: 4px 11px; border-radius: 99px; }
+    .ladder { margin-top: 20px; display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-radius: 16px; background: rgba(243,238,230,.07); }
+    .ladder svg { width: 28px; height: 28px; color: var(--gold); flex: none; }
+
+    /* ---------- How it goes + signs ---------- */
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
+    .steps { list-style: none; padding: 0; margin-top: 28px; counter-reset: step; position: relative; }
+    .steps::before { content: ""; position: absolute; left: 19px; top: 24px; bottom: 24px; width: 2px; background: repeating-linear-gradient(to bottom, var(--line) 0 8px, transparent 8px 14px); }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 2px 18px; padding: 12px 0; position: relative; }
+    .steps li::before {
+      content: counter(step); grid-row: span 2;
+      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--paper); border: 2px solid var(--copper); color: var(--copper);
+      font-family: var(--serif); font-weight: 700; font-size: 1.15rem;
+    }
+    .steps h3 { font-size: 1.25rem; padding-top: 6px; }
+    .steps p { color: var(--muted); font-size: 1.02rem; }
+
+    /* One green distance sign: towns left, trip fee where the mileage would be. */
+    .signpost { margin-top: 28px; position: relative; padding-bottom: 46px; isolation: isolate; }
+    .signpost::before, .signpost::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 54px; background: linear-gradient(90deg, #8d948f, #c4cac6 45%, #7b827d); border-radius: 2px 2px 0 0; z-index: -1; }
+    .signpost::before { left: 22%; }
+    .signpost::after { right: 22%; }
+    .sign { background: var(--sign); color: var(--sign-ink); border-radius: 14px; padding: 6px; box-shadow: var(--shadow); position: relative; }
+    .sign-in { border: 3px solid var(--sign-ink); border-radius: 9px; padding: 14px 20px 18px; }
+    .sign-head { display: flex; justify-content: center; margin: -2px 0 10px; }
+    .sign-head span { font-family: var(--sans); font-weight: 700; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; border: 2px solid var(--sign-ink); border-radius: 5px; padding: 3px 10px 2px; }
+    .sign dl { display: grid; }
+    .sign dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 9px 0; }
+    .sign dl div + div { border-top: 1.5px solid rgba(255,255,255,.28); }
+    .sign dt { font-family: var(--sans); font-weight: 700; font-size: 1.12rem; line-height: 1.25; min-width: 0; }
+    .sign dt small { display: block; font-weight: 400; font-size: .92rem; opacity: .85; }
+    .sign dd { font-family: var(--sans); font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sign dd.free { background: var(--gold); color: var(--gold-ink); border-radius: 5px; padding: 2px 9px; font-size: 1rem; letter-spacing: .08em; }
+    .sign-note { margin-top: 14px; color: var(--muted); font-size: 1rem; }
+
+    /* ---------- Composer ---------- */
+    .composer { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 24px; margin-top: 40px; align-items: start; }
+    .form { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 26px; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    legend, .flabel { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; letter-spacing: -.01em; margin-bottom: 4px; padding: 0; display: block; }
+    .hint { color: var(--muted); font-size: .95rem; margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--paper);
+      font-size: .98rem; cursor: pointer; user-select: none;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .chip span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--leader); transition: all .15s ease; flex: none; }
+    .chip:hover span { border-color: var(--muted); }
+    .chip input:checked + span { background: var(--sign); border-color: var(--sign); color: var(--sign-ink); }
+    .chip input:checked + span::before { border-color: var(--gold); background: var(--gold); box-shadow: inset 0 0 0 2.5px var(--sign); }
+    .chip input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .chip-group + .chip-group { margin-top: 14px; }
+    .chip-group .sub { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: block; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    select, textarea, input[type="text"] {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+      background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    }
+    select:focus, textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 3px color-mix(in srgb, var(--copper) 20%, transparent); }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+
+    .ticket { position: sticky; top: 90px; background: var(--spruce-2); color: var(--spruce-ink); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+    .ticket-top { padding: 22px 24px 18px; }
+    .ticket-top .label { color: var(--gold); }
+    .ticket h3 { margin-top: 6px; font-size: 1.5rem; }
+    .lines { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 0; }
+    .lines li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dashed rgba(243,238,230,.18); font-size: .98rem; animation: pop .25s ease; }
+    .lines li b { font-family: var(--mono); font-size: .9rem; white-space: nowrap; }
+    .lines .empty { color: var(--sand); border: 0; font-style: italic; }
+    @keyframes pop { from { opacity: 0; transform: translateX(-6px); } }
+    .perf { height: 18px; position: relative; background: radial-gradient(circle at 0 50%, var(--paper) 9px, transparent 10px) left/18px 18px no-repeat, radial-gradient(circle at 100% 50%, var(--paper) 9px, transparent 10px) right/18px 18px no-repeat; }
+    .perf::after { content: ""; position: absolute; left: 18px; right: 18px; top: 50%; border-top: 2px dashed rgba(243,238,230,.2); }
+    .ticket-bot { padding: 14px 24px 24px; display: grid; gap: 14px; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .total span { color: var(--sand); }
+    .total b { font-family: var(--serif); font-size: 2rem; font-weight: 700; letter-spacing: -.02em; }
+    .ticket .fine { font-size: .9rem; color: var(--sand); }
+    .ticket .btn { width: 100%; }
+    .copy { background: none; border: 0; padding: 0; color: var(--sand); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; justify-self: center; }
+    .copy:hover { color: var(--spruce-ink); }
+    .copies { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; }
+    .msg-fallback { min-height: 160px; font-size: .9rem; background: var(--card); color: var(--ink); }
+    .planned { background: color-mix(in srgb, var(--gold) 22%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); border-radius: 12px; padding: 14px 16px; font-size: 1rem; }
+
+    /* ---------- Provider finder ---------- */
+    [hidden] { display: none !important; }
+    .finder { display: grid; gap: 24px; margin-top: 40px; max-width: 820px; }
+    .qwrap { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3.5vw, 36px); display: grid; gap: 14px; }
+    .qbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .qback { background: none; border: 0; padding: 4px 0; font: 600 .95rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--copper); cursor: pointer; }
+    .qback:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .qprog { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .qprog i { display: block; height: 100%; width: 0; background: var(--sign); border-radius: inherit; transition: width .35s ease; }
+    .qs { display: block; margin-top: 8px; }
+    .qs fieldset legend { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin-bottom: 18px; }
+    .qs .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .qs .chip span { width: 100%; min-height: 60px; padding: 14px 18px; border-radius: 14px; font-size: 1.08rem; font-weight: 700; }
+    .qs .chip span::before { display: none; }
+    .qs .chip:hover span { border-color: var(--sign); }
+    @keyframes qin { from { opacity: 0; transform: translateX(14px); } }
+    .js .qs fieldset:not([hidden]) { animation: qin .3s ease; }
+    .picks { display: grid; gap: 12px; }
+    .results-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    #alts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pick .what { font-size: .95rem; font-style: italic; }
+    .pick .tip { font-size: .95rem; font-weight: 700; background: rgba(255,255,255,.1); border-radius: 10px; padding: 8px 12px; }
+    .pick.best .what { color: rgba(255,255,255,.85); }
+    .pick:not(.best) .what { color: var(--muted); }
+    #picks, #alts { display: grid; gap: 12px; }
+    .plan { gap: 16px; }
+    .plan .step { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); }
+    .plan .step > div { display: grid; gap: 6px; }
+    .plan .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--gold-ink); font-family: var(--serif); font-weight: 700; }
+    .plan .step-title { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; letter-spacing: -.01em; line-height: 1.2; }
+    .plan-jobs { list-style: none; padding: 0; display: grid; }
+    .plan-jobs li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.25); }
+    .plan-jobs b { font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
+    .plan-foot { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); }
+    .plan-foot .fine { font-size: .9rem; color: rgba(255,255,255,.82); }
+    .pick.best.plan { background: var(--card); color: var(--ink); border: 2px solid var(--sign); padding: 0 24px 24px; overflow: hidden; }
+    .pick.best.plan .pick-head { background: var(--sign); color: var(--sign-ink); margin: 0 -24px; padding: 16px 24px; align-items: center; }
+    .pick.best.plan .what, .pick.best.plan .warn, .pick.best.plan .plan-foot .fine { color: var(--muted); }
+    .pick.best.plan .who { font-size: 1.02rem; line-height: 1.45; }
+    .pick.best.plan .tip { background: color-mix(in srgb, var(--gold) 20%, var(--card)); color: var(--ink); font-weight: 400; }
+    .pick.best.plan .tip b, .pick.best.plan .tip strong { font-weight: 700; }
+    .pick.best.plan .reasons li::before { color: var(--sign); }
+    .pick.best.plan .step, .pick.best.plan .plan-foot { border-top-color: var(--line); }
+    .pick.best.plan .pick-head + .step { border-top: 0; }
+    .pick.best.plan .plan-jobs li { border-bottom-color: var(--line); }
+    .pick.best.plan .total span { color: var(--muted); }
+    .pick.best.plan .plan-next li::marker { color: var(--copper); }
+    [data-theme="dark"] .pick.best.plan .reasons li::before { color: #6cc79f; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pick.best.plan .reasons li::before { color: #6cc79f; } }
+    .plan-next { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: .98rem; }
+    .plan-next li::marker { color: var(--gold); font-weight: 700; }
+    .plan-next-head { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
+    .plan-foot .btn { justify-self: start; }
+    .pick { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; gap: 8px; }
+    .pick.best { background: var(--sign); color: var(--sign-ink); border-color: transparent; box-shadow: var(--shadow); padding: 22px 24px; }
+    .pick-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .pick h3 { font-size: 1.25rem; }
+    .pick.best h3 { font-size: 1.6rem; }
+    .rank { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .pick.best .rank { background: var(--gold); color: var(--gold-ink); padding: 3px 9px; border-radius: 99px; }
+    .who { font-weight: 700; font-size: .98rem; }
+    .pick p, .pick li { font-size: .98rem; }
+    .pick .reasons { list-style: none; padding: 0; display: grid; gap: 4px; }
+    .pick .reasons li { display: flex; gap: 8px; }
+    .pick .reasons li::before { content: "✓"; color: var(--copper); font-weight: 700; }
+    .pick.best .reasons li::before { color: var(--gold); }
+    .pick .warn { color: var(--muted); }
+    .pick.best .warn { color: rgba(255,255,255,.82); }
+    .pick .mine { font-size: .95rem; border-top: 1px dashed rgba(255,255,255,.3); padding-top: 10px; margin-top: 2px; }
+    .pick:not(.best) .mine { display: none; }
+    .finder-cta { display: grid; gap: 10px; background: color-mix(in srgb, var(--copper) 10%, var(--card)); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .finder-cta .btn { justify-self: start; }
+    .finder-note { margin-top: 18px; color: var(--muted); font-size: .92rem; max-width: 62ch; }
+    /* The quiz gets its own warm band so it stands out from the plain sections around it. */
+    #provider { background: color-mix(in srgb, var(--gold) 15%, var(--paper)); border-block: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); }
+    #provider .qwrap { border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); border-top: 6px solid var(--gold); box-shadow: var(--shadow); }
+    .qtime { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--gold); color: var(--gold-ink); padding: 6px 12px; border-radius: 99px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px 64px; align-items: start; }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 0; font-family: var(--serif); font-weight: 600; font-size: 1.28rem; letter-spacing: -.015em; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line); background: linear-gradient(var(--copper), var(--copper)) center/12px 2px no-repeat, linear-gradient(var(--copper), var(--copper)) center/2px 12px no-repeat; transition: transform .25s ease, background-size .25s ease; }
+    .faq details[open] summary::after { transform: rotate(180deg); background-size: 12px 2px, 2px 0; }
+    .faq summary:hover { color: var(--copper); }
+    .faq details p { padding: 0 44px 22px 0; color: var(--muted); max-width: 62ch; }
+
+    /* ---------- Close + footer ---------- */
+    .close { background: var(--spruce); color: var(--spruce-ink); position: relative; overflow: hidden; }
+    .close .ridges { margin-top: 0; height: clamp(70px, 10vw, 130px); transform: scaleY(-1); }
+    .close { --far: var(--spruce); --mid: color-mix(in srgb, var(--spruce) 80%, #3d5f55); --near-tree: color-mix(in srgb, var(--spruce) 60%, #4a6d62); }
+    .close-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 28px 48px; align-items: end; padding-block: clamp(40px, 6vw, 80px) clamp(48px, 7vw, 88px); }
+    .close h2 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
+    .close p { margin-top: 16px; max-width: 36rem; font-size: 1.15rem; color: var(--sand); }
+    .address { display: inline-block; font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3rem); letter-spacing: -.02em; line-height: 1.05; color: var(--spruce-ink); text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) left 100%/0 3px no-repeat; transition: background-size .35s ease; overflow-wrap: anywhere; padding-bottom: 4px; }
+    .address:hover { background-size: 100% 3px; }
+    .close-side { display: grid; gap: 14px; justify-items: start; }
+    .close-side small { color: var(--sand); font-size: .95rem; }
+    footer { background: var(--spruce); color: var(--sand); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; padding-block: 24px calc(36px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(243,238,230,.12); font-size: .95rem; }
+    .foot p { max-width: 60ch; }
+    .theme-btn { background: none; border: 1px solid rgba(243,238,230,.25); color: var(--sand); border-radius: 99px; padding: 6px 14px; font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .theme-btn:hover { color: var(--spruce-ink); border-color: var(--sand); }
+
+    /* ---------- Mobile email bar ---------- */
+    .mbar { display: none; }
+    @media (max-width: 640px) {
+      .mbar { display: flex; gap: 10px; position: fixed; inset: auto 0 0 0; z-index: 15;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--spruce) 92%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        transform: translateY(110%); transition: transform .3s ease; }
+      .mbar.show { transform: none; }
+      .mbar .btn { flex: 1; }
+      .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .tiles, .jobs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .sheet, .split, .composer, .faq-grid, .close-grid, .about { grid-template-columns: minmax(0, 1fr); }
+      .about-intro { position: static; }
+      #alts { grid-template-columns: minmax(0, 1fr); }
+      .picks { position: static; }
+      .desk { transform: none; max-width: 460px; }
+      .ticket { position: static; }
+      .faq details p { padding-right: 0; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 1.0625rem; }
+      .tiles, .jobs, .row2, .qs .chips { grid-template-columns: minmax(0, 1fr); }
+      .rate { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; }
+      .rate .leader { display: none; }
+      .snow-toggle { bottom: 18px; }
+      .actions .btn { flex: 1 1 auto; }
+    }
+
+    @media print {
+      .top, .actions, .skip, .ridges, #snow, .snow-toggle, .mbar, .stars, .composer, #write { display: none !important; }
+      body, .hero, .band, .close, footer, .ticket { background: #fff !important; color: #000 !important; }
+      .hero *, .band *, .close * { color: #000 !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#prices">Skip to prices</a>
+
+  <!-- Reusable ridge shapes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ridge-set" viewBox="0 0 1440 200" preserveAspectRatio="none">
+        <path style="fill:var(--far)" d="M0 200V96l60 8 70-44 58 36 72-10 84-48 78 42 92-14 90-50 86 46 102-16 96-42 100 36 94-20 104 12 80-12 174 18V200z"/>
+        <path style="fill:var(--mid)" d="M0 200v-62l80-6 90-30 70 22 110-20 100-26 120 34 120-14 110-30 130 36 120-14 110-22 110 24 90-8 80 10V200z"/>
+        <path style="fill:var(--near-tree)" d="M0 200v-38l22 2 8-22 8 22 30-4 10-28 10 28 44 2 60-14 18 0 9-26 9 26 60 10 80-8 14 0 8-20 8 20 90 4 100-16 16 0 10-30 10 30 80 12 120-10 14 0 7-18 7 18 90 2 100-14 18 0 9-26 9 26 70 8 60-4 12 0 8-22 8 22 204-2V200z"/>
+        <path style="fill:var(--paper)" d="M0 200v-20l90-6 110-12 120 10 140-8 130-12 150 14 140-6 130-12 140 12 120-4 130-8 120 10V200z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="top" id="header">
+    <div class="wrap bar">
+      <a class="logo" href="#top" aria-label="Calvine Computers, back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f3eee6" fill-opacity=".1"/><path fill="#f3eee6" d="M2 25l6-8 5 5 8-12 9 8v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="#e9b949" d="M21 10l3 2.6-3 .8-2.4-1.4z"/></svg>
+        Calvine Computers
+      </a>
+      <nav aria-label="On this page">
+        <a href="#prices">Prices</a>
+        <a href="#internet">On-site</a>
+        <a href="#provider">Internet quiz</a>
+        <a href="#visits">House calls</a>
+        <a href="#about">About</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <a class="btn btn-gold btn-sm" href="#write">Email me</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="hero" data-sky="night">
+      <div class="stars" aria-hidden="true"></div>
+      <canvas id="snow" aria-hidden="true"></canvas>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="where">
+            <span class="label">Lake of the Woods, California</span>
+            <span class="clock" title="Local time in Lake of the Woods"><i aria-hidden="true"></i><time id="clockTime"></time><span class="temp" id="clockTemp" hidden></span><span id="clockWords"></span></span>
+          </div>
+          <h1>Computer repair and tech help <em>for the Mountain Communities.</em></h1>
+          <p class="deck">Email me, and I'll connect to your screen from my workshop. Viruses, a slow computer, email, a printer, a website. I drive out for repairs, deliveries, and installs like Starlink and Wi-Fi. For everything else, nobody has to drive the grade.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#write">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Tell me what's wrong
+            </a>
+            <a class="btn btn-line" href="#prices">See prices</a>
+          </div>
+          <ul class="promises">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Price before I start</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Files backed up first</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pay when it works</li>
+          </ul>
+        </div>
+
+        <aside class="desk" aria-label="Remote desk prices">
+          <div class="desk-head">
+            <b>Remote desk</b>
+            <span class="live"><i></i>No trip fee</span>
+          </div>
+          <dl>
+            <div><dt>Virus cleanup</dt><dd>$99</dd></div>
+            <div><dt>First 30 minutes</dt><dd>$35</dd></div>
+            <div><dt>After that</dt><dd>$60/hr</dd></div>
+            <div><dt>A website</dt><dd>from $400</dd></div>
+          </dl>
+          <p class="desk-foot">You watch the whole time and can close it whenever you want. I'll never call you out of the blue asking to connect. Only you start a session.</p>
+        </aside>
+      </div>
+
+      <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
+        <span>Snow</span>
+      </button>
+
+      <svg class="ridges" aria-hidden="true"><use href="#ridge-set" width="100%" height="100%"/></svg>
+    </div>
+
+    <!-- From the garage -->
+    <section class="block" id="garage">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="label">From the workshop</span>
+          <h2>The usual way is a screen share.</h2>
+          <p>I email you a small app, you read me a code, and I'm on your screen. We can be on a call while I work.</p>
+        </div>
+        <div class="tiles">
+          <article class="tile reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Viruses and slow PCs</h3>
+            <p>Pop-ups, junk, a computer that takes ten minutes to start.</p>
+            <span class="from">$99 flat</span>
+          </article>
+          <article class="tile reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+            <h3>Websites</h3>
+            <p>Simple sites that load fast and do the job.</p>
+            <span class="from">from $400</span>
+          </article>
+          <article class="tile reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="2" y="9" width="20" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></div>
+            <h3>Everyday problems</h3>
+            <p>A printer that won't print, email that stopped working, a forgotten password.</p>
+            <span class="from">$35 first 30 min</span>
+          </article>
+          <article class="tile reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+            <h3>Small business care</h3>
+            <p>Email, backups, updates, printers, passwords. Someone local to ask.</p>
+            <span class="from">from $99/mo</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section class="block" id="prices" style="padding-top:0">
+      <div class="wrap" style="padding-top:0">
+        <div class="head reveal">
+          <span class="label">Prices</span>
+          <h2>Written down, before I start.</h2>
+          <p>Parts are at cost, and you keep the old ones. If I can't fix it, the diagnostic is all you pay.</p>
+        </div>
+
+        <div class="sheet">
+          <div class="menu reveal">
+            <div class="menu-head"><h3>Remote desk</h3><span class="tag">No trip fee</span></div>
+            <div class="rate"><span class="name">First 30 minutes</span><span class="leader" aria-hidden="true"></span><span class="cost">$35</span></div>
+            <div class="rate"><span class="name">After that</span><span class="leader" aria-hidden="true"></span><span class="cost">$60/hr</span></div>
+            <div class="rate"><span class="name">Virus or slow computer cleanup</span><span class="leader" aria-hidden="true"></span><span class="cost">$99</span></div>
+            <div class="rate"><span class="name">A simple website</span><span class="leader" aria-hidden="true"></span><span class="cost">from $400</span></div>
+            <div class="rate"><span class="name">Monthly care for a small business</span><span class="leader" aria-hidden="true"></span><span class="cost">from $99/mo</span></div>
+            <div class="rate"><span class="name">Help picking an internet provider</span><span class="leader" aria-hidden="true"></span><span class="cost">Free</span></div>
+            <p class="note">Printers, email, passwords, websites. You can watch, and you can close the session any time.</p>
+          </div>
+
+          <div class="menu reveal">
+            <div class="menu-head"><h3>Repairs and delivery</h3><span class="tag warm">I come to you</span></div>
+            <div class="rate"><span class="name">Diagnostic, credited if you go ahead</span><span class="leader" aria-hidden="true"></span><span class="cost">$40</span></div>
+            <div class="rate"><span class="name">New SSD, files moved over</span><span class="leader" aria-hidden="true"></span><span class="cost">$89 + part</span></div>
+            <div class="rate"><span class="name">Battery, fan, or screen</span><span class="leader" aria-hidden="true"></span><span class="cost">$69 + part</span></div>
+            <div class="rate"><span class="name">Phone screen or battery</span><span class="leader" aria-hidden="true"></span><span class="cost">Quoted + part</span></div>
+            <div class="rate"><span class="name">Xbox or PlayStation repair</span><span class="leader" aria-hidden="true"></span><span class="cost">Quoted</span></div>
+            <div class="rate"><span class="name">New computer, set up and moved</span><span class="leader" aria-hidden="true"></span><span class="cost">$99</span></div>
+            <div class="rate"><span class="name">Custom gaming PC, labor</span><span class="leader" aria-hidden="true"></span><span class="cost">$150</span></div>
+            <div class="rate"><span class="name">House call, one hour minimum</span><span class="leader" aria-hidden="true"></span><span class="cost">$85/hr</span></div>
+            <div class="rate"><span class="name">Battery backup for your internet</span><span class="leader" aria-hidden="true"></span><span class="cost">$49 + gear</span></div>
+            <div class="rate"><span class="name">Network cable run to a desk or console</span><span class="leader" aria-hidden="true"></span><span class="cost">from $125</span></div>
+            <p class="note">I come out for repairs, installs, and PC deliveries. Parts on a build are extra. The <a href="#visits">trip fee</a> depends on where you are, and it’s free on any job of $400 or more.</p>
+          </div>
+        </div>
+
+        <div class="guarantee reveal">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Quoted before any work</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Files copied off first</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>Cash, card, Venmo, or Zelle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internet band -->
+    <section class="block band" id="internet">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="label">On the road</span>
+          <h2>The jobs I have to come out for.</h2>
+          <p>Starlink, Wi-Fi, and cameras can't be done from the shop. Up here the router is usually the easy part. Roofs, poles, and a run out to the barn are where it gets stuck.</p>
+        </div>
+        <ul class="jobs">
+          <li class="job reveal">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a7.5 7.5 0 0 0 10 10z"/><path d="M9 15l3-3M13 4a7 7 0 0 1 7 7M13 8a3 3 0 0 1 3 3"/></svg>
+            <span class="pill">from $175</span>
+            <h3>Starlink install</h3>
+            <p>Mount, cable, and setup. Roof and pole mounts depend on the house, so I price those after I've seen the place.</p>
+          </li>
+          <li class="job reveal">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></svg>
+            <span class="pill">$99 + gear</span>
+            <h3>Whole-house Wi-Fi</h3>
+            <p>Mesh coverage, so the back bedroom and the porch get a signal too.</p>
+          </li>
+          <li class="job reveal">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21V11l5-4 5 4v10M14 21v-7l4-3 4 3v7M7 4c4-2 9-1 12 3"/></svg>
+            <span class="pill">from $250 + gear</span>
+            <h3>Out to the shop or barn</h3>
+            <p>A wireless bridge across the property. No trenching.</p>
+          </li>
+          <li class="job reveal">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l13-4 2 6-13 4zM6 13l1 4h4M18 10l3 1"/></svg>
+            <span class="pill">Quoted</span>
+            <h3>Cameras</h3>
+            <p>Wireless cameras, or a wired system when it has to be solid. A monthly plan is optional.</p>
+          </li>
+        </ul>
+        <div class="ladder reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v20M17 2v20M7 6h10M7 11h10M7 16h10"/></svg>
+          <p><strong>I do the ladder work too.</strong> The roof, the drill, and the router are all the same visit. <a href="#provider" style="color:var(--gold)">Not sure which internet to get? Take the quiz.</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Provider finder -->
+    <section class="block" id="provider">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="label">Mountain Communities edition</span>
+          <h2>Which internet is best for your place?</h2>
+          <p>Up here it depends on the trees, the canyon, and your cell signal more than the ads do. Answer a few questions and get a plan for your place: the internet that fits, who sells it up here, and what I'd do to make it work.</p>
+          <span class="qtime">8 questions · 1 minute · free</span>
+        </div>
+        <div class="finder">
+          <div class="qwrap reveal" id="qwrap">
+            <div class="qbar"><span id="qcount">Question 1 of 8</span><button type="button" class="qback" id="qback" hidden>← Back</button></div>
+            <div class="qprog" aria-hidden="true"><i id="qprog"></i></div>
+          <form class="qs" id="finder" novalidate>
+            <fieldset>
+              <legend class="flabel">What do you use the internet for most?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="use" value="basic"><span>Streaming, browsing, email</span></label>
+                <label class="chip"><input type="radio" name="use" value="calls"><span>Working from home, video calls</span></label>
+                <label class="chip"><input type="radio" name="use" value="gaming"><span>Online gaming</span></label>
+                <label class="chip"><input type="radio" name="use" value="mixed"><span>A bit of everything</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="flabel">How many bars does your phone get inside the house?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="signal" value="good"><span>Good, 3 or more</span></label>
+                <label class="chip"><input type="radio" name="signal" value="weak"><span>One or two</span></label>
+                <label class="chip"><input type="radio" name="signal" value="none"><span>Basically none</span></label>
+                <label class="chip"><input type="radio" name="signal" value="unsure"><span>Not sure</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="flabel">What's the sky like over the house?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="sky" value="open"><span>Wide open</span></label>
+                <label class="chip"><input type="radio" name="sky" value="some"><span>Some trees</span></label>
+                <label class="chip"><input type="radio" name="sky" value="heavy"><span>Tall pines all around</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="flabel">Where does the house sit?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="spot" value="high"><span>On a ridge or open slope</span></label>
+                <label class="chip"><input type="radio" name="spot" value="mid"><span>In between</span></label>
+                <label class="chip"><input type="radio" name="spot" value="low"><span>Down in a canyon</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="flabel">Is there fiber or cable on your street?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="wire" value="yes"><span>Yes</span></label>
+                <label class="chip"><input type="radio" name="wire" value="no"><span>No</span></label>
+                <label class="chip"><input type="radio" name="wire" value="unsure"><span>No idea</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="flabel">How much does the house download?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="data" value="light"><span>Light: email, news, some video</span></label>
+                <label class="chip"><input type="radio" name="data" value="medium"><span>Streaming TV most nights</span></label>
+                <label class="chip"><input type="radio" name="data" value="heavy"><span>Lots: 4K, big game downloads, a full house</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="flabel">When the power or internet goes out, do you still need to be online?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="power" value="critical"><span>Yes, I can’t be offline (work, business, or medical)</span></label>
+                <label class="chip"><input type="radio" name="power" value="yes"><span>I’d like it to stay up, but it’s not critical</span></label>
+                <label class="chip"><input type="radio" name="power" value="no"><span>No, I can wait it out</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="flabel">Where does the Wi-Fi give out?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="wifi" value="fine"><span>It reaches everywhere</span></label>
+                <label class="chip"><input type="radio" name="wifi" value="rooms"><span>Back rooms or upstairs</span></label>
+                <label class="chip"><input type="radio" name="wifi" value="shop"><span>Out to the shop or barn</span></label>
+                <label class="chip"><input type="radio" name="wifi" value="none"><span>No internet yet</span></label>
+              </div>
+            </fieldset>
+          </form>
+          </div>
+          <div class="picks" id="results" aria-live="polite" hidden>
+            <div class="results-bar"><span class="label" id="resultsHead" tabindex="-1">All 8 answered</span><button type="button" class="qback" id="qredo">Change my answers</button></div>
+            <div id="picks"></div>
+            <div id="alts"></div>
+          </div>
+        </div>
+        <p class="finder-note"><strong>Live up here?</strong> <a href="/survey.html">Tell me how the internet is on your street</a>. It takes two minutes and helps me build a street-by-street guide. A rough guide for the mountain, not a coverage map. Providers named as of December 2026, and I'm not paid by any of them.</p>
+      </div>
+    </section>
+
+    <!-- How it goes + trip fees -->
+    <section class="block" id="visits">
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="label">How it goes</span>
+          <h2 style="margin-top:12px">Five steps, no surprises.</h2>
+          <ol class="steps">
+            <li><h3>Email me</h3><p>Tell me what's going on. A photo of the error helps.</p></li>
+            <li><h3>Get a price</h3><p>Nothing starts until you know what it costs.</p></li>
+            <li><h3>I fix it from here</h3><p>Most jobs are a screen share from the workshop. You watch, and you can end it any time.</p></li>
+            <li><h3>I drive when I have to</h3><p>A repair that needs the machine opened, a PC I'm delivering, or an install like Starlink, Wi-Fi, or cameras. Same trip fee for all of them.</p></li>
+            <li><h3>Pay when it works</h3><p>Cash, card, Venmo, or Zelle.</p></li>
+          </ol>
+        </div>
+        <div class="reveal">
+          <span class="label">Trip fee</span>
+          <h2 style="margin-top:12px">Where I'll drive.</h2>
+          <div class="signpost">
+            <div class="sign"><div class="sign-in">
+              <div class="sign-head"><span>Trip fee</span></div>
+              <dl>
+                <div><dt>Lake of the Woods<small>Frazier Park · Piñon Pines</small></dt><dd class="free">FREE</dd></div>
+                <div><dt>Pine Mountain Club<small>Lebec</small></dt><dd>$20</dd></div>
+                <div><dt>Gorman<small>Grapevine · Tejon Ranch</small></dt><dd>$30</dd></div>
+                <div><dt>Bakersfield<small>Santa Clarita</small></dt><dd>$75</dd></div>
+              </dl>
+            </div></div>
+          </div>
+          <p class="sign-note"><strong>Free on any job of $400 or more</strong>, not counting parts or gear. Applies to repairs, installs, and deliveries. The remote desk never has a trip fee.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Composer -->
+    <section class="block" id="write" style="padding-top:0">
+      <div class="wrap" style="padding-top:0">
+        <div class="head reveal">
+          <span class="label">Email me</span>
+          <h2>I'll write the email for you.</h2>
+          <p>Pick what's going on and where you are. You'll see a rough price, then it opens in your email, ready to send.</p>
+        </div>
+
+        <div class="composer">
+          <form class="form reveal" id="composer" novalidate>
+            <p class="planned" id="planned" tabindex="-1" hidden><strong>Your internet plan is filled in.</strong> The jobs are ticked and the plan is in the message box. Add your address there, then press “Open in my email.”</p>
+            <fieldset>
+              <legend>What's going on?</legend>
+              <p class="hint">Pick as many as fit.</p>
+              <div class="chip-group">
+                <span class="sub">From the workshop</span>
+                <div class="chips" id="chips-remote"></div>
+              </div>
+              <div class="chip-group">
+                <span class="sub">I come to you</span>
+                <div class="chips" id="chips-visit"></div>
+              </div>
+            </fieldset>
+
+            <div class="row2">
+              <div>
+                <label class="flabel" for="town">Where are you?</label>
+                <select id="town">
+                  <option value="0|Lake of the Woods">Lake of the Woods</option>
+                  <option value="0|Frazier Park">Frazier Park</option>
+                  <option value="0|Piñon Pines">Piñon Pines</option>
+                  <option value="20|Pine Mountain Club">Pine Mountain Club</option>
+                  <option value="20|Lebec">Lebec</option>
+                  <option value="30|Gorman">Gorman</option>
+                  <option value="30|Grapevine">Grapevine</option>
+                  <option value="30|Tejon Ranch">Tejon Ranch</option>
+                  <option value="75|Bakersfield">Bakersfield</option>
+                  <option value="75|Santa Clarita">Santa Clarita</option>
+                  <option value="-1|Somewhere else">Somewhere else</option>
+                </select>
+              </div>
+              <div>
+                <label class="flabel" for="name">Your name</label>
+                <input type="text" id="name" autocomplete="name" placeholder="So I know who's writing">
+              </div>
+            </div>
+
+            <div>
+              <label class="flabel" for="details">Tell me more</label>
+              <textarea id="details" placeholder="What happened, what the screen says, what kind of computer it is. A photo of the error helps, so attach one once your email opens."></textarea>
+            </div>
+          </form>
+
+          <aside class="ticket reveal" aria-live="polite">
+            <div class="ticket-top">
+              <span class="label">Your estimate</span>
+              <h3 id="ticketTitle">Pick something to start</h3>
+              <ul class="lines" id="lines"><li class="empty">Nothing picked yet.</li></ul>
+            </div>
+            <div class="perf" aria-hidden="true"></div>
+            <div class="ticket-bot">
+              <div class="total"><span>Starts around</span><b id="total">—</b></div>
+              <p class="fine" id="fine">A rough idea from the price sheet. I'll write back with the real number before I start.</p>
+              <a class="btn btn-gold" id="send" href="mailto:service@calvine.net">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+                Open in my email
+              </a>
+              <div class="copies">
+                <button class="copy" type="button" id="copyMsg">Copy the message</button>
+                <button class="copy" type="button" id="copy">Copy service@calvine.net</button>
+              </div>
+              <textarea id="msgFallback" class="msg-fallback" readonly hidden aria-label="Your message, ready to paste into an email"></textarea>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about" style="border-top:1px solid var(--line)">
+      <div class="wrap about">
+        <div class="about-intro reveal">
+          <span class="label">Who's in the shop</span>
+          <h2>I built my first PC at 15.</h2>
+          <p>I'm 27 now. At Colfax High School I was in the computer club, and teachers came to me when their tech broke. I've been building and fixing things ever since.</p>
+          <p>Calvine Computers is one person, working out of a home workshop in Lake of the Woods. If something is past what I do, I'll say so and point you to someone who does it.</p>
+          <dl class="stats">
+            <div><dt>Years building PCs</dt><dd>12</dd></div>
+            <div><dt>PCs built</dt><dd>30+</dd></div>
+            <div><dt>Websites made</dt><dd>50+</dd></div>
+          </dl>
+        </div>
+        <ul class="log reveal">
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
+            <h3>PCs, servers, and Raspberry Pis</h3>
+            <p>Over 30 PCs built since I was 15, plus servers and Raspberry Pi projects.</p>
+            <p class="why"><b>For you</b>I know what's inside your computer, and which upgrade is worth the money.</p>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>
+            <h3>Wi-Fi and security cameras</h3>
+            <p>More wireless camera and Wi-Fi setups than I can count, and a couple of wired camera systems.</p>
+            <p class="why"><b>For you</b>Signal in the back bedroom, and a camera on the gate that actually stays connected.</p>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+            <h3>Phones and game consoles</h3>
+            <p>Phone screens and batteries. Xbox and PlayStation repairs.</p>
+            <p class="why"><b>For you</b>One person for the phone, the console, and the computer.</p>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></span>
+            <h3>Game servers, mods, and code</h3>
+            <p>Minecraft servers, modded ones too, and Source servers. Java mods and plugins, a few apps, and some small games.</p>
+            <p class="why"><b>For you</b>Running a server teaches networking and backups the hard way.</p>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+            <h3>Old computers, brought back</h3>
+            <p>Used desktops and laptops, rebuilt with a new SSD and a fresh Windows install.</p>
+            <p class="why"><b>For you</b>Often the cheaper fix. Sometimes a slow computer only needs a new drive.</p>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+            <h3>Websites</h3>
+            <p>Over 50 sites, in plain HTML and in Wix.</p>
+            <p class="why"><b>For you</b>A simple site that does the job, without paying an agency.</p>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v20M17 2v20M7 6h10M7 11h10M7 16h10"/></svg></span>
+            <h3>Handyman work</h3>
+            <p>Ladders, roofs, mounts, running cable, and drilling through walls.</p>
+            <p class="why"><b>For you</b>Starlink on the roof and the router inside get done in one visit.</p>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span>
+            <h3>I live up here</h3>
+            <p>Snow, long drives down the grade, and internet that has to come from the sky.</p>
+            <p class="why"><b>For you</b>I know the problems, because I have them too.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="questions" style="border-top:1px solid var(--line)">
+      <div class="wrap faq-grid">
+        <div class="head reveal">
+          <span class="label">Questions</span>
+          <h2>Common questions.</h2>
+          <p>Anything else, just ask. <a href="mailto:service@calvine.net">service@calvine.net</a></p>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>What if you can't fix it?</summary>
+            <p>You pay the $40 diagnostic and nothing else. I'll tell you what failed, and whether it's worth repairing or replacing.</p>
+          </details>
+          <details>
+            <summary>Are my photos and files safe?</summary>
+            <p>I copy your files off before I work on a drive, whenever that's possible. I don't go through them.</p>
+          </details>
+          <details>
+            <summary>How does the remote desk work?</summary>
+            <p>I email you a small app. You read me a code, and I can see your screen. You can watch the whole time and close it whenever you want. We can be on a call while we do it. I'll never call or email you out of the blue asking to connect. If someone does that claiming to be me, or Microsoft, or your bank, hang up.</p>
+          </details>
+          <details>
+            <summary>Do you come to the house?</summary>
+            <p>For repairs, deliveries, and installs: Starlink, Wi-Fi, a link out to the barn, and cameras. Viruses, email, printers, and websites I do from the shop.</p>
+          </details>
+          <details>
+            <summary>Do you sell computers?</summary>
+            <p>Sometimes. I rebuild used desktops and laptops in the workshop, with a new SSD and a fresh Windows install. I can deliver one. Email me and ask what I have.</p>
+          </details>
+          <details>
+            <summary>Can you fix a circuit board?</summary>
+            <p>Not the tiny stuff. I can solder wiring, like car electrical, but I don't do board-level repair on phones, consoles, or laptops. If that's what your repair needs, I'll tell you up front and point you to someone who does it.</p>
+          </details>
+          <details>
+            <summary>Do I pay you for the internet?</summary>
+            <p>No. You sign up with the internet company and pay them every month. I only charge for the install and setup, and for any gear I bring at cost. I can help you pick a provider for free.</p>
+          </details>
+          <details>
+            <summary>Why no phone number?</summary>
+            <p>There's no shop number yet. Email lets you send a photo of the problem, and it means I can answer properly instead of from the top of a ladder.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="close" id="contact">
+      <svg class="ridges" aria-hidden="true"><use href="#ridge-set" width="100%" height="100%"/></svg>
+      <div class="wrap close-grid">
+        <div class="reveal">
+          <span class="label" style="color:var(--gold)">No shop number yet</span>
+          <h2 style="margin-top:14px">Email me.</h2>
+          <p>Tell me what's going on, and send a photo if the screen is showing an error. I usually write back within a few days. If it takes longer, I'm on a trail, on the bike, or out in the snow.</p>
+        </div>
+        <div class="close-side reveal">
+          <a class="address" href="mailto:service@calvine.net">service@calvine.net</a>
+          <small>Lake of the Woods, California</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>Calvine Computers · Lake of the Woods, California<br>Frazier Park, Piñon Pines, Pine Mountain Club, Lebec, Gorman, Grapevine, Tejon Ranch, Bakersfield, and Santa Clarita.<br>Not a licensed contractor. On-site jobs stay under $1,000, labor and materials together.</p>
+      <button class="theme-btn" id="themeBtn" type="button">Theme: auto</button>
+    </div>
+  </footer>
+
+  <div class="mbar" id="mbar">
+    <a class="btn btn-gold" href="#write">Email me</a>
+    <a class="btn btn-line" href="#prices">Prices</a>
+  </div>
+
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var EMAIL = 'service@calvine.net';
+
+    function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+
+    /* ---------- Theme ---------- */
+    var themeBtn = document.getElementById('themeBtn');
+    var modes = ['auto', 'light', 'dark'];
+    function applyTheme(m) {
+      if (m === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', m);
+      themeBtn.textContent = 'Theme: ' + m;
+    }
+    var saved = store('calvine-theme') || 'auto';
+    applyTheme(saved);
+    themeBtn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') || 'auto';
+      var next = modes[(modes.indexOf(cur) + 1) % 3];
+      applyTheme(next); store('calvine-theme', next === 'auto' ? null : next);
+    });
+
+    /* ---------- Local clock + sky ---------- */
+    var hero = document.getElementById('hero');
+    var clockTime = document.getElementById('clockTime');
+    var clockWords = document.getElementById('clockWords');
+    var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    var hourFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' });
+    var monthFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: 'numeric' });
+    var minFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', minute: 'numeric' });
+    // Approximate local sunrise / sunset (clock hours, DST included) for Lake of the Woods, by month.
+    var SUN = [[6.95,17.1],[6.75,17.55],[7.0,18.95],[6.45,19.35],[5.95,19.75],[5.7,20.1],[5.85,20.1],[6.25,19.7],[6.7,19.1],[7.1,18.4],[6.45,16.9],[6.9,16.8]];
+    function tick() {
+      var now = new Date();
+      var h = (parseInt(hourFmt.format(now), 10) % 24) + parseInt(minFmt.format(now), 10) / 60;
+      var sun = SUN[parseInt(monthFmt.format(now), 10) - 1], rise = sun[0], set = sun[1];
+      var sky = h < rise - 0.75 || h > set + 0.75 ? 'night' : h < rise + 0.75 ? 'dawn' : h < set - 0.75 ? 'day' : 'dusk';
+      hero.setAttribute('data-sky', sky);
+      var words = { night: 'after dark', dawn: h < rise ? 'first light' : 'sun’s coming up', day: '', dusk: h < set ? 'sun’s going down' : 'getting dark' }[sky];
+      clockTime.textContent = fmt.format(now);
+      clockTime.setAttribute('datetime', now.toISOString());
+      if (clockWords.textContent !== words) clockWords.textContent = words;
+    }
+    // Tick on each whole second so the seconds never skip or stutter.
+    (function loop() { tick(); setTimeout(loop, 1000 - (Date.now() % 1000) + 5); })();
+
+    /* ---------- Live temperature (Open-Meteo, no key). Hidden if it can't load. ---------- */
+    var tempEl = document.getElementById('clockTemp');
+    var WX = { 0: 'clear', 1: 'mostly clear', 2: 'partly cloudy', 3: 'cloudy', 45: 'fog', 48: 'fog' };
+    function wxWord(c) {
+      if (WX[c]) return WX[c];
+      if (c >= 51 && c <= 57) return 'drizzle';
+      if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return 'rain';
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snowing';
+      if (c >= 95) return 'storms';
+      return '';
+    }
+    function weather() {
+      if (!window.fetch) return;
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=34.816&longitude=-119.003&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles')
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) {
+          var t = d && d.current && d.current.temperature_2m;
+          if (typeof t !== 'number') return;
+          var w = wxWord(d.current.weather_code);
+          tempEl.textContent = Math.round(t) + '°F' + (w ? ' ' + w : '');
+          tempEl.title = 'Current temperature in Lake of the Woods';
+          tempEl.hidden = false;
+          if (w === 'snowing' && snowReady && !store('calvine-snow')) setSnow(true);
+        })
+        .catch(function () { tempEl.hidden = true; });
+    }
+
+    /* ---------- Header + mobile bar ---------- */
+    var header = document.getElementById('header');
+    var mbar = document.getElementById('mbar');
+    function onScroll() {
+      var y = window.scrollY;
+      header.classList.toggle('solid', y > 40);
+      mbar.classList.toggle('show', y > window.innerHeight * 0.7);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    /* ---------- Nav highlight + reveal ---------- */
+    if ('IntersectionObserver' in window) {
+      var navLinks = {};
+      document.querySelectorAll('.top nav a').forEach(function (a) { navLinks[a.getAttribute('href').slice(1)] = a; });
+      var secObs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var a = navLinks[e.target.id]; if (!a) return;
+          if (e.isIntersecting) { Object.values(navLinks).forEach(function (l) { l.removeAttribute('aria-current'); }); a.setAttribute('aria-current', 'true'); }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(navLinks).forEach(function (id) { var s = document.getElementById(id); if (s) secObs.observe(s); });
+
+      if (!reduce) {
+        var revObs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); revObs.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight) return; // already on screen: leave it be
+          var sibs = el.parentElement.querySelectorAll(':scope > .reveal');
+          el.style.transitionDelay = Math.min(Array.prototype.indexOf.call(sibs, el), 4) * 70 + 'ms';
+          el.classList.add('pre');
+          revObs.observe(el);
+        });
+      }
+    }
+
+    /* ---------- Snow ---------- */
+    var canvas = document.getElementById('snow');
+    var toggle = document.getElementById('snowToggle');
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    var snowReady = false;
+    var flakes = [], running = false, visible = true, raf = 0, W = 0, H = 0, dpr = 1;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(160, W / 9));
+      while (flakes.length < n) flakes.push(mk(true));
+      flakes.length = n;
+    }
+    function mk(any) {
+      var z = Math.random();
+      return { x: Math.random() * W, y: any ? Math.random() * H : -10, r: .6 + z * 2.2, s: .25 + z * .9, d: Math.random() * Math.PI * 2, o: .35 + z * .55 };
+    }
+    var t = 0;
+    function frame() {
+      if (!running || !visible) { raf = 0; return; }
+      t += 0.01;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#fff';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.s; f.x += Math.sin(t + f.d) * .35 + .15;
+        if (f.y > H + 5 || f.x > W + 5) { flakes[i] = mk(false); flakes[i].x = Math.random() * W; continue; }
+        ctx.globalAlpha = f.o;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function setSnow(on) {
+      running = on; toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toggle.querySelector('span').textContent = on ? 'Snow on' : 'Snow off';
+      if (on) { canvas.style.display = ''; if (!raf) raf = requestAnimationFrame(frame); }
+      else { canvas.style.display = 'none'; }
+    }
+    if (ctx && !reduce) {
+      size(); window.addEventListener('resize', size);
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && running && !raf) raf = requestAnimationFrame(frame); }).observe(hero);
+      document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible && running && !raf) raf = requestAnimationFrame(frame); });
+      var m = parseInt(monthFmt.format(new Date()), 10);
+      var winter = m === 12 || m <= 3;
+      var pref = store('calvine-snow');
+      toggle.hidden = false; snowReady = true;
+      setSnow(pref ? pref === 'on' : winter);
+      toggle.addEventListener('click', function () { var on = !running; setSnow(on); store('calvine-snow', on ? 'on' : 'off'); });
+    } else {
+      canvas.style.display = 'none';
+    }
+
+    /* ---------- Composer ---------- */
+    var items = [
+      { id: 'isp',     g: 'remote', label: 'Which internet provider should I get?', price: 0, show: 'Free' },
+      { id: 'virus',   g: 'remote', label: 'Virus or slow computer', price: 99,  show: '$99' },
+      { id: 'help',    g: 'remote', label: 'Printer, email, or password', price: 35, show: '$35 first 30 min' },
+      { id: 'web',     g: 'remote', label: 'A website', price: 400, show: 'from $400', from: true },
+      { id: 'biz',     g: 'remote', label: 'Monthly business care', price: 99, show: 'from $99/mo', from: true },
+      { id: 'broken',  g: 'visit',  label: 'Something is broken', price: 40, show: '$40 diagnostic' },
+      { id: 'ssd',     g: 'visit',  label: 'New SSD', price: 89, show: '$89 + part', from: true },
+      { id: 'newpc',   g: 'visit',  label: 'Set up a new computer', price: 99, show: '$99' },
+      { id: 'build',   g: 'visit',  label: 'Build me a gaming PC', price: 150, show: '$150 + parts', from: true },
+      { id: 'starlink',g: 'visit',  label: 'Starlink', price: 175, show: 'from $175', from: true },
+      { id: 'wifi',    g: 'visit',  label: 'Wi-Fi that reaches', price: 99, show: '$99 + gear', from: true },
+      { id: 'ups',     g: 'visit',  label: 'Battery backup for internet', price: 49, show: '$49 + gear', from: true },
+      { id: 'cable',   g: 'visit',  label: 'Cable run to a desk or console', price: 125, show: 'from $125', from: true },
+      { id: 'failover',g: 'visit',  label: 'Second internet with switch-over', price: 99, show: '$99 + gear', from: true },
+      { id: 'barn',    g: 'visit',  label: 'Internet to the barn', price: 250, show: 'from $250 + gear', from: true },
+      { id: 'phone',   g: 'visit',  label: 'Phone screen or battery', price: null, show: 'Quoted + part' },
+      { id: 'console', g: 'visit',  label: 'Xbox or PlayStation', price: null, show: 'Quoted' },
+      { id: 'cams',    g: 'visit',  label: 'Cameras', price: null, show: 'Quoted' }
+    ];
+    var byId = {};
+    items.forEach(function (it) {
+      byId[it.id] = it;
+      var lab = document.createElement('label'); lab.className = 'chip';
+      lab.innerHTML = '<input type="checkbox" value="' + it.id + '"><span>' + it.label + '</span>';
+      document.getElementById('chips-' + it.g).appendChild(lab);
+    });
+
+    var form = document.getElementById('composer');
+    var townSel = document.getElementById('town');
+    var nameIn = document.getElementById('name');
+    var details = document.getElementById('details');
+    var linesEl = document.getElementById('lines');
+    var totalEl = document.getElementById('total');
+    var titleEl = document.getElementById('ticketTitle');
+    var fineEl = document.getElementById('fine');
+    var send = document.getElementById('send');
+
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    function update() {
+      var picked = Array.prototype.map.call(form.querySelectorAll('.chips input:checked'), function (i) { return byId[i.value]; });
+      var tv = townSel.value.split('|'), fee = parseInt(tv[0], 10), town = tv[1];
+      var needsVisit = picked.some(function (p) { return p.g === 'visit'; });
+      var html = '', sum = 0, quoted = false, from = false;
+      picked.forEach(function (p) {
+        html += '<li><span>' + esc(p.label) + '</span><b>' + esc(p.show) + '</b></li>';
+        if (p.price == null) quoted = true; else sum += p.price;
+        if (p.from) from = true;
+      });
+      if (picked.length) {
+        if (needsVisit) {
+          // Trip is free once the work itself reaches $400 (parts and gear aren't in these prices).
+          var waived = fee > 0 && sum >= 400;
+          var feeTxt = fee < 0 ? 'Ask' : fee === 0 || waived ? 'Free' : '$' + fee;
+          if (waived) feeTxt = 'Free on $400+ jobs';
+          html += '<li><span>Trip fee, ' + esc(town) + '</span><b>' + feeTxt + '</b></li>';
+          if (fee > 0 && !waived) sum += fee;
+          if (fee < 0) quoted = true;
+        } else {
+          html += '<li><span>Trip fee</span><b>None, it’s remote</b></li>';
+        }
+      }
+      linesEl.innerHTML = html || '<li class="empty">Nothing picked yet.</li>';
+      titleEl.textContent = !picked.length ? 'Pick something to start' : needsVisit ? (picked.every(function (p) { return p.g === 'visit'; }) ? 'A trip out to you' : 'Some remote, some on site') : 'All from the workshop';
+      totalEl.textContent = !picked.length ? '—' : sum ? '$' + sum + (from || quoted ? '+' : '') : quoted ? 'Quoted' : 'Free';
+      fineEl.textContent = quoted && sum ? 'Plus whatever I quote for the rest. I’ll write back with the real number before I start.' : 'A rough idea from the price sheet. I’ll write back with the real number before I start.';
+
+      var subject = picked.length ? 'Help with: ' + picked.map(function (p) { return p.label.toLowerCase(); }).join(', ') : 'Computer help';
+      var body = 'Hi,\n\n' +
+        (details.value.trim() ? details.value.trim() + '\n\n' : 'Here’s what’s going on:\n\n\n') +
+        (picked.length ? 'What I picked on the site:\n' + picked.map(function (p) { return '- ' + p.label + ' (' + p.show + ')'; }).join('\n') + '\n\n' : '') +
+        'I’m in: ' + town + '\n\n' +
+        'Thanks,\n' + (nameIn.value.trim() || '');
+      send.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      lastMsg = 'To: ' + EMAIL + '\nSubject: ' + subject + '\n\n' + body;
+      if (!fallback.hidden) fallback.value = lastMsg;
+    }
+    var lastMsg = '';
+    var fallback = document.getElementById('msgFallback');
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    update();
+
+    // Copy buttons. If the clipboard is refused, show the text selected so it can be copied by hand.
+    function copyText(btn, text, label, okMsg, onFail) {
+      function done() { btn.textContent = okMsg; setTimeout(function () { btn.textContent = label; }, 2400); }
+      try {
+        navigator.clipboard.writeText(text).then(done, onFail);
+      } catch (e) { onFail(); }
+    }
+    var copyBtn = document.getElementById('copy');
+    copyBtn.addEventListener('click', function () {
+      copyText(copyBtn, EMAIL, 'Copy ' + EMAIL, 'Copied the address', function () { copyBtn.textContent = EMAIL; });
+    });
+    var copyMsg = document.getElementById('copyMsg');
+    copyMsg.addEventListener('click', function () {
+      copyText(copyMsg, lastMsg, 'Copy the message', 'Copied. Paste it into an email.', function () {
+        fallback.hidden = false; fallback.value = lastMsg; fallback.focus(); fallback.select();
+      });
+    });
+    weather(); setInterval(weather, 15 * 60 * 1000);
+
+    /* ---------- Provider finder ---------- */
+    var TYPES = {
+      wire: { name: 'Fiber or cable', what: 'A line run right to the house, like a phone line.', who: 'Zito Media, AT&T Fiber, where they reach',
+        pick: 'Go with whichever company runs the line on your street, Zito Media or AT&T Fiber.',
+        warn: '',
+        mine: 'I can add mesh Wi-Fi so it reaches the whole house.' },
+      local: { name: 'Local fixed wireless', what: 'A small dish on your roof, aimed at their tower on the mountain.', who: 'Yeti Internet, Frazier Mountain Internet, DR Internet',
+        pick: 'Yeti Internet, Frazier Mountain Internet, or DR Internet. It comes down to which tower your roof can see, and I’ll find out which one that is.',
+        warn: 'Needs a clear line from your roof to their tower.',
+        mine: 'They put the radio on the roof. I can do the Wi-Fi inside and the link out to the shop.' },
+      cell: { name: '5G home internet', what: 'A box inside the house that runs on the cell network, like your phone.', who: 'T-Mobile Home Internet, AT&T Internet Air, Verizon',
+        pick: 'Use the same carrier your phone is on, since you already know it gets signal at your house.',
+        warn: 'Only as good as your cell signal, and it can slow down in the evening.',
+        mine: 'I’ll find the best window for the box, and add mesh if it doesn’t reach.' },
+      star: { name: 'Starlink', what: 'A dish that talks to satellites. You buy the kit and pay Starlink monthly.', who: 'Starlink',
+        warn: 'Needs a clear view of the sky, mostly to the north. Pines block it, heavy snow can knock it out for a bit, and the kit costs up front.',
+        mine: 'Starlink install from $175: mount, cable, and setup. I do the roof.' },
+      geo: { name: 'Old-style satellite', what: 'A dish aimed at one satellite far out in space.', who: 'Viasat, HughesNet',
+        pick: 'Viasat or HughesNet.',
+        warn: 'Long delay makes video calls and gaming rough, and data limits are common.',
+        mine: 'Email me before you sign. There’s usually a better option.' }
+    };
+    var finder = document.getElementById('finder');
+    var picksEl = document.getElementById('picks');
+    function val(n) { var i = finder.querySelector('input[name="' + n + '"]:checked'); return i ? i.value : ''; }
+    function rankProviders() {
+      var a = { use: val('use'), signal: val('signal'), sky: val('sky'), spot: val('spot'), wire: val('wire'), data: val('data') };
+      var s = { wire: 0, local: 30, cell: 25, star: 35, geo: 5 };
+      var why = { wire: [], local: [], cell: [], star: [], geo: [] };
+      function add(t, n, r) { s[t] += n; if (r && n > 0) why[t].push(r); }
+
+      if (a.wire === 'yes') add('wire', 100, 'It’s on your street, and nothing up here beats a wire.');
+      else if (a.wire === 'no') s.wire = -999;
+      else add('wire', 5, 'Worth checking. If it reaches you, it’s the best option.');
+
+      if (a.use === 'basic') { add('local', 10, 'Plenty for streaming and browsing.'); add('cell', 10, 'Plenty for streaming and browsing.'); add('star', 5); }
+      if (a.use === 'calls') { add('wire', 20, 'Steadiest for video calls.'); add('star', 10, 'Low enough delay for video calls.'); add('local', 5); add('cell', 5); s.geo -= 30; }
+      if (a.use === 'gaming') { add('wire', 25, 'Lowest ping for gaming.'); add('star', 5, 'Good enough for most online games.'); add('cell', 5); s.geo -= 60; }
+      if (a.use === 'mixed') { add('local', 5); add('cell', 5); add('star', 5); s.geo -= 10; }
+
+      if (a.signal === 'good') add('cell', 35, 'Your phone signal is good, which is what 5G home internet runs on.');
+      if (a.signal === 'weak') s.cell -= 15;
+      if (a.signal === 'none') s.cell = -999;
+
+      if (a.sky === 'open') add('star', 20, 'Open sky is exactly what Starlink needs.');
+      if (a.sky === 'heavy') { s.star -= 40; s.local -= 15; s.cell -= 5; }
+      if (a.sky === 'some') s.local -= 5;
+
+      if (a.data === 'light') { add('cell', 10, 'Light use suits a cheaper plan.'); add('local', 10, 'Light use suits a cheaper plan.'); }
+      if (a.data === 'heavy') { add('wire', 10, 'Handles heavy downloads best.'); add('star', 10, 'Unlimited data, and fast enough for a busy house.'); s.cell -= 5; s.geo -= 40; }
+
+      if (a.spot === 'high') add('local', 20, 'Up on a ridge you’re likely to see one of their towers.');
+      if (a.spot === 'low') { s.local -= 25; s.cell -= 10; add('star', 10, 'In a canyon, the sky is often easier to reach than a tower.'); }
+
+
+      return Object.keys(s).filter(function (k) { return s[k] > 0; })
+        .sort(function (x, y) { return s[y] - s[x]; }).slice(0, 3)
+        .map(function (k) { return { k: k, why: why[k] }; });
+    }
+    // What I'd do at their place, worked out from the answers. `id` ticks the matching email-builder option.
+    function myJobs(k, alt) {
+      var wifi = val('wifi'), use = val('use'), sky = val('sky'), power = val('power'), data = val('data'), jobs = [], notes = [], tips = [];
+      if (k === 'star') {
+        jobs.push({ id: 'starlink', name: 'Starlink install, mounted up high where snow won’t pile around it', price: 175, show: 'from $175' });
+        tips.push(sky === 'open'
+          ? 'Before you buy: run the obstruction check in the Starlink app to confirm the sky is clear.'
+          : 'Before you buy: run the obstruction check in the Starlink app, or I’ll come do it. With trees around, it may need a taller pole mount.');
+      }
+      if (k === 'cell') tips.push('Before you buy: check your address on the carrier’s coverage map. Coverage up here is patchy.');
+      if (k === 'local') tips.push('Before you sign: ask what speed you’ll get at your house' + (data === 'heavy' ? ', and whether there are data limits or overage charges.' : '.'));
+      if (k === 'wire') tips.push('Before you count on it: check your exact address. It only reaches some streets.');
+      if (wifi === 'rooms') jobs.push({ id: 'wifi', name: 'Mesh Wi-Fi so the whole house gets signal', price: 99, show: '$99 + gear', gear: true });
+      if (wifi === 'shop') jobs.push({ id: 'barn', name: 'Wireless bridge out to the shop or barn', price: 250, show: 'from $250 + gear', gear: true });
+      if (power === 'yes' || power === 'critical') jobs.push({ id: 'ups', name: 'Battery backup, so the internet stays up when the power drops', price: 49, show: '$49 + gear', gear: true });
+      if (wifi === 'none' && k === 'local') notes.push('They install their radio on the roof. I can set up the Wi-Fi and your devices after.');
+      if (wifi === 'none' && k === 'cell') notes.push('The 5G box plugs in. I’ll help you find the window where it gets the best signal.');
+      if (wifi === 'none' && k === 'wire') notes.push('The provider runs the line. I can set up the Wi-Fi and your devices after.');
+      if (power === 'critical') {
+        jobs.push({ id: 'failover', name: (alt ? 'Backup ' + (alt === 'star' ? 'Starlink' : TYPES[alt].name.charAt(0).toLowerCase() + TYPES[alt].name.slice(1)) : 'A second internet connection') + ' that takes over automatically when the main one drops', price: 99, show: '$99 + gear', gear: true });
+      }
+      if (use === 'gaming') jobs.push({ id: 'cable', name: 'A cable run to the gaming PC or console', price: 125, show: 'from $125', gear: true });
+      if (use === 'calls') jobs.push({ id: 'cable', name: 'A cable run to your desk, for steady video calls', price: 125, show: 'from $125', gear: true });
+      return { jobs: jobs, notes: notes, tips: tips };
+    }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    var altsEl = document.getElementById('alts');
+    var lastPlan = null;
+    function renderPicks() {
+      var list = rankProviders();
+      picksEl.innerHTML = ''; altsEl.innerHTML = '';
+      if (!list.length) {
+        var none = el('article', 'pick best');
+        none.appendChild(el('h3', null, 'Let me look'));
+        none.appendChild(el('p', null, 'Nothing obvious fits that combination. Email me your address and I’ll check what reaches you.'));
+        picksEl.appendChild(none); lastPlan = { top: null, jobs: [], notes: [] };
+        return;
+      }
+      var top = list[0], t = TYPES[top.k], alt = list[1] ? list[1].k : null, mine = myJobs(top.k, alt);
+      lastPlan = { top: top.k, jobs: mine.jobs, notes: mine.notes };
+
+      var card = el('article', 'pick best plan');
+      var head = el('div', 'pick-head'); head.appendChild(el('h3', null, 'Your plan')); head.appendChild(el('span', 'rank', 'From your answers'));
+      card.appendChild(head);
+
+      var s1 = el('div', 'step'); s1.appendChild(el('span', 'num', '1'));
+      var b1 = el('div'); b1.appendChild(el('p', 'step-title', t.name));
+      b1.appendChild(el('p', 'what', t.what));
+      if (t.pick) b1.appendChild(el('p', 'who', t.pick));
+      if (top.why.length) { var ul = el('ul', 'reasons'); top.why.slice(0, 2).forEach(function (w) { ul.appendChild(el('li', null, w)); }); b1.appendChild(ul); }
+      if (t.warn) b1.appendChild(el('p', 'warn', t.warn));
+      mine.tips.forEach(function (x) { b1.appendChild(el('p', 'tip', x)); });
+      // One answer, plus a plan B in a single line, instead of a list of options to choose between.
+      if (alt && val('power') !== 'critical') b1.appendChild(el('p', 'warn', 'Plan B if it doesn’t reach your house: ' + TYPES[alt].name + '. I’ll check both against your address.'));
+      s1.appendChild(b1); card.appendChild(s1);
+
+      var s2 = el('div', 'step'); s2.appendChild(el('span', 'num', '2'));
+      var b2 = el('div'); b2.appendChild(el('p', 'step-title', 'I set it up'));
+      if (mine.jobs.length) {
+        var jl = el('ul', 'plan-jobs');
+        mine.jobs.forEach(function (j) { var li = el('li'); li.appendChild(el('span', null, j.name)); li.appendChild(el('b', null, j.show)); jl.appendChild(li); });
+        b2.appendChild(jl);
+      }
+      mine.notes.forEach(function (n) { b2.appendChild(el('p', 'warn', n)); });
+      if (!mine.jobs.length && !mine.notes.length) b2.appendChild(el('p', 'warn', 'Honestly, you might not need me. If something acts up later, I’m a screen share away.'));
+      s2.appendChild(b2); card.appendChild(s2);
+
+      var foot = el('div', 'plan-foot');
+      var sum = 0, gear = false, quoted = false;
+      mine.jobs.forEach(function (j) { if (j.price) sum += j.price; else quoted = true; if (j.gear || j.id === 'starlink') gear = true; });
+      if (sum || quoted) {
+        var tot = el('div', 'total'); tot.appendChild(el('span', null, 'My part starts around'));
+        tot.appendChild(el('b', null, sum ? '$' + sum + (quoted || gear ? '+' : '') : 'Quoted')); foot.appendChild(tot);
+      }
+      // What happens after they email: who signs up for what, and when I come out.
+      var signUp = {
+        star: 'You order the Starlink kit online or at a store, and it ships to you.',
+        cell: 'You order the box from the carrier, and it ships to you. No install needed.',
+        local: 'You call the provider to sign up, and they come put their radio on the roof.',
+        wire: 'You call the provider to sign up, and they run the line to the house.',
+        geo: 'You sign up with the provider, and they install the dish.'
+      }[top.k];
+      var steps = ['I check your address and write back. That part is free.',
+        signUp + ' You pay them monthly, not me. If you want, I’ll walk you through signing up over a screen share, free. You type in your own card details.'];
+      if (mine.jobs.length) { steps.push('Once it’s in, I come out and set up the rest.'); steps.push('You pay me when it all works.'); }
+      else steps.push('If anything gives you trouble setting it up, I’m a screen share away.');
+      foot.appendChild(el('p', 'plan-next-head', 'What happens next'));
+      var ol = el('ol', 'plan-next'); steps.forEach(function (x) { ol.appendChild(el('li', null, x)); }); foot.appendChild(ol);
+      foot.appendChild(el('p', 'fine', 'The trip fee depends on your town, and it’s free if my part comes to $400 or more. I confirm every price before I start.'));
+      var go = el('a', 'btn btn-gold', 'Send me this plan'); go.href = '#write'; go.id = 'finderAsk';
+      go.addEventListener('click', sendPlan);
+      foot.appendChild(go);
+      card.appendChild(foot);
+      picksEl.appendChild(card);
+
+    }
+    // "Send me this plan" fills in the email builder: ticks the matching jobs and writes the plan out.
+    function sendPlan(e) {
+      // Scroll here ourselves instead of following the #write link, which can misbehave inside embedded viewers.
+      if (e) e.preventDefault();
+      var p = lastPlan || { jobs: [], notes: [] };
+      Array.prototype.forEach.call(form.querySelectorAll('.chips input'), function (i) { i.checked = false; });
+      ['isp'].concat(p.jobs.map(function (j) { return j.id; })).forEach(function (id) {
+        var box = id && form.querySelector('input[value="' + id + '"]'); if (box) box.checked = true;
+      });
+      var answers = Array.prototype.map.call(finder.querySelectorAll('input:checked'), function (i) {
+        return '- ' + i.closest('fieldset').querySelector('legend').textContent + ' ' + i.nextElementSibling.textContent;
+      });
+      details.value = 'Here’s the plan the site gave me. Can you check it against my address?\n\nMy address: \n\n' +
+        (p.top ? 'Internet: ' + TYPES[p.top].name + (TYPES[p.top].who !== TYPES[p.top].name ? ' (' + TYPES[p.top].who + ')' : '') + '\n' : '') +
+        (p.jobs.length ? 'Your part:\n' + p.jobs.map(function (j) { return '- ' + j.name + ' (' + j.show + ')'; }).join('\n') + '\n' : '') +
+        '\nMy answers:\n' + answers.join('\n');
+      update();
+      var note = document.getElementById('planned');
+      note.hidden = false;
+      note.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      note.focus({ preventScroll: true });
+    }
+
+    // One question at a time. The plan appears after the last answer.
+    var qList = finder.querySelectorAll('fieldset');
+    var qCount = document.getElementById('qcount'), qProg = document.getElementById('qprog'), qBack = document.getElementById('qback');
+    var results = document.getElementById('results'), qWrap = document.getElementById('qwrap');
+    var qCur = 0, qTimer = 0;
+    function showQ(i) {
+      qCur = i;
+      Array.prototype.forEach.call(qList, function (f, j) { f.hidden = j !== i; });
+      qCount.textContent = 'Question ' + (i + 1) + ' of ' + qList.length;
+      qProg.style.width = (i / qList.length * 100) + '%';
+      qBack.hidden = i === 0;
+    }
+    function finishQuiz() {
+      qProg.style.width = '100%';
+      qWrap.hidden = true; results.hidden = false;
+      setTimeout(function () { var h = document.getElementById('resultsHead'); if (h) h.focus({ preventScroll: true }); }, 50);
+      renderPicks();
+      document.getElementById('provider').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    finder.addEventListener('change', function () {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(function () { if (qCur < qList.length - 1) showQ(qCur + 1); else finishQuiz(); }, reduce ? 0 : 260);
+    });
+    qBack.addEventListener('click', function () { if (qCur > 0) showQ(qCur - 1); });
+    document.getElementById('qredo').addEventListener('click', function () {
+      results.hidden = true; qWrap.hidden = false; showQ(0);
+      qList[0].querySelector('input').focus();
+    });
+    showQ(0);
+  })();
+  </script>
+</body>
+</html>

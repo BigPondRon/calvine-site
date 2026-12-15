@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mountain Internet Check-In · Calvine Computers</title>
+  <meta name="description" content="Tell me what internet you have on your street and how it really works. I'm building a street-by-street guide for the Mountain Communities.">
+  <meta name="theme-color" content="#1d322d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d322d'/%3E%3Cpath fill='%23f3eee6' d='M0 23l7-9 6 6 8-11 11 9v7a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z'/%3E%3Cpath fill='%23e9b949' d='M21 9l3 2.4-3 .9-2.2-1.4z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+  <style>
+    :root {
+      --paper: #f3eee6; --card: #fbf8f3; --ink: #2a241e; --muted: #51483e; --line: #e0d5c8; --leader: #cbbba8;
+      --spruce: #1d322d; --spruce-ink: #f3eee6; --sand: #e8ddcf; --copper: #8a5634;
+      --sign: #0d5c3f; --sign-ink: #ffffff; --gold: #e9b949; --gold-ink: #2a1f00;
+      --serif: "Source Serif 4", Georgia, "Palatino Linotype", serif;
+      --sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #141815; --card: #1b201c; --ink: #ece6dc; --muted: #c2b8ab; --line: #2c332e; --leader: #4a514b;
+        --spruce: #0e1a17; --sand: #ddd1c1; --copper: #d9a27a; --sign: #0f6646; color-scheme: dark; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.55; }
+    a { color: var(--copper); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+    h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    .wrap { width: min(720px, 100% - 32px); margin-inline: auto; }
+    .top { background: var(--spruce); color: var(--spruce-ink); padding-top: env(safe-area-inset-top); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+    .logo { color: var(--spruce-ink); text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+    .logo svg { width: 28px; height: 28px; }
+    .top a.back { color: var(--sand); font-size: .95rem; }
+    .intro { background: var(--spruce); color: var(--spruce-ink); padding-block: 24px 40px; }
+    .intro .wrap { display: grid; gap: 14px; }
+    .label { font-family: var(--mono); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+    h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
+    .intro p { color: var(--sand); font-size: 1.1rem; max-width: 36rem; }
+    .promise { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .95rem; color: var(--sand); }
+    .promise span::before { content: "✓ "; color: var(--gold); font-weight: 700; }
+
+    form { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 4vw, 32px); display: grid; gap: 28px; margin-block: -20px 48px; position: relative; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 10px; }
+    legend, .q { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; letter-spacing: -.01em; padding: 0; margin-bottom: 4px; }
+    .opt { color: var(--muted); font-family: var(--sans); font-weight: 400; font-size: .9rem; letter-spacing: 0; }
+    .hint { color: var(--muted); font-size: .95rem; margin-top: -4px; }
+    .field { display: grid; gap: 8px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    select, textarea, input[type="text"], input[type="email"], input[type="number"] {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+      border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    }
+    select:focus, textarea:focus, input:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 3px color-mix(in srgb, var(--copper) 20%, transparent); }
+    textarea { min-height: 110px; resize: vertical; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .choice { position: relative; }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice span { display: grid; gap: 2px; min-height: 56px; align-content: center; padding: 12px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); cursor: pointer; font-weight: 700; }
+    .choice span small { font-weight: 400; color: var(--muted); font-size: .9rem; }
+    .choice:hover span { border-color: var(--sign); }
+    .choice input:checked + span { background: var(--sign); border-color: var(--sign); color: var(--sign-ink); }
+    .choice input:checked + span small { color: rgba(255,255,255,.85); }
+    .choice input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--gold); color: var(--gold-ink); font: 700 1.08rem var(--sans); cursor: pointer; justify-self: start; box-shadow: 0 8px 24px -10px rgba(233,185,73,.7); }
+    .btn:hover { background: #f2c75b; }
+    .fine { color: var(--muted); font-size: .9rem; }
+    .hp { position: absolute; left: -9999px; }
+    footer { color: var(--muted); font-size: .9rem; padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+    @media (max-width: 560px) { .choices, .row2 { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f3eee6" fill-opacity=".1"/><path fill="#f3eee6" d="M2 25l6-8 5 5 8-12 9 8v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="#e9b949" d="M21 10l3 2.6-3 .8-2.4-1.4z"/></svg>Calvine Computers</a>
+      <a class="back" href="/">Back to the site</a>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <span class="label">Mountain internet check-in</span>
+      <h1>How’s the internet on your street?</h1>
+      <p>The providers’ maps say they cover everything. They don’t. I’m building a street-by-street guide to what actually works up here, from people who live with it. Two minutes, and it helps your neighbors.</p>
+      <div class="promise"><span>Street only, no house number</span><span>I never post anyone’s answers</span><span>Not paid by any provider</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <form name="internet-survey" method="POST" action="/survey-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="internet-survey">
+      <p class="hp"><label>Leave this empty: <input name="bot-field"></label></p>
+
+      <div class="row2">
+        <div class="field">
+          <label class="q" for="town">Where do you live?</label>
+          <select id="town" name="town" required>
+            <option value="">Pick one</option>
+            <option>Lake of the Woods</option>
+            <option>Frazier Park</option>
+            <option>Piñon Pines</option>
+            <option>Pine Mountain Club</option>
+            <option>Lebec</option>
+            <option>Gorman</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="q" for="street">What street?</label>
+          <input type="text" id="street" name="street" required autocomplete="address-line1" placeholder="Street name, no house number">
+        </div>
+      </div>
+      <div class="field">
+        <label class="q" for="landmark">Near anything? <span class="opt">(optional)</span></label>
+        <input type="text" id="landmark" name="landmark" placeholder="e.g. behind the bank, top of the hill, end of the road">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label class="q" for="provider">Who’s your internet with?</label>
+          <select id="provider" name="provider" required>
+            <option value="">Pick one</option>
+            <option>Starlink</option>
+            <option>Yeti Internet</option>
+            <option>Frazier Mountain Internet</option>
+            <option>DR Internet</option>
+            <option>T-Mobile Home Internet</option>
+            <option>AT&amp;T Internet Air</option>
+            <option>Verizon 5G Home</option>
+            <option>AT&amp;T Fiber</option>
+            <option>Zito Media</option>
+            <option>Viasat</option>
+            <option>HughesNet</option>
+            <option>Just my phone’s hotspot</option>
+            <option>No internet at home</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="q" for="years">How long have you had it?</label>
+          <select id="years" name="how_long">
+            <option value="">Pick one</option>
+            <option>Less than 6 months</option>
+            <option>6 months to 2 years</option>
+            <option>More than 2 years</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>How well does it actually work?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="quality" value="Great" required><span>Great<small>I never think about it</small></span></label>
+          <label class="choice"><input type="radio" name="quality" value="Fine"><span>Fine<small>Hiccups now and then</small></span></label>
+          <label class="choice"><input type="radio" name="quality" value="Spotty"><span>Spotty<small>Drops or slows down a lot</small></span></label>
+          <label class="choice"><input type="radio" name="quality" value="Bad"><span>Bad<small>Barely usable</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>When is it at its worst? <span class="opt">(pick any)</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="worst" value="Evenings"><span>Evenings</span></label>
+          <label class="choice"><input type="checkbox" name="worst" value="Wind and storms"><span>Wind and storms</span></label>
+          <label class="choice"><input type="checkbox" name="worst" value="Snow"><span>Snow</span></label>
+          <label class="choice"><input type="checkbox" name="worst" value="Power outages"><span>Power outages</span></label>
+          <label class="choice"><input type="checkbox" name="worst" value="Certain rooms"><span>In certain rooms</span></label>
+          <label class="choice"><input type="checkbox" name="worst" value="No pattern"><span>No pattern</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Would you tell a neighbor to get it?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="recommend" value="Yes"><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="recommend" value="Only if nothing else works"><span>Only if nothing else works</span></label>
+          <label class="choice"><input type="radio" name="recommend" value="No"><span>No</span></label>
+          <label class="choice"><input type="radio" name="recommend" value="Not sure"><span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <div class="row2">
+        <div class="field">
+          <label class="q" for="speed">Speed test result <span class="opt">(optional)</span></label>
+          <input type="number" id="speed" name="download_mbps" min="0" max="5000" inputmode="decimal" placeholder="Download, in Mbps">
+          <p class="hint">Run one at <a href="https://www.speedtest.net" target="_blank" rel="noopener">speedtest.net</a> if you like.</p>
+        </div>
+        <div class="field">
+          <label class="q" for="cost">Monthly bill <span class="opt">(optional)</span></label>
+          <input type="number" id="cost" name="monthly_cost" min="0" max="2000" inputmode="decimal" placeholder="$ per month">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q" for="notes">Anything else? <span class="opt">(optional)</span></label>
+        <textarea id="notes" name="notes" placeholder="What you tried before, what fixed it, which spot on the property has no signal, anything a neighbor should know."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q" for="email">Want to hear what I find for your street? <span class="opt">(optional)</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="Your email">
+        <p class="hint">Only for that. No newsletter, and I don’t share it.</p>
+      </div>
+
+      <button class="btn" type="submit">Send my answers</button>
+      <p class="fine">Questions? Email <a href="mailto:service@calvine.net">service@calvine.net</a>.</p>
+    </form>
+  </main>
+
+  <footer class="wrap">
+    <p>Calvine Computers · Lake of the Woods, California</p>
+  </footer>
+</body>
+</html>

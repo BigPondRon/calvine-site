@@ -1320,7 +1320,7 @@
     /* ---------- The herd: three Holsteins and a calf grazing in the bottom-left corner, like the ranches up here ---------- */
     // They stand on the little hill on the near ridge, just right of the corner. off is screen pixels from the hilltop,
     // dy staggers them up and down the slope (scene units, bigger = lower). dir -1 faces left.
-    var HERD = [{ off: -66, dy: 6.5, dir: 1, size: 1 }, { off: -16, dy: .5, dir: -1, size: 1 }, { off: 6, dy: 5.5, dir: 1, size: .6, calf: true }, { off: 32, dy: 2, dir: 1, size: 1 }];
+    var HERD = [{ off: -56, dy: 6.5, dir: 1, size: 1 }, { off: -16, dy: .5, dir: -1, size: 1 }, { off: 6, dy: 5.5, dir: 1, size: .6, calf: true }, { off: 32, dy: 2, dir: 1, size: 1 }];
     var cowTpl = document.getElementById('cow');
     HERD.forEach(function (c, i) {
       c.el = i ? cowTpl.cloneNode(true) : cowTpl;

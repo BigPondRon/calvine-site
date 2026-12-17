@@ -4,49 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Calvine Computers</title>
-  <meta name="description" content="Remote computer help from a workshop in Lake of the Woods, California. Virus cleanup, slow computers, websites, PC repair, phone screens, Xbox and PlayStation, Starlink, Wi-Fi, and cameras. House calls for repairs, delivery, and installs.">
-  <meta name="theme-color" content="#1d322d">
+  <meta name="description" content="Computer repair and tech help from a workshop in Lake of the Woods, California. Screen-share fixes, PC repair, phones and consoles, Starlink, Wi-Fi, and cameras for the Mountain Communities.">
+  <meta name="theme-color" content="#10201c">
   <meta property="og:title" content="Calvine Computers">
-  <meta property="og:description" content="Computer repair and tech help for the Mountain Communities, from a workshop in Lake of the Woods, CA.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d322d'/%3E%3Cpath fill='%23f3eee6' d='M0 23l7-9 6 6 8-11 11 9v7a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z'/%3E%3Cpath fill='%23e9b949' d='M21 9l3 2.4-3 .9-2.2-1.4z'/%3E%3C/svg%3E">
+  <meta property="og:description" content="The computer shop on the mountain. Lake of the Woods, CA.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310201c'/%3E%3Cpath fill='%23eef2ef' d='M0 23l7-9 6 6 8-11 11 9v7a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z'/%3E%3Cpath fill='%23e9b949' d='M21 9l3 2.4-3 .9-2.2-1.4z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nanum+Pen+Script&family=Overpass+Mono:wght@500;700&family=Overpass:ital,wght@0,700;0,900;1,900&display=swap">
   <style>
+    /* Layout: a live mountain sky up top, then one road-sign page on snow-white paper. */
     :root {
-      --paper: #f3eee6;
-      --card: #fbf8f3;
-      --ink: #2a241e;
-      --muted: #51483e;
-      --line: #e0d5c8;
-      --leader: #cbbba8;
-      --spruce: #1d322d;
-      --spruce-2: #243c36;
-      --spruce-ink: #f3eee6;
-      --sand: #e8ddcf;
-      --copper: #8a5634;
+      --snow: #eef2ef;
+      --card: #f9fbf9;
+      --ink: #14201c;
+      --muted: #4b5a55;
+      --line: #d3dcd7;
+      --leader: #aab8b1;
+      --pine: #10201c;
+      --pine-2: #172b26;
+      --pine-ink: #edf2ee;
+      --pine-muted: #b9c8c1;
       --sign: #0d5c3f;
       --sign-ink: #ffffff;
       --gold: #e9b949;
-      --gold-ink: #2a1f00;
-      --shadow: 0 1px 2px rgba(42,36,30,.06), 0 18px 40px -22px rgba(42,36,30,.38);
-      --serif: "Source Serif 4", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --gold-ink: #241a00;
+      --link: #0d5c3f;
+      --shadow: 0 1px 2px rgba(16,32,28,.06), 0 20px 40px -24px rgba(16,32,28,.45);
+      --road: "Overpass", "Segoe UI", system-ui, sans-serif;
       --sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      --mono: "Overpass Mono", ui-monospace, Consolas, monospace;
+      --hand: "Nanum Pen Script", "Segoe Print", "Bradley Hand", cursive;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --paper: #141815; --card: #1b201c; --ink: #ece6dc; --muted: #c2b8ab; --line: #2c332e; --leader: #4a514b;
-        --spruce: #0e1a17; --spruce-2: #13221e; --sand: #ddd1c1; --copper: #d9a27a;
-        --sign: #0f6646; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -22px rgba(0,0,0,.8);
+        --snow: #0e1513; --card: #151f1c; --ink: #e5ece8; --muted: #a8b7b0; --line: #25332e; --leader: #3e4e48;
+        --pine: #0a1210; --pine-2: #111d1a; --sign: #0f6646; --link: #8fd6b0;
+        --shadow: 0 1px 2px rgba(0,0,0,.4), 0 20px 40px -24px rgba(0,0,0,.85);
         color-scheme: dark;
       }
     }
     :root[data-theme="dark"] {
-      --paper: #141815; --card: #1b201c; --ink: #ece6dc; --muted: #c2b8ab; --line: #2c332e; --leader: #4a514b;
-      --spruce: #0e1a17; --spruce-2: #13221e; --sand: #ddd1c1; --copper: #d9a27a;
-      --sign: #0f6646; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -22px rgba(0,0,0,.8);
+      --snow: #0e1513; --card: #151f1c; --ink: #e5ece8; --muted: #a8b7b0; --line: #25332e; --leader: #3e4e48;
+      --pine: #0a1210; --pine-2: #111d1a; --sign: #0f6646; --link: #8fd6b0;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 20px 40px -24px rgba(0,0,0,.85);
       color-scheme: dark;
     }
 
@@ -56,518 +58,430 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 1.125rem;
-      line-height: 1.55;
-      text-rendering: optimizeLegibility;
-    }
+    body { margin: 0; background: var(--snow); color: var(--ink); font-family: var(--sans); font-size: 1.125rem; line-height: 1.55; }
     ::selection { background: var(--gold); color: var(--gold-ink); }
-    a { color: var(--copper); text-underline-offset: .18em; }
+    a { color: var(--link); text-underline-offset: .18em; }
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
     h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
-    h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); line-height: 1.02; }
-    h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
-    h3 { font-size: 1.35rem; }
+    h1, h2, h3 { font-family: var(--road); font-weight: 900; letter-spacing: -.025em; line-height: 1; text-wrap: balance; }
+    h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+    h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
     p { text-wrap: pretty; }
+    [hidden] { display: none !important; }
 
     .wrap {
-      width: min(1120px, 100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));
-      margin-inline: auto;
+      width: min(1152px, 100%); margin-inline: auto;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
     }
-    .label {
-      font-family: var(--mono);
-      font-size: .78rem;
-      font-weight: 500;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--copper);
-    }
-    section[id] { scroll-margin-top: 76px; }
+    section[id] { scroll-margin-top: 72px; }
     .skip { position: absolute; left: 12px; top: -60px; background: var(--card); color: var(--ink); padding: 10px 14px; z-index: 50; border-radius: 4px; }
-    .skip:focus { top: calc(12px + env(safe-area-inset-top)); }
+    .skip:focus { top: calc(12px + env(safe-area-inset-top, 0px)); }
+    .scrawl { font-family: var(--hand); font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--link); letter-spacing: 0; }
 
     /* ---------- Header ---------- */
-    .top {
-      position: fixed; inset: 0 0 auto; z-index: 20;
-      padding-top: env(safe-area-inset-top);
-      color: var(--spruce-ink);
-      transition: background-color .3s ease, box-shadow .3s ease;
-    }
-    .top.solid {
-      background: color-mix(in srgb, var(--spruce) 88%, transparent);
-      backdrop-filter: blur(14px) saturate(1.3);
-      -webkit-backdrop-filter: blur(14px) saturate(1.3);
-      box-shadow: 0 1px 0 rgba(243,238,230,.08);
-    }
+    .top { position: fixed; inset: 0 0 auto; z-index: 20; padding-top: env(safe-area-inset-top, 0px); color: var(--pine-ink); transition: background-color .3s ease, box-shadow .3s ease; }
+    .top.solid { background: color-mix(in srgb, var(--pine) 90%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 1px 0 rgba(237,242,238,.08); }
     .bar { display: flex; align-items: center; gap: 12px 28px; padding-block: 14px; }
-    .logo { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--spruce-ink); text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 1.28rem; letter-spacing: -.02em; }
+    .logo { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--pine-ink); text-decoration: none; font-family: var(--road); font-weight: 900; font-size: 1.2rem; letter-spacing: -.02em; }
     .logo svg { width: 30px; height: 30px; flex: none; }
-    .top nav { display: flex; gap: 24px; font-size: 1rem; }
-    .top nav a { color: var(--sand); text-decoration: none; position: relative; }
-    .top nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
-    .top nav a:hover { color: var(--spruce-ink); }
+    .top nav { display: flex; gap: 26px; font-family: var(--road); font-weight: 700; font-size: 1rem; }
+    .top nav a { color: var(--pine-muted); text-decoration: none; position: relative; }
+    .top nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .top nav a:hover, .top nav a[aria-current] { color: var(--pine-ink); }
     .top nav a:hover::after, .top nav a[aria-current]::after { transform: scaleX(1); }
-    .top nav a[aria-current] { color: var(--spruce-ink); }
-    @media (max-width: 880px) { .top nav { display: none; } }
+    @media (max-width: 860px) { .top nav { display: none; } }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      min-height: 48px; padding: 0 20px; border-radius: 999px;
-      border: 1.5px solid transparent;
-      font-family: var(--sans); font-weight: 700; font-size: 1.05rem; line-height: 1;
+      min-height: 50px; padding: 0 22px; border-radius: 8px; border: 2px solid transparent;
+      font-family: var(--road); font-weight: 900; font-size: 1.05rem; line-height: 1; letter-spacing: -.01em;
       text-decoration: none; cursor: pointer; white-space: nowrap;
-      transition: transform .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+      transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn:active { transform: translateY(0); }
     .btn svg { width: 18px; height: 18px; flex: none; }
-    .btn-gold { background: var(--gold); color: var(--gold-ink); box-shadow: 0 8px 24px -10px rgba(233,185,73,.7); }
+    .btn-gold { background: var(--gold); color: var(--gold-ink); }
     .btn-gold:hover { background: #f2c75b; }
-    .btn-line { color: var(--spruce-ink); border-color: rgba(243,238,230,.4); background: rgba(243,238,230,.04); }
-    .btn-line:hover { border-color: var(--spruce-ink); background: rgba(243,238,230,.1); }
+    .btn-line { color: var(--pine-ink); border-color: rgba(237,242,238,.45); background: rgba(10,18,16,.15); }
+    .btn-line:hover { border-color: var(--pine-ink); }
     .btn-sm { min-height: 40px; padding: 0 16px; font-size: .98rem; }
-    .btn-ink { background: var(--spruce-2); color: var(--spruce-ink); }
-    .btn-ghost { color: var(--ink); border-color: var(--line); background: var(--card); }
-    .btn-ghost:hover { border-color: var(--muted); }
 
-    /* ---------- Hero ---------- */
+    /* ---------- Hero: the live sky ---------- */
     .hero {
-      --sky-top: #0f1d22; --sky-bot: #2a4640; --far: #2b4a44; --mid: #213a35; --near-tree: #182b27; --glow: rgba(233,185,73,0);
-      position: relative; overflow: hidden; isolation: isolate;
-      color: var(--spruce-ink);
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 78%);
-      transition: background .8s ease;
+      --sky-top: #0b151b; --sky-bot: #1f3833; --far: #233d39; --mid: #1a2f2b; --near-tree: #132320; --glow: rgba(233,185,73,0);
+      --sy: 0; --mx: 0;
+      position: relative; overflow: hidden; isolation: isolate; color: var(--pine-ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 80%);
     }
-    .hero[data-sky="dawn"]  { --sky-top: #273449; --sky-bot: #9b6a5a; --far: #4e5560; --mid: #36403f; --near-tree: #22302c; --glow: rgba(244,170,120,.45); }
-    .hero[data-sky="day"]   { --sky-top: #24505a; --sky-bot: #5f8a86; --far: #3f6862; --mid: #2d4e48; --near-tree: #1d3530; --glow: rgba(255,240,200,.18); }
-    .hero[data-sky="dusk"]  { --sky-top: #1f2840; --sky-bot: #8c5a4d; --far: #47465a; --mid: #2f3a3d; --near-tree: #1d2a28; --glow: rgba(233,150,90,.5); }
-    .hero[data-sky="night"] { --sky-top: #0b151b; --sky-bot: #1f3833; --far: #233d39; --mid: #1a2f2b; --near-tree: #132320; }
-    .hero::before {
-      content: ""; position: absolute; inset: auto -10% 18% -10%; height: 60%; z-index: -1;
-      background: radial-gradient(60% 70% at 70% 100%, var(--glow), transparent 70%);
-      transition: background .8s ease;
-    }
-    .stars { position: absolute; inset: 0 0 35% 0; z-index: -1; opacity: 0; transition: opacity 1s ease;
-      background-image:
-        radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%),
-        radial-gradient(1px 1px at 27% 42%, #fff 50%, transparent 51%),
-        radial-gradient(1.4px 1.4px at 41% 12%, #fff 50%, transparent 51%),
-        radial-gradient(1px 1px at 55% 30%, #fff 50%, transparent 51%),
-        radial-gradient(1.2px 1.2px at 68% 8%, #fff 50%, transparent 51%),
-        radial-gradient(1px 1px at 79% 36%, #fff 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 88% 16%, #fff 50%, transparent 51%),
-        radial-gradient(1px 1px at 6% 52%, #fff 50%, transparent 51%),
-        radial-gradient(1px 1px at 33% 64%, #fff 50%, transparent 51%),
-        radial-gradient(1.1px 1.1px at 94% 48%, #fff 50%, transparent 51%),
-        radial-gradient(1px 1px at 61% 56%, #fff 50%, transparent 51%),
-        radial-gradient(1.3px 1.3px at 19% 6%, #fff 50%, transparent 51%);
-      animation: twinkle 6s ease-in-out infinite alternate;
-    }
-    .hero[data-sky="night"] .stars { opacity: .75; }
-    .hero[data-sky="dusk"] .stars, .hero[data-sky="dawn"] .stars { opacity: .25; }
-    @keyframes twinkle { to { filter: brightness(.6); } }
-    #snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .hero[data-sky="dawn"]  { --sky-top: #273449; --sky-bot: #b07862; --far: #4e5560; --mid: #36403f; --near-tree: #22302c; --glow: rgba(244,170,120,.5); }
+    .hero[data-sky="day"]   { --sky-top: #2a6474; --sky-bot: #8fb6b0; --far: #4d7770; --mid: #355a53; --near-tree: #1f3a34; --glow: rgba(255,240,200,.25); }
+    .hero[data-sky="dusk"]  { --sky-top: #1f2840; --sky-bot: #a0634f; --far: #47465a; --mid: #2f3a3d; --near-tree: #1d2a28; --glow: rgba(233,150,90,.55); }
+    .hero::before { content: ""; position: absolute; inset: auto -10% 10% -10%; height: 60%; z-index: -1; background: radial-gradient(55% 70% at var(--ox, 70%) 100%, var(--glow), transparent 70%); }
+    #sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
-    .hero-grid {
-      position: relative; z-index: 2;
-      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-      gap: clamp(32px, 5vw, 72px); align-items: center;
-      padding-top: calc(env(safe-area-inset-top) + clamp(110px, 14vw, 150px));
-      padding-bottom: clamp(24px, 4vw, 40px);
-    }
-    .hero-copy { display: grid; gap: 22px; }
-    .where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--sand); }
-    .where .label { color: var(--gold); }
-    .clock { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .8rem; color: var(--sand); background: rgba(243,238,230,.08); border: 1px solid rgba(243,238,230,.16); border-radius: 99px; padding: 4px 12px 4px 10px; }
-    .clock i { width: 7px; height: 7px; border-radius: 50%; background: #6cc79f; box-shadow: 0 0 0 0 rgba(108,199,159,.6); animation: ping-g 2s infinite; flex: none; }
-    @keyframes ping-g { 70% { box-shadow: 0 0 0 6px rgba(108,199,159,0); } 100% { box-shadow: 0 0 0 0 rgba(108,199,159,0); } }
-    .clock time { color: var(--spruce-ink); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 9.5ch; }
-    .clock #clockWords:not(:empty)::before { content: "· "; }
+    .orb { position: absolute; z-index: 0; left: var(--ox, 78%); top: var(--oy, 22%); width: clamp(46px, 6vw, 76px); aspect-ratio: 1; max-width: 100%; translate: -50% calc(-50% + var(--sy) * .35px); }
+    .orb svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .orb .sun, .orb[data-body="sun"] .moon { display: none; }
+    .orb[data-body="sun"] .sun { display: inline; }
+    .orb .moon-lit { fill: #f3efe2; }
+    .orb .moon-dark { fill: rgba(237,242,238,.07); }
+    .orb .halo { fill: url(#halo); }
 
-    /* ---------- About ---------- */
-    .about { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 40px 64px; align-items: start; }
-    .about-intro { display: grid; gap: 16px; position: sticky; top: 100px; }
-    .about-intro p { color: var(--muted); font-size: 1.12rem; max-width: 34rem; }
-    .about-intro .sig { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--ink); }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-    .stats div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-    .stats dd { font-family: var(--serif); font-weight: 700; font-size: 2.2rem; line-height: 1; letter-spacing: -.02em; color: var(--copper); font-variant-numeric: tabular-nums; }
-    .stats dt { font-size: .88rem; color: var(--muted); line-height: 1.25; }
-    .clock .temp { color: var(--spruce-ink); }
-    .clock .temp::before { content: "· "; color: var(--sand); }
-    .log { list-style: none; padding: 0; display: grid; }
-    .log li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 18px; padding: 22px 0; border-top: 1px solid var(--line); }
-    .log li:last-child { border-bottom: 1px solid var(--line); }
-    .log .ico { grid-row: span 3; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--copper) 12%, transparent); color: var(--copper); }
-    .log .ico svg { width: 22px; height: 22px; }
-    .log h3 { font-size: 1.3rem; }
-    .log p { color: var(--muted); font-size: 1.02rem; }
-    .log .why { margin-top: 6px; font-size: .98rem; color: var(--ink); }
-    .log .why b { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--copper); margin-right: 8px; }
-    .hero h1 em { font-style: italic; color: var(--gold); font-weight: 600; }
-    .deck { max-width: 36rem; font-size: 1.22rem; line-height: 1.5; color: #f7f3ec; }
+    .hero-copy {
+      position: relative; z-index: 2; display: grid; gap: 22px; max-width: 52rem;
+      padding-top: calc(env(safe-area-inset-top, 0px) + clamp(116px, 15vw, 168px));
+      padding-bottom: max(20px, calc(72px - 4vw));
+    }
+    .now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-family: var(--mono); font-size: .82rem; color: var(--pine-muted); text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 0 10px rgba(0,0,0,.45); }
+    .now b { color: var(--pine-ink); font-weight: 700; }
+    .now time { color: var(--pine-ink); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 9.5ch; }
+    .now .sep { opacity: .5; }
+    /* Two lines on every screen: "The computer shop" / "on the mountain." That first line is about 8.6× the font size wide. */
+    .hero h1 .h1-line { display: block; white-space: nowrap; }
+    .hero h1 { font-size: min(5.6rem, calc((100vw - 48px) / 9)); line-height: .92; letter-spacing: -.035em; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+    .hero h1 em { display: block; font-style: italic; color: var(--gold); }
+    .deck { max-width: 34rem; font-size: 1.2rem; line-height: 1.5; color: #f4f7f5; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .promises { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; color: var(--sand); font-size: .98rem; }
-    .promises li { display: flex; align-items: center; gap: 8px; }
-    .promises svg { width: 16px; height: 16px; color: var(--gold); flex: none; }
 
-    .desk {
-      background: var(--card); color: var(--ink);
-      border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), 0 2px 0 rgba(255,255,255,.04) inset;
-      overflow: hidden; transform: rotate(1.2deg);
-      transition: transform .4s cubic-bezier(.2,.8,.2,1);
-    }
-    .desk:hover { transform: rotate(0) translateY(-4px); }
-    .desk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: var(--sign); color: var(--sign-ink); }
-    .desk-head b { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: -.015em; }
-    .live { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.12); padding: 4px 10px; border-radius: 99px; }
-    .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(233,185,73,.7); animation: ping 2s infinite; }
-    @keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(233,185,73,0); } 100% { box-shadow: 0 0 0 0 rgba(233,185,73,0); } }
-    .desk dl { padding: 6px 20px 4px; }
-    .desk dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
-    .desk dl div:last-child { border-bottom: 0; }
-    .desk dd { font-family: var(--mono); font-weight: 700; font-size: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .desk-foot { padding: 14px 20px 18px; font-size: .95rem; color: var(--muted); background: color-mix(in srgb, var(--line) 35%, transparent); }
+    .land { position: relative; z-index: 1; display: block; width: 100%; height: clamp(150px, 21vw, 270px); margin-top: -12px; }
+    .land { overflow: visible; }
+    .land .l0 { fill: color-mix(in srgb, var(--far) 45%, var(--sky-bot)); transform: translate(calc(var(--mx) * -3px), calc(var(--sy) * .26px)); transition: fill .8s ease; }
+    .land .lat { fill: none; stroke: var(--far); stroke-width: 1.1; stroke-linecap: round; transition: stroke .8s ease; }
+    /* "Frazier Mtn" only shows when you hover over (or tap) the lookout and tower. */
+    .land .area { fill: transparent; }
+    .land .peak { font-family: var(--hand); font-size: 26px; fill: rgba(240,244,241,.85); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+    .land #summit:hover .peak { opacity: 1; }
+    /* The tower and the shop talk: tiny rings from the tower's dish, answered by the shop (and the other way round). */
+    .land #summit { cursor: pointer; }
+    .land .tw circle { stroke: rgba(255,227,158,.75); stroke-width: 1.2; }
+    #mast.talk .tw circle { animation: twave 1.3s ease-out; }
+    #mast.talk .tw circle:nth-child(2) { animation-delay: .35s; }
+    /* Rare visitors. */
+    .flashbulb { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; }
+    .land #bigfoot, .land #ufo { display: none; }
+    .land #bigfoot.on, .land #ufo.on { display: inline; }
+    .land .calf .udder, .land .calf .chorn { display: none; }
+    .land #bigfoot { fill: var(--near-tree); }
+    .land #bigfoot.lit { fill: #e3e9e5; }
+    /* Which pose shows is set from script, in step with his walking. */
+    .land #bigfoot .fA, .land #bigfoot .fB, .land #bigfoot .fC { opacity: 0; }
+    .land #bigfoot[data-f="a"] .fA, .land #bigfoot[data-f="b"] .fB, .land #bigfoot.posed .fC { opacity: 1; }
+    .land .cleg { transform-box: fill-box; transform-origin: 50% 0; }
+    .land .walking .swingA { animation: swingA .5s ease-in-out infinite alternate; }
+    .land .walking .swingB { animation: swingB .5s ease-in-out infinite alternate; }
+    @keyframes swingA { from { transform: rotate(22deg); } to { transform: rotate(-22deg); } }
+    @keyframes swingB { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+    .land .cw { fill: #eef0ec; }
+    .land .cd { fill: #2a2f2c; }
+    .land .cleg .leg { fill: #eef0ec; }
+    .land .cleg.far .leg { fill: #c4c9c5; }
+    .land .cleg .hoof { fill: #2a2f2c; }
+    .land .cpink { fill: #e3aea9; }
+    .land .chorn { fill: #d9d2bd; }
+    .land .ctail { fill: none; stroke: #eef0ec; stroke-width: .9; stroke-linecap: round; }
+    .land .walking .cleg { animation-duration: .7s; }
+    .land #ufo .dome { fill: rgba(190,228,255,.8); }
+    .land #ufo .hull { fill: #c3ccc8; }
+    .land #ufo .belly { fill: #8d9995; }
+    .land #ufo .ul { fill: #ffe39e; }
+    .land #ufo .beam { fill: url(#beamGrad); opacity: 0; transition: opacity .4s ease; }
+    .land #ufo.beaming .beam { opacity: 1; }
+    @keyframes twave { 0% { opacity: .9; transform: scale(.5); } 100% { opacity: 0; transform: scale(4.5); } }
+    .land .l1 { fill: var(--far); transform: translate(calc(var(--mx) * -6px), calc(var(--sy) * .2px)); }
+    .land .l2 { fill: var(--mid); transform: translate(calc(var(--mx) * -12px), calc(var(--sy) * .1px)); }
+    .land .l3 { fill: var(--near-tree); transform: translate(calc(var(--mx) * -20px), calc(var(--sy) * .04px)); }
+    .land .l1, .land .l2, .land .l3 { transition: fill .8s ease; }
+    .land .ground { fill: var(--snow); }
+    .land .roofsnow { fill: rgba(240,244,241,.8); }
+    .land .win { fill: #ffd27a; }
+    .land .screen { fill: #8fd0ff; }
+    .land .glow { fill: url(#winGlow); transition: opacity 1s ease; }
+    .hero[data-sky="day"] .land .glow { opacity: .2; }
+    .hero[data-sky="day"] .land .win { fill: #c9b27a; }
+    .land .note { font-family: var(--hand); font-size: 30px; fill: rgba(240,244,241,.9); }
+    .land .arrow { fill: none; stroke: rgba(240,244,241,.8); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .land .smoke circle { fill: rgba(225,232,228,.35); transform-box: fill-box; transform-origin: center; animation: smoke 7s linear infinite; opacity: 0; }
+    .land .smoke circle:nth-child(2) { animation-delay: -2.3s; }
+    .land .smoke circle:nth-child(3) { animation-delay: -4.6s; }
+    @keyframes smoke { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(-22px, -70px) scale(2.6); } }
 
-    .ridges { position: relative; z-index: 1; display: block; width: 100%; height: clamp(110px, 16vw, 200px); margin-top: -10px; }
-    .ridges .r1 { fill: var(--far); transition: fill .8s ease; }
-    .ridges .r2 { fill: var(--mid); transition: fill .8s ease; }
-    .ridges .r3 { fill: var(--near-tree); transition: fill .8s ease; }
-    .ridges .r4 { fill: var(--paper); }
-    .ridges .snowcap { fill: rgba(243,238,230,.55); }
+    /* Click the shop: the glow swells and the dish sends rings out. */
+    .land .hit { fill: transparent; cursor: pointer; }
+    .land #cabin:hover .win { fill: #ffe39e; }
+    /* "my shop" and its arrow only show when you hover over (or tap) the house. */
+    .land #cabin .note, .land #cabin .arrow { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+    .land #cabin:hover .note, .land #cabin:hover .arrow { opacity: 1; }
+    .land .dish rect { fill: rgba(240,244,241,.9); }
+    .land .dish .pole { stroke: rgba(240,244,241,.7); stroke-width: 2; }
+    .land .waves circle { fill: none; stroke: #ffe39e; stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .land .glow { transform-box: fill-box; transform-origin: center; }
+    #cabin.ping .glow { animation: glowup 2.2s ease-out; }
+    #cabin.ring .waves circle { animation: wave 1.5s ease-out; }
+    #cabin.ring .waves circle:nth-child(2) { animation-delay: .3s; }
+    #cabin.ring .waves circle:nth-child(3) { animation-delay: .6s; }
+    @keyframes glowup { 30% { transform: scale(1.6); } }
+    @keyframes wave { 0% { opacity: .95; transform: scale(.4); } 100% { opacity: 0; transform: scale(5.5); } }
 
     .snow-toggle {
-      position: absolute; z-index: 3; right: max(16px, env(safe-area-inset-right)); bottom: clamp(40px, 7vw, 80px);
+      position: absolute; z-index: 3; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 82px);
       display: inline-flex; align-items: center; gap: 6px;
-      font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase;
-      color: var(--ink); background: color-mix(in srgb, var(--card) 80%, transparent);
-      border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; cursor: pointer;
+      font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase;
+      color: var(--pine-ink); background: rgba(10,18,16,.25); border: 1px solid rgba(237,242,238,.25); border-radius: 99px; padding: 6px 12px; cursor: pointer;
     }
     .snow-toggle svg { width: 14px; height: 14px; }
-    .snow-toggle[aria-pressed="false"] { opacity: .7; }
+    .snow-toggle[aria-pressed="false"] { opacity: .65; }
 
-    /* ---------- Reveal ---------- */
-    /* Content is always visible at rest; only a gentle lift plays as it scrolls in. */
-    .js .reveal { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
-    .js .reveal.pre { transform: translateY(14px); }
-
-    /* ---------- Garage tiles ---------- */
+    /* ---------- Sections ---------- */
     .block > .wrap { padding-block: clamp(56px, 8vw, 104px); }
-    .head { display: grid; gap: 12px; max-width: 44rem; }
+    .head { display: grid; gap: 14px; max-width: 44rem; }
     .head p { font-size: 1.15rem; color: var(--muted); }
-    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 36px; }
-    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-    .tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }
-    .tile .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--sign) 12%, transparent); color: var(--sign); }
-    [data-theme="dark"] .tile .ico { color: #6cc79f; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile .ico { color: #6cc79f; } }
-    .tile .ico svg { width: 24px; height: 24px; }
-    .tile h3 { font-size: 1.25rem; }
-    .tile p { color: var(--muted); font-size: 1rem; }
-    .tile .from { font-family: var(--mono); font-size: .85rem; font-weight: 700; color: var(--ink); margin-top: 4px; }
+    .js .reveal { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+    .js .reveal.pre { transform: translateY(16px); }
 
-    /* ---------- Price sheet ---------- */
-    .sheet { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; margin-top: 40px; }
-    .menu { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3vw, 32px); position: relative; }
-    .menu::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line); border-radius: 12px; pointer-events: none; }
-    .menu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; position: relative; }
-    .menu-head h3 { font-size: 1.6rem; }
-    .tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--sign) 12%, transparent); color: var(--sign); white-space: nowrap; }
-    .tag.warm { background: color-mix(in srgb, var(--copper) 14%, transparent); color: var(--copper); }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag:not(.warm) { color: #6cc79f; } }
-    [data-theme="dark"] .tag:not(.warm) { color: #6cc79f; }
-    .rate { display: flex; align-items: baseline; gap: .55rem; padding-top: .8rem; position: relative; }
+    /* ---------- Prices ---------- */
+    .price-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 40px; }
+    .price-head .scrawl { transform: rotate(-4deg); padding-bottom: 6px; }
+    .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 44px; margin-top: 44px; }
+    .col { display: grid; gap: 2px; align-content: start; min-width: 0; }
+    .col-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 4px solid var(--ink); margin-bottom: 4px; }
+    .col-head h3 { font-weight: 900; font-size: 1.45rem; letter-spacing: -.02em; }
+    .col-head span { font-family: var(--mono); font-size: .78rem; font-weight: 700; color: var(--link); white-space: nowrap; }
+    .rate { display: flex; align-items: baseline; gap: .5rem; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 1.02rem; }
     .rate .name { min-width: 0; }
-    .rate .leader { flex: 1; border-bottom: 2px dotted var(--leader); transform: translateY(-.3em); min-width: .75rem; }
-    .rate .cost { font-family: var(--mono); font-weight: 700; font-size: .98rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .menu .note { margin-top: 18px; color: var(--muted); font-size: 1rem; position: relative; }
-    .guarantee { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); font-size: 1rem; }
-    .guarantee span { display: inline-flex; align-items: center; gap: 8px; }
-    .guarantee svg { width: 18px; height: 18px; color: var(--copper); flex: none; }
+    .rate .leader { flex: 1; border-bottom: 2px dotted var(--leader); transform: translateY(-.28em); min-width: .75rem; }
+    .rate .cost { font-family: var(--mono); font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .col .note { margin-top: 14px; color: var(--muted); font-size: .98rem; }
+    .paid { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 32px; color: var(--muted); font-size: 1.02rem; }
+    .paid strong { color: var(--ink); }
 
-    /* ---------- Out-on-the-road band ---------- */
-    .band { background: var(--spruce-2); color: var(--spruce-ink); position: relative; overflow: hidden; }
-    .band .head p { color: var(--sand); }
-    .band .label { color: var(--gold); }
-    .band::after {
-      content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(233,185,73,.12), transparent 65%); pointer-events: none;
-    }
-    .jobs { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
-    .job { border: 1px solid rgba(243,238,230,.14); background: rgba(243,238,230,.04); border-radius: 16px; padding: 22px; display: grid; gap: 12px; align-content: start; transition: background-color .2s ease, border-color .2s ease; }
-    .job:hover { background: rgba(243,238,230,.08); border-color: rgba(243,238,230,.26); }
-    .job .ico { color: var(--gold); width: 28px; height: 28px; }
-    .job p { color: var(--sand); font-size: 1rem; }
-    .pill { justify-self: start; font-family: var(--mono); font-weight: 700; font-size: .8rem; background: var(--gold); color: var(--gold-ink); padding: 4px 11px; border-radius: 99px; }
-    .ladder { margin-top: 20px; display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-radius: 16px; background: rgba(243,238,230,.07); }
-    .ladder svg { width: 28px; height: 28px; color: var(--gold); flex: none; }
-
-    /* ---------- How it goes + signs ---------- */
-    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
-    .steps { list-style: none; padding: 0; margin-top: 28px; counter-reset: step; position: relative; }
-    .steps::before { content: ""; position: absolute; left: 19px; top: 24px; bottom: 24px; width: 2px; background: repeating-linear-gradient(to bottom, var(--line) 0 8px, transparent 8px 14px); }
-    .steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 2px 18px; padding: 12px 0; position: relative; }
-    .steps li::before {
-      content: counter(step); grid-row: span 2;
-      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--paper); border: 2px solid var(--copper); color: var(--copper);
-      font-family: var(--serif); font-weight: 700; font-size: 1.15rem;
-    }
-    .steps h3 { font-size: 1.25rem; padding-top: 6px; }
-    .steps p { color: var(--muted); font-size: 1.02rem; }
-
-    /* One green distance sign: towns left, trip fee where the mileage would be. */
-    .signpost { margin-top: 28px; position: relative; padding-bottom: 46px; isolation: isolate; }
-    .signpost::before, .signpost::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 54px; background: linear-gradient(90deg, #8d948f, #c4cac6 45%, #7b827d); border-radius: 2px 2px 0 0; z-index: -1; }
+    /* ---------- Trip fee band ---------- */
+    .band { background: var(--pine-2); color: var(--pine-ink); }
+    .band .head p { color: var(--pine-muted); }
+    .trip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; }
+    .trip .head strong { color: var(--gold); }
+    .signpost { position: relative; padding-bottom: 54px; isolation: isolate; max-width: 520px; width: 100%; justify-self: end; }
+    .signpost::before, .signpost::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 64px; background: linear-gradient(90deg, #7d8580, #c4cac6 45%, #6d746f); border-radius: 2px 2px 0 0; z-index: -1; }
     .signpost::before { left: 22%; }
     .signpost::after { right: 22%; }
-    .sign { background: var(--sign); color: var(--sign-ink); border-radius: 14px; padding: 6px; box-shadow: var(--shadow); position: relative; }
+    .sign { background: var(--sign); color: var(--sign-ink); border-radius: 14px; padding: 6px; box-shadow: 0 30px 50px -28px rgba(0,0,0,.8); transform: rotate(-1deg); }
     .sign-in { border: 3px solid var(--sign-ink); border-radius: 9px; padding: 14px 20px 18px; }
     .sign-head { display: flex; justify-content: center; margin: -2px 0 10px; }
-    .sign-head span { font-family: var(--sans); font-weight: 700; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; border: 2px solid var(--sign-ink); border-radius: 5px; padding: 3px 10px 2px; }
+    .sign-head span { font-family: var(--road); font-weight: 900; font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; border: 2px solid var(--sign-ink); border-radius: 5px; padding: 4px 10px 1px; }
     .sign dl { display: grid; }
     .sign dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 9px 0; }
     .sign dl div + div { border-top: 1.5px solid rgba(255,255,255,.28); }
-    .sign dt { font-family: var(--sans); font-weight: 700; font-size: 1.12rem; line-height: 1.25; min-width: 0; }
-    .sign dt small { display: block; font-weight: 400; font-size: .92rem; opacity: .85; }
-    .sign dd { font-family: var(--sans); font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .sign dd.free { background: var(--gold); color: var(--gold-ink); border-radius: 5px; padding: 2px 9px; font-size: 1rem; letter-spacing: .08em; }
-    .sign-note { margin-top: 14px; color: var(--muted); font-size: 1rem; }
+    .sign dt { font-family: var(--road); font-weight: 700; font-size: 1.2rem; line-height: 1.2; min-width: 0; }
+    .sign dt small { display: block; font-weight: 700; font-size: .9rem; opacity: .8; }
+    .sign dd { font-family: var(--road); font-weight: 900; font-size: 1.45rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sign dd.free { background: var(--gold); color: var(--gold-ink); border-radius: 5px; padding: 3px 9px 0; font-size: 1.05rem; letter-spacing: .08em; }
 
-    /* ---------- Composer ---------- */
-    .composer { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 24px; margin-top: 40px; align-items: start; }
-    .form { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 26px; }
-    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-    legend, .flabel { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; letter-spacing: -.01em; margin-bottom: 4px; padding: 0; display: block; }
-    .hint { color: var(--muted); font-size: .95rem; margin-bottom: 12px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip input { position: absolute; opacity: 0; pointer-events: none; }
-    .chip span {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 9px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--paper);
-      font-size: .98rem; cursor: pointer; user-select: none;
-      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-    }
-    .chip span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--leader); transition: all .15s ease; flex: none; }
-    .chip:hover span { border-color: var(--muted); }
-    .chip input:checked + span { background: var(--sign); border-color: var(--sign); color: var(--sign-ink); }
-    .chip input:checked + span::before { border-color: var(--gold); background: var(--gold); box-shadow: inset 0 0 0 2.5px var(--sign); }
-    .chip input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
-    .chip-group + .chip-group { margin-top: 14px; }
-    .chip-group .sub { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: block; }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    select, textarea, input[type="text"] {
-      width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
-      background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px;
-    }
-    select:focus, textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 3px color-mix(in srgb, var(--copper) 20%, transparent); }
-    textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
-
-    .ticket { position: sticky; top: 90px; background: var(--spruce-2); color: var(--spruce-ink); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
-    .ticket-top { padding: 22px 24px 18px; }
-    .ticket-top .label { color: var(--gold); }
-    .ticket h3 { margin-top: 6px; font-size: 1.5rem; }
-    .lines { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 0; }
-    .lines li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dashed rgba(243,238,230,.18); font-size: .98rem; animation: pop .25s ease; }
-    .lines li b { font-family: var(--mono); font-size: .9rem; white-space: nowrap; }
-    .lines .empty { color: var(--sand); border: 0; font-style: italic; }
-    @keyframes pop { from { opacity: 0; transform: translateX(-6px); } }
-    .perf { height: 18px; position: relative; background: radial-gradient(circle at 0 50%, var(--paper) 9px, transparent 10px) left/18px 18px no-repeat, radial-gradient(circle at 100% 50%, var(--paper) 9px, transparent 10px) right/18px 18px no-repeat; }
-    .perf::after { content: ""; position: absolute; left: 18px; right: 18px; top: 50%; border-top: 2px dashed rgba(243,238,230,.2); }
-    .ticket-bot { padding: 14px 24px 24px; display: grid; gap: 14px; }
-    .total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .total span { color: var(--sand); }
-    .total b { font-family: var(--serif); font-size: 2rem; font-weight: 700; letter-spacing: -.02em; }
-    .ticket .fine { font-size: .9rem; color: var(--sand); }
-    .ticket .btn { width: 100%; }
-    .copy { background: none; border: 0; padding: 0; color: var(--sand); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; justify-self: center; }
-    .copy:hover { color: var(--spruce-ink); }
-    .copies { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; }
-    .msg-fallback { min-height: 160px; font-size: .9rem; background: var(--card); color: var(--ink); }
-    .planned { background: color-mix(in srgb, var(--gold) 22%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); border-radius: 12px; padding: 14px 16px; font-size: 1rem; }
-
-    /* ---------- Provider finder ---------- */
-    [hidden] { display: none !important; }
+    /* ---------- Internet quiz ---------- */
     .finder { display: grid; gap: 24px; margin-top: 40px; max-width: 820px; }
-    .qwrap { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3.5vw, 36px); display: grid; gap: 14px; }
-    .qbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .qback { background: none; border: 0; padding: 4px 0; font: 600 .95rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--copper); cursor: pointer; }
+    .qwrap { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 3.5vw, 36px); display: grid; gap: 14px; box-shadow: var(--shadow); }
+    .qbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+    .qback { background: none; border: 0; padding: 4px 0; font: 700 .98rem var(--sans); color: var(--link); cursor: pointer; }
     .qback:hover { text-decoration: underline; text-underline-offset: .2em; }
     .qprog { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
     .qprog i { display: block; height: 100%; width: 0; background: var(--sign); border-radius: inherit; transition: width .35s ease; }
     .qs { display: block; margin-top: 8px; }
-    .qs fieldset legend { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin-bottom: 18px; }
+    .qs fieldset legend { font-family: var(--road); font-weight: 900; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 18px; }
     .qs .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .qs .chip span { width: 100%; min-height: 60px; padding: 14px 18px; border-radius: 14px; font-size: 1.08rem; font-weight: 700; }
+    .qs .chip span { width: 100%; min-height: 60px; padding: 14px 18px; border-radius: 10px; font-size: 1.08rem; font-weight: 700; }
     .qs .chip span::before { display: none; }
     .qs .chip:hover span { border-color: var(--sign); }
     @keyframes qin { from { opacity: 0; transform: translateX(14px); } }
     .js .qs fieldset:not([hidden]) { animation: qin .3s ease; }
+    .qs .qhint { color: var(--muted); font-size: 1rem; margin: -8px 0 16px; max-width: 52ch; }
+    .finder-note { margin-top: 22px; color: var(--muted); font-size: .95rem; max-width: 62ch; }
+
     .picks { display: grid; gap: 12px; }
     .results-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    #alts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pick .what { font-size: .95rem; font-style: italic; }
-    .pick .tip { font-size: .95rem; font-weight: 700; background: rgba(255,255,255,.1); border-radius: 10px; padding: 8px 12px; }
-    .pick.best .what { color: rgba(255,255,255,.85); }
-    .pick:not(.best) .what { color: var(--muted); }
+    .results-bar span { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
     #picks, #alts { display: grid; gap: 12px; }
-    .plan { gap: 16px; }
-    .plan .step { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); }
-    .plan .step > div { display: grid; gap: 6px; }
-    .plan .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--gold-ink); font-family: var(--serif); font-weight: 700; }
-    .plan .step-title { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; letter-spacing: -.01em; line-height: 1.2; }
-    .plan-jobs { list-style: none; padding: 0; display: grid; }
-    .plan-jobs li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.25); }
-    .plan-jobs b { font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
-    .plan-foot { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); }
-    .plan-foot .fine { font-size: .9rem; color: rgba(255,255,255,.82); }
-    .pick.best.plan { background: var(--card); color: var(--ink); border: 2px solid var(--sign); padding: 0 24px 24px; overflow: hidden; }
-    .pick.best.plan .pick-head { background: var(--sign); color: var(--sign-ink); margin: 0 -24px; padding: 16px 24px; align-items: center; }
-    .pick.best.plan .what, .pick.best.plan .warn, .pick.best.plan .plan-foot .fine { color: var(--muted); }
-    .pick.best.plan .who { font-size: 1.02rem; line-height: 1.45; }
-    .pick.best.plan .tip { background: color-mix(in srgb, var(--gold) 20%, var(--card)); color: var(--ink); font-weight: 400; }
-    .pick.best.plan .tip b, .pick.best.plan .tip strong { font-weight: 700; }
-    .pick.best.plan .reasons li::before { color: var(--sign); }
-    .pick.best.plan .step, .pick.best.plan .plan-foot { border-top-color: var(--line); }
-    .pick.best.plan .pick-head + .step { border-top: 0; }
-    .pick.best.plan .plan-jobs li { border-bottom-color: var(--line); }
-    .pick.best.plan .total span { color: var(--muted); }
-    .pick.best.plan .plan-next li::marker { color: var(--copper); }
-    [data-theme="dark"] .pick.best.plan .reasons li::before { color: #6cc79f; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pick.best.plan .reasons li::before { color: #6cc79f; } }
-    .plan-next { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: .98rem; }
-    .plan-next li::marker { color: var(--gold); font-weight: 700; }
-    .plan-next-head { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
-    .plan-foot .btn { justify-self: start; }
-    .pick { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; gap: 8px; }
-    .pick.best { background: var(--sign); color: var(--sign-ink); border-color: transparent; box-shadow: var(--shadow); padding: 22px 24px; }
+    .pick { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 8px; }
     .pick-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .pick h3 { font-size: 1.25rem; }
-    .pick.best h3 { font-size: 1.6rem; }
-    .rank { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-    .pick.best .rank { background: var(--gold); color: var(--gold-ink); padding: 3px 9px; border-radius: 99px; }
-    .who { font-weight: 700; font-size: .98rem; }
+    .pick.best h3 { font-size: 1.6rem; font-weight: 900; }
+    .rank { font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+    .who { font-weight: 700; font-size: 1.02rem; line-height: 1.45; }
     .pick p, .pick li { font-size: .98rem; }
+    .pick .what { font-size: .95rem; font-style: italic; color: var(--muted); }
+    .pick .warn { color: var(--muted); }
+    .pick .tip { font-size: .95rem; background: color-mix(in srgb, var(--gold) 20%, var(--card)); border-radius: 8px; padding: 8px 12px; }
     .pick .reasons { list-style: none; padding: 0; display: grid; gap: 4px; }
     .pick .reasons li { display: flex; gap: 8px; }
-    .pick .reasons li::before { content: "✓"; color: var(--copper); font-weight: 700; }
-    .pick.best .reasons li::before { color: var(--gold); }
-    .pick .warn { color: var(--muted); }
-    .pick.best .warn { color: rgba(255,255,255,.82); }
-    .pick .mine { font-size: .95rem; border-top: 1px dashed rgba(255,255,255,.3); padding-top: 10px; margin-top: 2px; }
-    .pick:not(.best) .mine { display: none; }
-    .finder-cta { display: grid; gap: 10px; background: color-mix(in srgb, var(--copper) 10%, var(--card)); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
-    .finder-cta .btn { justify-self: start; }
-    .finder-note { margin-top: 18px; color: var(--muted); font-size: .92rem; max-width: 62ch; }
-    /* The quiz gets its own warm band so it stands out from the plain sections around it. */
-    #provider { background: color-mix(in srgb, var(--gold) 15%, var(--paper)); border-block: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); }
-    #provider .qwrap { border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); border-top: 6px solid var(--gold); box-shadow: var(--shadow); }
-    .qtime { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--gold); color: var(--gold-ink); padding: 6px 12px; border-radius: 99px; }
+    .pick .reasons li::before { content: "✓"; color: var(--link); font-weight: 700; }
+    .pick.best.plan { gap: 16px; border: 2px solid var(--sign); padding: 0 24px 24px; overflow: hidden; box-shadow: var(--shadow); }
+    .pick.best.plan .pick-head { background: var(--sign); color: var(--sign-ink); margin: 0 -24px; padding: 16px 24px; align-items: center; }
+    .plan .step { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .plan .pick-head + .step { border-top: 0; }
+    .plan .step > div { display: grid; gap: 6px; }
+    .plan .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--gold-ink); font-family: var(--road); font-weight: 900; padding-top: 3px; }
+    .plan .step-title { font-family: var(--road); font-weight: 900; font-size: 1.35rem; letter-spacing: -.015em; line-height: 1.15; }
+    .plan-jobs { list-style: none; padding: 0; display: grid; }
+    .plan-jobs li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+    .plan-jobs b { font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
+    .plan-foot { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .plan-foot .fine { font-size: .9rem; color: var(--muted); }
+    .plan-foot .total span { color: var(--muted); }
+    .plan-foot .btn { justify-self: start; }
+    .plan-next { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: .98rem; }
+    .plan-next li::marker { color: var(--link); font-weight: 700; }
+    .plan-next-head { font-family: var(--road); font-weight: 900; font-size: 1.15rem; }
+
+    /* ---------- Email builder ---------- */
+    .composer { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 24px; margin-top: 40px; align-items: start; }
+    .form { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 26px; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    legend, .flabel { font-family: var(--road); font-weight: 900; font-size: 1.2rem; letter-spacing: -.01em; margin-bottom: 6px; padding: 0; display: block; }
+    .hint { color: var(--muted); font-size: .95rem; margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--snow); font-size: .98rem; cursor: pointer; user-select: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+    .chip span::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--leader); transition: all .15s ease; flex: none; }
+    .chip:hover span { border-color: var(--muted); }
+    .chip input:checked + span { background: var(--sign); border-color: var(--sign); color: var(--sign-ink); }
+    .chip input:checked + span::before { border-color: var(--gold); background: var(--gold); box-shadow: inset 0 0 0 2.5px var(--sign); }
+    .chip input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .chip-group + .chip-group { margin-top: 16px; }
+    .chip-group .sub { font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; display: block; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    select, textarea, input[type="text"] { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--snow); border: 1.5px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+    select:focus, textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--sign); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sign) 22%, transparent); }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+    .planned { background: color-mix(in srgb, var(--gold) 22%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); border-radius: 10px; padding: 14px 16px; font-size: 1rem; }
+
+    .ticket { position: sticky; top: 90px; background: var(--pine-2); color: var(--pine-ink); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .ticket-top { padding: 22px 24px 18px; }
+    .ticket-top .kicker { font-family: var(--mono); font-size: .8rem; color: var(--gold); }
+    .ticket h3 { margin-top: 6px; font-size: 1.5rem; font-weight: 900; }
+    .lines { list-style: none; padding: 0; margin-top: 14px; display: grid; }
+    .lines li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dashed rgba(237,242,238,.18); font-size: .98rem; animation: pop .25s ease; }
+    .lines li b { font-family: var(--mono); font-size: .88rem; white-space: nowrap; }
+    .lines .empty { color: var(--pine-muted); border: 0; font-style: italic; }
+    @keyframes pop { from { opacity: 0; transform: translateX(-6px); } }
+    .perf { height: 18px; position: relative; background: radial-gradient(circle at 0 50%, var(--snow) 9px, transparent 10px) left/18px 18px no-repeat, radial-gradient(circle at 100% 50%, var(--snow) 9px, transparent 10px) right/18px 18px no-repeat; }
+    .perf::after { content: ""; position: absolute; left: 18px; right: 18px; top: 50%; border-top: 2px dashed rgba(237,242,238,.2); }
+    .ticket-bot { padding: 14px 24px 24px; display: grid; gap: 14px; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .total span { color: var(--pine-muted); }
+    .total b { font-family: var(--road); font-size: 2rem; font-weight: 900; letter-spacing: -.02em; }
+    .ticket .fine { font-size: .9rem; color: var(--pine-muted); }
+    .ticket .btn { width: 100%; }
+    .copy { background: none; border: 0; padding: 0; color: var(--pine-muted); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .copy:hover { color: var(--pine-ink); }
+    .copies { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; }
+    .msg-fallback { min-height: 160px; font-size: .9rem; background: var(--card); color: var(--ink); }
+
+    /* ---------- About ---------- */
+    .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; align-items: start; }
+    .about-intro { display: grid; gap: 18px; }
+    .about-intro p { color: var(--muted); font-size: 1.12rem; max-width: 34rem; }
+    .about-intro p.local { color: var(--ink); }
+    .done { display: grid; gap: 4px; }
+    .done h3 { font-size: 1.1rem; padding-bottom: 10px; border-bottom: 4px solid var(--ink); }
+    .done ul { list-style: none; padding: 0; display: grid; }
+    .done li { padding: 12px 0 12px 26px; border-bottom: 1px solid var(--line); position: relative; font-size: 1.04rem; }
+    .done li::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); }
 
     /* ---------- FAQ ---------- */
     .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px 64px; align-items: start; }
     .faq details { border-top: 1px solid var(--line); }
     .faq details:last-child { border-bottom: 1px solid var(--line); }
-    .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 0; font-family: var(--serif); font-weight: 600; font-size: 1.28rem; letter-spacing: -.015em; }
+    .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 0; font-family: var(--road); font-weight: 700; font-size: 1.25rem; letter-spacing: -.015em; }
     .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line); background: linear-gradient(var(--copper), var(--copper)) center/12px 2px no-repeat, linear-gradient(var(--copper), var(--copper)) center/2px 12px no-repeat; transition: transform .25s ease, background-size .25s ease; }
+    .faq summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line); background: linear-gradient(var(--link), var(--link)) center/12px 2px no-repeat, linear-gradient(var(--link), var(--link)) center/2px 12px no-repeat; transition: transform .25s ease, background-size .25s ease; }
     .faq details[open] summary::after { transform: rotate(180deg); background-size: 12px 2px, 2px 0; }
-    .faq summary:hover { color: var(--copper); }
+    .faq summary:hover { color: var(--link); }
     .faq details p { padding: 0 44px 22px 0; color: var(--muted); max-width: 62ch; }
 
     /* ---------- Close + footer ---------- */
-    .close { background: var(--spruce); color: var(--spruce-ink); position: relative; overflow: hidden; }
-    .close .ridges { margin-top: 0; height: clamp(70px, 10vw, 130px); transform: scaleY(-1); }
-    .close { --far: var(--spruce); --mid: color-mix(in srgb, var(--spruce) 80%, #3d5f55); --near-tree: color-mix(in srgb, var(--spruce) 60%, #4a6d62); }
-    .close-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 28px 48px; align-items: end; padding-block: clamp(40px, 6vw, 80px) clamp(48px, 7vw, 88px); }
-    .close h2 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
-    .close p { margin-top: 16px; max-width: 36rem; font-size: 1.15rem; color: var(--sand); }
-    .address { display: inline-block; font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3rem); letter-spacing: -.02em; line-height: 1.05; color: var(--spruce-ink); text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) left 100%/0 3px no-repeat; transition: background-size .35s ease; overflow-wrap: anywhere; padding-bottom: 4px; }
-    .address:hover { background-size: 100% 3px; }
-    .close-side { display: grid; gap: 14px; justify-items: start; }
-    .close-side small { color: var(--sand); font-size: .95rem; }
-    footer { background: var(--spruce); color: var(--sand); }
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; padding-block: 24px calc(36px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(243,238,230,.12); font-size: .95rem; }
-    .foot p { max-width: 60ch; }
-    .theme-btn { background: none; border: 1px solid rgba(243,238,230,.25); color: var(--sand); border-radius: 99px; padding: 6px 14px; font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
-    .theme-btn:hover { color: var(--spruce-ink); border-color: var(--sand); }
+    .close { --far: var(--pine); --mid: color-mix(in srgb, var(--pine) 80%, #3d5f55); --near-tree: color-mix(in srgb, var(--pine) 60%, #4a6d62); background: var(--pine); color: var(--pine-ink); position: relative; overflow: hidden; }
+    .close .ridges { display: block; width: 100%; height: clamp(70px, 10vw, 130px); transform: scaleY(-1); }
+    .close-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px 48px; align-items: end; padding-block: clamp(40px, 6vw, 80px) clamp(48px, 7vw, 88px); }
+    .close h2 { font-size: clamp(3rem, 8vw, 5.4rem); letter-spacing: -.035em; }
+    .close p { margin-top: 16px; max-width: 34rem; font-size: 1.15rem; color: var(--pine-muted); }
+    .close-side { display: grid; gap: 10px; justify-items: start; }
+    .close-side .scrawl { color: var(--gold); transform: rotate(-3deg); font-size: 1.8rem; }
+    .address { font-family: var(--road); font-weight: 900; font-size: clamp(1.7rem, 4.2vw, 2.8rem); letter-spacing: -.02em; line-height: 1.05; color: var(--pine-ink); text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) left 100%/0 4px no-repeat; transition: background-size .35s ease; overflow-wrap: anywhere; padding-bottom: 6px; }
+    .address:hover { background-size: 100% 4px; }
+    .close-side small { color: var(--pine-muted); font-size: .95rem; }
+    footer { background: var(--pine); color: var(--pine-muted); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 10px 28px; padding-block: 24px calc(36px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(237,242,238,.12); font-size: .95rem; }
+    .foot p { max-width: 62ch; }
+    .theme-btn { background: none; border: 1px solid rgba(237,242,238,.25); color: var(--pine-muted); border-radius: 99px; padding: 6px 14px; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+    .theme-btn:hover { color: var(--pine-ink); border-color: var(--pine-muted); }
 
-    /* ---------- Mobile email bar ---------- */
+    /* ---------- Phone bar ---------- */
     .mbar { display: none; }
     @media (max-width: 640px) {
       .mbar { display: flex; gap: 10px; position: fixed; inset: auto 0 0 0; z-index: 15;
-        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-        background: color-mix(in srgb, var(--spruce) 92%, transparent);
-        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+        background: color-mix(in srgb, var(--pine) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
         transform: translateY(110%); transition: transform .3s ease; }
       .mbar.show { transform: none; }
       .mbar .btn { flex: 1; }
-      .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+      .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
 
     /* ---------- Responsive ---------- */
-    @media (max-width: 1000px) {
-      .tiles, .jobs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (max-width: 960px) {
+      .board { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
     }
     @media (max-width: 860px) {
-      .hero-grid, .sheet, .split, .composer, .faq-grid, .close-grid, .about { grid-template-columns: minmax(0, 1fr); }
-      .about-intro { position: static; }
-      #alts { grid-template-columns: minmax(0, 1fr); }
-      .picks { position: static; }
-      .desk { transform: none; max-width: 460px; }
+      .trip, .composer, .faq-grid, .close-grid, .about { grid-template-columns: minmax(0, 1fr); }
+      .signpost { justify-self: start; }
       .ticket { position: static; }
       .faq details p { padding-right: 0; }
     }
     @media (max-width: 560px) {
       body { font-size: 1.0625rem; }
-      .tiles, .jobs, .row2, .qs .chips { grid-template-columns: minmax(0, 1fr); }
-      .rate { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; }
-      .rate .leader { display: none; }
-      .snow-toggle { bottom: 18px; }
+      .row2, .qs .chips { grid-template-columns: minmax(0, 1fr); }
       .actions .btn { flex: 1 1 auto; }
+      .sign-in { padding: 12px 14px 16px; }
+      .sign dt { font-size: 1.05rem; }
+      .sign dd { font-size: 1.25rem; }
     }
 
     @media print {
-      .top, .actions, .skip, .ridges, #snow, .snow-toggle, .mbar, .stars, .composer, #write { display: none !important; }
-      body, .hero, .band, .close, footer, .ticket { background: #fff !important; color: #000 !important; }
+      .top, .actions, .skip, .land, #sky, .orb, .snow-toggle, .mbar, #write { display: none !important; }
+      body, .hero, .band, .close, footer { background: #fff !important; color: #000 !important; }
       .hero *, .band *, .close * { color: #000 !important; }
-      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body id="top">
   <a class="skip" href="#prices">Skip to prices</a>
 
-  <!-- Reusable ridge shapes -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="ridge-set" viewBox="0 0 1440 200" preserveAspectRatio="none">
         <path style="fill:var(--far)" d="M0 200V96l60 8 70-44 58 36 72-10 84-48 78 42 92-14 90-50 86 46 102-16 96-42 100 36 94-20 104 12 80-12 174 18V200z"/>
         <path style="fill:var(--mid)" d="M0 200v-62l80-6 90-30 70 22 110-20 100-26 120 34 120-14 110-30 130 36 120-14 110-22 110 24 90-8 80 10V200z"/>
         <path style="fill:var(--near-tree)" d="M0 200v-38l22 2 8-22 8 22 30-4 10-28 10 28 44 2 60-14 18 0 9-26 9 26 60 10 80-8 14 0 8-20 8 20 90 4 100-16 16 0 10-30 10 30 80 12 120-10 14 0 7-18 7 18 90 2 100-14 18 0 9-26 9 26 70 8 60-4 12 0 8-22 8 22 204-2V200z"/>
-        <path style="fill:var(--paper)" d="M0 200v-20l90-6 110-12 120 10 140-8 130-12 150 14 140-6 130-12 140 12 120-4 130-8 120 10V200z"/>
+        <path style="fill:var(--pine-2)" d="M0 200v-20l90-6 110-12 120 10 140-8 130-12 150 14 140-6 130-12 140 12 120-4 130-8 120 10V200z"/>
       </symbol>
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff6dc" stop-opacity=".35"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sunHalo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+      <clipPath id="bfClip" clipPathUnits="userSpaceOnUse"><rect id="bfClipRect" x="0" y="-400" width="3000" height="1200"/></clipPath>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8" stop-opacity=".75"/><stop offset="1" stop-color="#fff2b8" stop-opacity=".12"/></linearGradient>
+      <radialGradient id="winGlow"><stop offset="0" stop-color="#ffcf6e" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6e" stop-opacity="0"/></radialGradient>
     </defs>
   </svg>
 
   <header class="top" id="header">
     <div class="wrap bar">
       <a class="logo" href="#top" aria-label="Calvine Computers, back to top">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f3eee6" fill-opacity=".1"/><path fill="#f3eee6" d="M2 25l6-8 5 5 8-12 9 8v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="#e9b949" d="M21 10l3 2.6-3 .8-2.4-1.4z"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#eef2ef" fill-opacity=".1"/><path fill="#eef2ef" d="M2 25l6-8 5 5 8-12 9 8v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="#e9b949" d="M21 10l3 2.6-3 .8-2.4-1.4z"/></svg>
         Calvine Computers
       </a>
       <nav aria-label="On this page">
         <a href="#prices">Prices</a>
-        <a href="#internet">On-site</a>
+        <a href="#trip">Trip fees</a>
         <a href="#provider">Internet quiz</a>
-        <a href="#visits">House calls</a>
         <a href="#about">About</a>
-        <a href="#questions">Questions</a>
       </nav>
       <a class="btn btn-gold btn-sm" href="#write">Email me</a>
     </div>
@@ -575,44 +489,33 @@
 
   <main>
     <div class="hero" id="hero" data-sky="night">
-      <div class="stars" aria-hidden="true"></div>
-      <canvas id="snow" aria-hidden="true"></canvas>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="flashbulb" id="flashbulb" aria-hidden="true"></div>
 
-      <div class="wrap hero-grid">
+      <div class="orb" id="orb" data-body="moon" aria-hidden="true">
+        <svg viewBox="-50 -50 100 100">
+          <g class="moon">
+            <circle class="halo" r="50"/>
+            <circle class="moon-dark" r="30"/>
+            <path class="moon-lit" id="moonLit" d="M0 -30A30 30 0 0 1 0 30A30 30 0 0 1 0 -30Z"/>
+          </g>
+          <g class="sun">
+            <circle r="50" fill="url(#sunHalo)"/>
+            <circle r="24" fill="#ffe6a3"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="wrap">
         <div class="hero-copy">
-          <div class="where">
-            <span class="label">Lake of the Woods, California</span>
-            <span class="clock" title="Local time in Lake of the Woods"><i aria-hidden="true"></i><time id="clockTime"></time><span class="temp" id="clockTemp" hidden></span><span id="clockWords"></span></span>
-          </div>
-          <h1>Computer repair and tech help <em>for the Mountain Communities.</em></h1>
-          <p class="deck">Email me, and I'll connect to your screen from my workshop. Viruses, a slow computer, email, a printer, a website. I drive out for repairs, deliveries, and installs like Starlink and Wi-Fi. For everything else, nobody has to drive the grade.</p>
+          <p class="now"><b>Lake of the Woods, CA</b><span class="sep">/</span><time id="clockTime"></time><span id="clockTemp" hidden></span><span id="clockWords"></span></p>
+          <h1><span class="h1-line">The computer shop</span> <em>on the mountain.</em></h1>
+          <p class="deck">I fix most things over a screen share from my workshop in Lake of the Woods. When a job needs hands, like a repair, a Starlink dish, or Wi-Fi for the back bedroom, I drive out.</p>
           <div class="actions">
-            <a class="btn btn-gold" href="#write">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              Tell me what's wrong
-            </a>
+            <a class="btn btn-gold" href="#write">Tell me what's wrong</a>
             <a class="btn btn-line" href="#prices">See prices</a>
           </div>
-          <ul class="promises">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Price before I start</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Files backed up first</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pay when it works</li>
-          </ul>
         </div>
-
-        <aside class="desk" aria-label="Remote desk prices">
-          <div class="desk-head">
-            <b>Remote desk</b>
-            <span class="live"><i></i>No trip fee</span>
-          </div>
-          <dl>
-            <div><dt>Virus cleanup</dt><dd>$99</dd></div>
-            <div><dt>First 30 minutes</dt><dd>$35</dd></div>
-            <div><dt>After that</dt><dd>$60/hr</dd></div>
-            <div><dt>A website</dt><dd>from $400</dd></div>
-          </dl>
-          <p class="desk-foot">You watch the whole time and can close it whenever you want. I'll never call you out of the blue asking to connect. Only you start a session.</p>
-        </aside>
       </div>
 
       <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" hidden>
@@ -620,157 +523,160 @@
         <span>Snow</span>
       </button>
 
-      <svg class="ridges" aria-hidden="true"><use href="#ridge-set" width="100%" height="100%"/></svg>
+      <svg class="land" id="land" viewBox="0 0 1440 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="l0"><path id="l0" d="M-40 270V140l300-20 400 20 780 0V270z"/></g>
+        <g class="l1"><path id="l1" d="M-40 270V178l290-36 400-100 320-16 330 30 200 30V270z"/><g id="summit"><rect class="area" id="summitArea"/><g id="lookout"><path fill-rule="evenodd" d="M-6 2V-7.4h12V2zM-10 -7.4V-9h20v1.6zM-7 -9V-17h14V-9zM-5.4 -15.6h10.8v3.4h-10.8zM-9.5 -17 0 -21.5 9.5 -17z"/></g><g id="mast"><path class="lat" d="M-4 2-1.2-40M4 2 1.2-40M-3.6-4 3.07-12-2.53-20 2-28-1.53-35 1.2-40M0-40V-48"/><circle cx="-3" cy="-25" r="3.2"/><g class="waves tw" transform="translate(-3 -25)"><circle r="3"/><circle r="3"/></g></g><text class="peak" id="peak" text-anchor="middle">Frazier Mtn</text></g></g>
+        <g class="l2"><path id="l2" d="M-40 270V190l200-20 200 16 220-26 200 20 220-18 220 22 260-10V270z"/></g>
+        <g class="l3">
+          <path id="l3" d="M-40 270V222l300-8 300 10 300-6 300 8 320-6V270z"/>
+          <!-- The clip hides everything left of the pine's trunk, so he's revealed as he steps out from behind it. -->
+          <g clip-path="url(#bfClip)"><g id="bigfoot">
+            <!-- Two poses of one solid silhouette: hunched, no neck, pointed head, long arms. Walking alternates them in time with his steps. -->
+            <path class="fA" d="M.5 -24.2C2.2 -24.4 3.4 -22.6 3.2 -20.8L4.6 -18.6C6 -17 6.8 -13.5 7.2 -9.6C7.3 -8.4 6.2 -8 5.8 -9.2C5.4 -11.5 4.8 -13.2 4.2 -14.2C4.2 -12.2 3.9 -11 3.6 -10C4.8 -8.6 5.6 -6.6 5.8 -4.8C5.9 -3 5.6 -1.6 5.7 -.8L7.4 -.6L7.4 .2L4.4 .2C4.2 -1.8 3.8 -3.6 3 -5.2C2.2 -6.6 1 -7.6 0 -7.6C-1 -6.4 -2 -4.4 -3.4 -2.8C-4.2 -1.8 -5 -1 -5.6 -.2L-7.6 .2L-7.4 -.8C-6.4 -1.6 -5.2 -3 -4.6 -4.6C-4 -6.4 -3.8 -8.4 -3.8 -10.2L-4.1 -13C-5.2 -12 -6.4 -11 -7.4 -10C-8.2 -9.6 -8.6 -10.6 -8 -11.4C-7.2 -13.2 -6.2 -15 -5.6 -16.4C-5.4 -18.2 -4.4 -19.6 -2.4 -20.2C-1.6 -22 -.8 -23.8 .5 -24.2Z"/>
+            <!-- The signature pose (Patterson-Gimlin): mid-stride, looking back, back arm swung far out, front arm bent forward. -->
+            <path class="fC" d="M2.4 -23.8C3.9 -23.9 4.8 -22.6 4.8 -21C4.8 -19.9 4.9 -19.3 5.6 -18.8C7 -18 8 -16 8.6 -13.6C9.4 -12.2 10.2 -11 10.4 -10C10.6 -9 9.6 -8.4 9 -9.2C8.4 -10.4 7.4 -11.8 6.6 -13C6.2 -13.8 5.6 -14.4 5 -14.2C4.8 -12.6 4.4 -11.2 3.8 -10C4.6 -8.6 5 -6.8 5 -5C5 -3.2 4.8 -1.8 5 -.8L6.8 -.6L6.8 .2L3.6 .2C3.4 -1.8 3 -3.6 2.4 -5.2C1.8 -6.6 .8 -7.6 -.2 -7.8C-1.2 -6.6 -2.6 -4.8 -4 -3.4C-5 -2.4 -6 -1.4 -6.8 -.6L-8.8 -.2L-8.4 -1.2C-7.4 -2.2 -6.2 -3.6 -5.4 -5.2C-4.8 -6.8 -4.6 -8.6 -4.6 -10.4L-5 -12.4C-6.6 -11.4 -8.6 -10.2 -10.4 -9C-11.6 -8.4 -12.2 -9.6 -11.4 -10.4C-9.6 -12.4 -7.6 -14.8 -6.2 -16.6C-5.6 -18.4 -4 -19.4 -1.2 -19.6C-.2 -21.4 .9 -23.6 2.4 -23.8Z"/>
+            <path class="fB" d="M.5 -24.2C2.2 -24.4 3.4 -22.6 3.2 -20.8L4.6 -18.6C5.6 -16.6 5.9 -13 5.8 -9.4C5.8 -8.2 4.8 -7.8 4.5 -8.8C4.4 -11 4.2 -12.6 3.9 -13.6C3.9 -12 3.7 -11 3.6 -10C4.2 -8 4.3 -6 4.1 -4.6C4 -3 4 -1.6 4.2 -.8L5.8 -.6L5.8 .2L2.2 .2C2 -1.8 1.8 -3.6 1.6 -5C1.2 -6.6 .6 -7.6 0 -7.6C-.6 -6.4 -1 -5 -1.4 -4C-1.6 -3.2 -2 -2.4 -2.2 -1.8L-3.8 -1.2L-3.6 -2.2C-3.4 -3.4 -3.6 -4.6 -3.4 -5.6C-3.6 -7.2 -3.8 -8.8 -3.8 -10.2L-4.1 -12.8C-4.8 -11.6 -5 -10.4 -5.2 -9C-5.6 -8.2 -6.6 -8.6 -6.4 -9.6C-6.2 -12.6 -5.9 -15 -5.6 -16.4C-5.4 -18.2 -4.4 -19.6 -2.4 -20.2C-1.6 -22 -.8 -23.8 .5 -24.2Z"/>
+          </g></g>
+          <path id="coverTree" d="M0 0"/>
+          <!-- A Holstein: straight back with hip bones, deep belly, udder, white legs with hooves, tufted tail. -->
+          <g id="cow"><g class="cow-in">
+            <g class="cleg far swingB"><rect class="leg" x="4.4" y="-7.6" width="1.7" height="7.6" rx=".5"/><rect class="hoof" x="4.4" y="-1" width="1.7" height="1"/></g>
+            <g class="cleg far swingA"><rect class="leg" x="-7" y="-7.6" width="1.8" height="7.6" rx=".5"/><rect class="hoof" x="-7" y="-1" width="1.8" height="1"/></g>
+            <path class="ctail" d="M-9.9 -12.2C-10.8 -10.6 -10.9 -8.6 -10.7 -6.8"/><ellipse class="cd" cx="-10.7" cy="-6.3" rx=".7" ry="1.1"/>
+            <path class="cw" d="M6 -13.2C2 -13.8 -3 -13.4 -7 -14.2C-8.4 -14.4 -9.6 -13.6 -10 -12.4C-10.4 -10.8 -10.2 -8.6 -9.6 -7.2C-8.4 -6.4 -6 -6.2 -4 -6.4C0 -6 3 -6.2 5.6 -7C6.6 -7.4 7.2 -8.2 7.6 -9.4C8 -10.6 8 -11.8 7.6 -12.6C7.2 -13 6.6 -13.2 6 -13.2Z"/>
+            <path class="cd" d="M-1 -13.6C1.4 -13.7 3 -13.2 3.2 -11.4C3.4 -9.6 1.8 -8.4 -.4 -8.8C-2.4 -9.2 -2.8 -11.2 -2.2 -12.6ZM-7 -14.2C-8.4 -14.4 -9.6 -13.6 -10 -12.4C-10.2 -11 -9.4 -10 -8.2 -10.4C-6.8 -10.8 -6 -12.4 -6.2 -13.8Z"/>
+            <ellipse class="cpink udder" cx="-4.4" cy="-6.2" rx="1.6" ry="1.1"/>
+            <g class="cleg swingA"><rect class="leg" x="3" y="-7.6" width="1.8" height="7.6" rx=".5"/><rect class="hoof" x="3" y="-1" width="1.8" height="1"/></g>
+            <g class="cleg swingB"><rect class="leg" x="-8.6" y="-7.8" width="1.9" height="7.8" rx=".5"/><rect class="hoof" x="-8.6" y="-1" width="1.9" height="1"/></g>
+            <g class="chead">
+              <path class="cd" d="M8.2 -13.2L5.9 -14.6L6.8 -12.6Z"/>
+              <path class="chorn" d="M9.4 -13.9l.5 -1.5l.7 1.3Z"/>
+              <path class="cw" d="M7 -13.4C8.6 -14.2 10.4 -14 11.4 -13.2C12.6 -12.4 13.6 -10.6 13.6 -9.4C13.6 -8.2 12.2 -7.8 10.8 -8.2C9.4 -8.6 8 -9.6 7 -10.8Z"/>
+              <path class="cd" d="M8.6 -13.6C10.2 -14 11.4 -13.2 11.4 -12C11.2 -10.9 9.8 -10.6 8.9 -11.2C8.2 -11.8 8 -13 8.6 -13.6Z"/>
+              <path class="cpink" d="M13.4 -9.9C13.9 -9.5 13.8 -8.5 13.2 -8.3C12.5 -8.2 12.5 -9.6 13.4 -9.9Z"/>
+            </g>
+          </g></g>
+          <g id="ufo"><path class="beam" id="beam" d="M0 0"/><path class="dome" d="M-6 -1.5Q0 -11 6 -1.5Z"/><ellipse class="hull" rx="15" ry="4"/><ellipse class="belly" cy="1.6" rx="8.5" ry="2.2"/><circle class="ul" cx="-9" cy=".6" r=".9"/><circle class="ul" cx="0" cy="1.2" r=".9"/><circle class="ul" cx="9" cy=".6" r=".9"/></g>
+          <g id="cabin" transform="translate(940 224)">
+            <circle class="glow" cx="0" cy="-26" r="62"/>
+            <g class="smoke"><circle cx="22" cy="-66" r="5"/><circle cx="22" cy="-66" r="5"/><circle cx="22" cy="-66" r="5"/></g>
+            <path d="M16 -66h10v22h-10z"/>
+            <path d="M-34 4V-32h68V4z"/>
+            <path d="M-44 -30 0 -64 44 -30z"/>
+            <path class="roofsnow" d="M-44 -30 0 -64 44 -30 40 -29 0 -58 -40 -29z"/>
+            <rect class="win" x="-24" y="-24" width="20" height="14" rx="1"/>
+            <rect class="screen" x="-19" y="-20" width="9" height="6"/>
+            <rect class="win" x="8" y="-24" width="14" height="14" rx="1" opacity=".55"/>
+            <g class="dish" transform="translate(-22 -47)"><path class="pole" d="M0 0V-7"/><rect x="-7" y="-12" width="14" height="5" rx="1.5" transform="rotate(-25 0 -9)"/></g>
+            <g class="waves" transform="translate(-23 -57)"><circle r="7"/><circle r="7"/><circle r="7"/></g>
+            <text class="note" x="-172" y="-92">my shop</text>
+            <path class="arrow" d="M-102 -86c24 -6 44 8 52 30M-56 -62l6 7 7 -6"/>
+            <rect class="hit" x="-64" y="-86" width="124" height="92"/>
+          </g>
+        </g>
+        <path class="ground" id="ground" d="M-40 270V246l360-6 360 6 360-6 400 4V270z"/>
+      </svg>
     </div>
 
-    <!-- From the garage -->
-    <section class="block" id="garage">
-      <div class="wrap">
-        <div class="head reveal">
-          <span class="label">From the workshop</span>
-          <h2>The usual way is a screen share.</h2>
-          <p>I email you a small app, you read me a code, and I'm on your screen. We can be on a call while I work.</p>
-        </div>
-        <div class="tiles">
-          <article class="tile reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-            <h3>Viruses and slow PCs</h3>
-            <p>Pop-ups, junk, a computer that takes ten minutes to start.</p>
-            <span class="from">$99 flat</span>
-          </article>
-          <article class="tile reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-            <h3>Websites</h3>
-            <p>Simple sites that load fast and do the job.</p>
-            <span class="from">from $400</span>
-          </article>
-          <article class="tile reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="2" y="9" width="20" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></div>
-            <h3>Everyday problems</h3>
-            <p>A printer that won't print, email that stopped working, a forgotten password.</p>
-            <span class="from">$35 first 30 min</span>
-          </article>
-          <article class="tile reveal">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
-            <h3>Small business care</h3>
-            <p>Email, backups, updates, printers, passwords. Someone local to ask.</p>
-            <span class="from">from $99/mo</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Prices -->
-    <section class="block" id="prices" style="padding-top:0">
-      <div class="wrap" style="padding-top:0">
-        <div class="head reveal">
-          <span class="label">Prices</span>
-          <h2>Written down, before I start.</h2>
-          <p>Parts are at cost, and you keep the old ones. If I can't fix it, the diagnostic is all you pay.</p>
+    <section class="block" id="prices">
+      <div class="wrap">
+        <div class="price-head reveal">
+          <div class="head">
+            <h2>What it costs.</h2>
+            <p>You get the price before I start. Parts are at cost, and you keep the old ones. If I can't fix it, you only pay the diagnostic.</p>
+          </div>
+          <p class="scrawl" aria-hidden="true">no surprise bills</p>
         </div>
 
-        <div class="sheet">
-          <div class="menu reveal">
-            <div class="menu-head"><h3>Remote desk</h3><span class="tag">No trip fee</span></div>
+        <div class="board">
+          <div class="col reveal">
+            <div class="col-head"><h3>From my desk</h3><span>no trip fee</span></div>
             <div class="rate"><span class="name">First 30 minutes</span><span class="leader" aria-hidden="true"></span><span class="cost">$35</span></div>
             <div class="rate"><span class="name">After that</span><span class="leader" aria-hidden="true"></span><span class="cost">$60/hr</span></div>
-            <div class="rate"><span class="name">Virus or slow computer cleanup</span><span class="leader" aria-hidden="true"></span><span class="cost">$99</span></div>
+            <div class="rate"><span class="name">Virus or slow computer</span><span class="leader" aria-hidden="true"></span><span class="cost">$99</span></div>
             <div class="rate"><span class="name">A simple website</span><span class="leader" aria-hidden="true"></span><span class="cost">from $400</span></div>
-            <div class="rate"><span class="name">Monthly care for a small business</span><span class="leader" aria-hidden="true"></span><span class="cost">from $99/mo</span></div>
-            <div class="rate"><span class="name">Help picking an internet provider</span><span class="leader" aria-hidden="true"></span><span class="cost">Free</span></div>
-            <p class="note">Printers, email, passwords, websites. You can watch, and you can close the session any time.</p>
+            <div class="rate"><span class="name">Small business care</span><span class="leader" aria-hidden="true"></span><span class="cost">from $99/mo</span></div>
+            <div class="rate"><span class="name">Picking an internet provider</span><span class="leader" aria-hidden="true"></span><span class="cost">Free</span></div>
+            <p class="note">I email you a small app, you read me a code, and I'm on your screen. You can watch and close it any time. I'll never call you first asking to connect.</p>
           </div>
 
-          <div class="menu reveal">
-            <div class="menu-head"><h3>Repairs and delivery</h3><span class="tag warm">I come to you</span></div>
+          <div class="col reveal">
+            <div class="col-head"><h3>Repairs</h3><span>I come to you</span></div>
             <div class="rate"><span class="name">Diagnostic, credited if you go ahead</span><span class="leader" aria-hidden="true"></span><span class="cost">$40</span></div>
             <div class="rate"><span class="name">New SSD, files moved over</span><span class="leader" aria-hidden="true"></span><span class="cost">$89 + part</span></div>
             <div class="rate"><span class="name">Battery, fan, or screen</span><span class="leader" aria-hidden="true"></span><span class="cost">$69 + part</span></div>
-            <div class="rate"><span class="name">Phone screen or battery</span><span class="leader" aria-hidden="true"></span><span class="cost">Quoted + part</span></div>
-            <div class="rate"><span class="name">Xbox or PlayStation repair</span><span class="leader" aria-hidden="true"></span><span class="cost">Quoted</span></div>
+            <div class="rate"><span class="name">Phone screen or battery</span><span class="leader" aria-hidden="true"></span><span class="cost">quoted + part</span></div>
+            <div class="rate"><span class="name">Xbox or PlayStation</span><span class="leader" aria-hidden="true"></span><span class="cost">quoted</span></div>
             <div class="rate"><span class="name">New computer, set up and moved</span><span class="leader" aria-hidden="true"></span><span class="cost">$99</span></div>
-            <div class="rate"><span class="name">Custom gaming PC, labor</span><span class="leader" aria-hidden="true"></span><span class="cost">$150</span></div>
-            <div class="rate"><span class="name">House call, one hour minimum</span><span class="leader" aria-hidden="true"></span><span class="cost">$85/hr</span></div>
+            <div class="rate"><span class="name">Gaming PC build, labor</span><span class="leader" aria-hidden="true"></span><span class="cost">$150</span></div>
+            <div class="rate"><span class="name">House call, 1 hour minimum</span><span class="leader" aria-hidden="true"></span><span class="cost">$85/hr</span></div>
+          </div>
+
+          <div class="col reveal">
+            <div class="col-head"><h3>Installs</h3><span>I come to you</span></div>
+            <div class="rate"><span class="name">Starlink, mount and setup</span><span class="leader" aria-hidden="true"></span><span class="cost">from $175</span></div>
+            <div class="rate"><span class="name">Mesh Wi-Fi for the whole house</span><span class="leader" aria-hidden="true"></span><span class="cost">$99 + gear</span></div>
+            <div class="rate"><span class="name">Wireless link to the shop or barn</span><span class="leader" aria-hidden="true"></span><span class="cost">from $250 + gear</span></div>
+            <div class="rate"><span class="name">Security cameras</span><span class="leader" aria-hidden="true"></span><span class="cost">quoted</span></div>
             <div class="rate"><span class="name">Battery backup for your internet</span><span class="leader" aria-hidden="true"></span><span class="cost">$49 + gear</span></div>
-            <div class="rate"><span class="name">Network cable run to a desk or console</span><span class="leader" aria-hidden="true"></span><span class="cost">from $125</span></div>
-            <p class="note">I come out for repairs, installs, and PC deliveries. Parts on a build are extra. The <a href="#visits">trip fee</a> depends on where you are, and it’s free on any job of $400 or more.</p>
+            <div class="rate"><span class="name">Backup internet that switches over</span><span class="leader" aria-hidden="true"></span><span class="cost">$99 + gear</span></div>
+            <div class="rate"><span class="name">Network cable to a desk or console</span><span class="leader" aria-hidden="true"></span><span class="cost">from $125</span></div>
+            <p class="note">Roof and pole mounts get priced once I've seen the place. I do the ladder work.</p>
           </div>
         </div>
 
-        <div class="guarantee reveal">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Quoted before any work</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Files copied off first</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>Cash, card, Venmo, or Zelle</span>
-        </div>
+        <p class="paid reveal"><span><strong>You pay when it works.</strong> Cash, card, Venmo, or Zelle.</span><span>Files get copied off before I touch a drive.</span></p>
       </div>
     </section>
 
-    <!-- Internet band -->
-    <section class="block band" id="internet">
-      <div class="wrap">
+    <!-- Trip fees -->
+    <section class="block band" id="trip">
+      <div class="wrap trip">
         <div class="head reveal">
-          <span class="label">On the road</span>
-          <h2>The jobs I have to come out for.</h2>
-          <p>Starlink, Wi-Fi, and cameras can't be done from the shop. Up here the router is usually the easy part. Roofs, poles, and a run out to the barn are where it gets stuck.</p>
+          <h2>How far I'll drive.</h2>
+          <p>Repairs, installs, and deliveries have a trip fee based on your town. <strong>It's free when the work comes to $400 or more</strong>, not counting parts or gear. Screen shares never have one.</p>
         </div>
-        <ul class="jobs">
-          <li class="job reveal">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a7.5 7.5 0 0 0 10 10z"/><path d="M9 15l3-3M13 4a7 7 0 0 1 7 7M13 8a3 3 0 0 1 3 3"/></svg>
-            <span class="pill">from $175</span>
-            <h3>Starlink install</h3>
-            <p>Mount, cable, and setup. Roof and pole mounts depend on the house, so I price those after I've seen the place.</p>
-          </li>
-          <li class="job reveal">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></svg>
-            <span class="pill">$99 + gear</span>
-            <h3>Whole-house Wi-Fi</h3>
-            <p>Mesh coverage, so the back bedroom and the porch get a signal too.</p>
-          </li>
-          <li class="job reveal">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21V11l5-4 5 4v10M14 21v-7l4-3 4 3v7M7 4c4-2 9-1 12 3"/></svg>
-            <span class="pill">from $250 + gear</span>
-            <h3>Out to the shop or barn</h3>
-            <p>A wireless bridge across the property. No trenching.</p>
-          </li>
-          <li class="job reveal">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l13-4 2 6-13 4zM6 13l1 4h4M18 10l3 1"/></svg>
-            <span class="pill">Quoted</span>
-            <h3>Cameras</h3>
-            <p>Wireless cameras, or a wired system when it has to be solid. A monthly plan is optional.</p>
-          </li>
-        </ul>
-        <div class="ladder reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v20M17 2v20M7 6h10M7 11h10M7 16h10"/></svg>
-          <p><strong>I do the ladder work too.</strong> The roof, the drill, and the router are all the same visit. <a href="#provider" style="color:var(--gold)">Not sure which internet to get? Take the quiz.</a></p>
+        <div class="signpost reveal">
+          <div class="sign"><div class="sign-in">
+            <div class="sign-head"><span>Trip fee</span></div>
+            <dl>
+              <div><dt>Lake of the Woods<small>Frazier Park · Piñon Pines</small></dt><dd class="free">FREE</dd></div>
+              <div><dt>Pine Mountain Club<small>Lebec</small></dt><dd>$20</dd></div>
+              <div><dt>Gorman<small>Grapevine · Tejon Ranch</small></dt><dd>$30</dd></div>
+              <div><dt>Bakersfield<small>Santa Clarita</small></dt><dd>$75</dd></div>
+            </dl>
+          </div></div>
         </div>
       </div>
     </section>
 
-    <!-- Provider finder -->
+    <!-- Internet quiz -->
     <section class="block" id="provider">
       <div class="wrap">
         <div class="head reveal">
-          <span class="label">Mountain Communities edition</span>
-          <h2>Which internet is best for your place?</h2>
-          <p>Up here it depends on the trees, the canyon, and your cell signal more than the ads do. Answer a few questions and get a plan for your place: the internet that fits, who sells it up here, and what I'd do to make it work.</p>
-          <span class="qtime">8 questions · 1 minute · free</span>
+          <h2>Which internet works at your place?</h2>
+          <p>Up here it comes down to trees, canyons, and your cell signal. Seven quick taps and you get one answer, plus what I'd do to make it work. It's free.</p>
         </div>
         <div class="finder">
           <div class="qwrap reveal" id="qwrap">
-            <div class="qbar"><span id="qcount">Question 1 of 8</span><button type="button" class="qback" id="qback" hidden>← Back</button></div>
+            <div class="qbar"><span id="qcount">Question 1 of 7</span><button type="button" class="qback" id="qback" hidden>← Back</button></div>
             <div class="qprog" aria-hidden="true"><i id="qprog"></i></div>
           <form class="qs" id="finder" novalidate>
             <fieldset>
-              <legend class="flabel">What do you use the internet for most?</legend>
+              <legend class="flabel">What does the house do online?</legend>
               <div class="chips">
-                <label class="chip"><input type="radio" name="use" value="basic"><span>Streaming, browsing, email</span></label>
-                <label class="chip"><input type="radio" name="use" value="calls"><span>Working from home, video calls</span></label>
-                <label class="chip"><input type="radio" name="use" value="gaming"><span>Online gaming</span></label>
-                <label class="chip"><input type="radio" name="use" value="mixed"><span>A bit of everything</span></label>
+                <label class="chip"><input type="radio" name="use" value="basic" data-load="light"><span>Email, browsing, a little TV</span></label>
+                <label class="chip"><input type="radio" name="use" value="basic" data-load="medium"><span>Streaming TV most nights</span></label>
+                <label class="chip"><input type="radio" name="use" value="calls" data-load="medium"><span>Working from home, video calls</span></label>
+                <label class="chip"><input type="radio" name="use" value="gaming" data-load="heavy"><span>Online gaming, big downloads</span></label>
+                <label class="chip"><input type="radio" name="use" value="mixed" data-load="medium"><span>A bit of everything</span></label>
+                <label class="chip"><input type="radio" name="use" value="mixed" data-load="heavy"><span>A full house, all at once</span></label>
               </div>
             </fieldset>
             <fieldset>
               <legend class="flabel">How many bars does your phone get inside the house?</legend>
+              <p class="qhint">Check it from the room you'd use most. 5G home internet gets about the same signal your phone does.</p>
               <div class="chips">
                 <label class="chip"><input type="radio" name="signal" value="good"><span>Good, 3 or more</span></label>
                 <label class="chip"><input type="radio" name="signal" value="weak"><span>One or two</span></label>
@@ -780,6 +686,7 @@
             </fieldset>
             <fieldset>
               <legend class="flabel">What's the sky like over the house?</legend>
+              <p class="qhint">Step outside and look up, mostly toward the north. That's the part of the sky Starlink needs.</p>
               <div class="chips">
                 <label class="chip"><input type="radio" name="sky" value="open"><span>Wide open</span></label>
                 <label class="chip"><input type="radio" name="sky" value="some"><span>Some trees</span></label>
@@ -788,6 +695,7 @@
             </fieldset>
             <fieldset>
               <legend class="flabel">Where does the house sit?</legend>
+              <p class="qhint">Local internet towers sit up high, so houses on a ridge usually see one.</p>
               <div class="chips">
                 <label class="chip"><input type="radio" name="spot" value="high"><span>On a ridge or open slope</span></label>
                 <label class="chip"><input type="radio" name="spot" value="mid"><span>In between</span></label>
@@ -796,18 +704,11 @@
             </fieldset>
             <fieldset>
               <legend class="flabel">Is there fiber or cable on your street?</legend>
+              <p class="qhint">A neighbor might know. If not, pick “No idea” and I'll check your address.</p>
               <div class="chips">
                 <label class="chip"><input type="radio" name="wire" value="yes"><span>Yes</span></label>
                 <label class="chip"><input type="radio" name="wire" value="no"><span>No</span></label>
                 <label class="chip"><input type="radio" name="wire" value="unsure"><span>No idea</span></label>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend class="flabel">How much does the house download?</legend>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="data" value="light"><span>Light: email, news, some video</span></label>
-                <label class="chip"><input type="radio" name="data" value="medium"><span>Streaming TV most nights</span></label>
-                <label class="chip"><input type="radio" name="data" value="heavy"><span>Lots: 4K, big game downloads, a full house</span></label>
               </div>
             </fieldset>
             <fieldset>
@@ -830,65 +731,31 @@
           </form>
           </div>
           <div class="picks" id="results" aria-live="polite" hidden>
-            <div class="results-bar"><span class="label" id="resultsHead" tabindex="-1">All 8 answered</span><button type="button" class="qback" id="qredo">Change my answers</button></div>
+            <div class="results-bar"><span id="resultsHead" tabindex="-1">All 7 answered</span><button type="button" class="qback" id="qredo">Change my answers</button></div>
             <div id="picks"></div>
             <div id="alts"></div>
           </div>
         </div>
-        <p class="finder-note"><strong>Live up here?</strong> <a href="/survey.html">Tell me how the internet is on your street</a>. It takes two minutes and helps me build a street-by-street guide. A rough guide for the mountain, not a coverage map. Providers named as of December 2026, and I'm not paid by any of them.</p>
+        <p class="finder-note"><strong>Live up here?</strong> <a href="/survey.html">Tell me how the internet is on your street.</a> It takes two minutes, and I'm using the answers to build a street-by-street guide. I'm not paid by any provider. Names are current as of December 2026.</p>
       </div>
     </section>
 
-    <!-- How it goes + trip fees -->
-    <section class="block" id="visits">
-      <div class="wrap split">
-        <div class="reveal">
-          <span class="label">How it goes</span>
-          <h2 style="margin-top:12px">Five steps, no surprises.</h2>
-          <ol class="steps">
-            <li><h3>Email me</h3><p>Tell me what's going on. A photo of the error helps.</p></li>
-            <li><h3>Get a price</h3><p>Nothing starts until you know what it costs.</p></li>
-            <li><h3>I fix it from here</h3><p>Most jobs are a screen share from the workshop. You watch, and you can end it any time.</p></li>
-            <li><h3>I drive when I have to</h3><p>A repair that needs the machine opened, a PC I'm delivering, or an install like Starlink, Wi-Fi, or cameras. Same trip fee for all of them.</p></li>
-            <li><h3>Pay when it works</h3><p>Cash, card, Venmo, or Zelle.</p></li>
-          </ol>
-        </div>
-        <div class="reveal">
-          <span class="label">Trip fee</span>
-          <h2 style="margin-top:12px">Where I'll drive.</h2>
-          <div class="signpost">
-            <div class="sign"><div class="sign-in">
-              <div class="sign-head"><span>Trip fee</span></div>
-              <dl>
-                <div><dt>Lake of the Woods<small>Frazier Park · Piñon Pines</small></dt><dd class="free">FREE</dd></div>
-                <div><dt>Pine Mountain Club<small>Lebec</small></dt><dd>$20</dd></div>
-                <div><dt>Gorman<small>Grapevine · Tejon Ranch</small></dt><dd>$30</dd></div>
-                <div><dt>Bakersfield<small>Santa Clarita</small></dt><dd>$75</dd></div>
-              </dl>
-            </div></div>
-          </div>
-          <p class="sign-note"><strong>Free on any job of $400 or more</strong>, not counting parts or gear. Applies to repairs, installs, and deliveries. The remote desk never has a trip fee.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Composer -->
-    <section class="block" id="write" style="padding-top:0">
-      <div class="wrap" style="padding-top:0">
+    <!-- Email builder -->
+    <section class="block" id="write" style="border-top:1px solid var(--line)">
+      <div class="wrap">
         <div class="head reveal">
-          <span class="label">Email me</span>
-          <h2>I'll write the email for you.</h2>
-          <p>Pick what's going on and where you are. You'll see a rough price, then it opens in your email, ready to send.</p>
+          <h2>Tell me what's going on.</h2>
+          <p>Tick what fits and I'll write the email for you, with a rough price. It opens in your email app, ready to send.</p>
         </div>
 
         <div class="composer">
           <form class="form reveal" id="composer" novalidate>
             <p class="planned" id="planned" tabindex="-1" hidden><strong>Your internet plan is filled in.</strong> The jobs are ticked and the plan is in the message box. Add your address there, then press “Open in my email.”</p>
             <fieldset>
-              <legend>What's going on?</legend>
+              <legend>What do you need?</legend>
               <p class="hint">Pick as many as fit.</p>
               <div class="chip-group">
-                <span class="sub">From the workshop</span>
+                <span class="sub">From my desk</span>
                 <div class="chips" id="chips-remote"></div>
               </div>
               <div class="chip-group">
@@ -922,20 +789,20 @@
 
             <div>
               <label class="flabel" for="details">Tell me more</label>
-              <textarea id="details" placeholder="What happened, what the screen says, what kind of computer it is. A photo of the error helps, so attach one once your email opens."></textarea>
+              <textarea id="details" placeholder="What happened, what the screen says, what kind of computer it is. Attach a photo of the error once your email opens."></textarea>
             </div>
           </form>
 
           <aside class="ticket reveal" aria-live="polite">
             <div class="ticket-top">
-              <span class="label">Your estimate</span>
+              <span class="kicker">Your estimate</span>
               <h3 id="ticketTitle">Pick something to start</h3>
               <ul class="lines" id="lines"><li class="empty">Nothing picked yet.</li></ul>
             </div>
             <div class="perf" aria-hidden="true"></div>
             <div class="ticket-bot">
               <div class="total"><span>Starts around</span><b id="total">—</b></div>
-              <p class="fine" id="fine">A rough idea from the price sheet. I'll write back with the real number before I start.</p>
+              <p class="fine" id="fine">A rough idea from the price list. I'll write back with the real number before I start.</p>
               <a class="btn btn-gold" id="send" href="mailto:service@calvine.net">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
                 Open in my email
@@ -955,66 +822,23 @@
     <section class="block" id="about" style="border-top:1px solid var(--line)">
       <div class="wrap about">
         <div class="about-intro reveal">
-          <span class="label">Who's in the shop</span>
           <h2>I built my first PC at 15.</h2>
-          <p>I'm 27 now. At Colfax High School I was in the computer club, and teachers came to me when their tech broke. I've been building and fixing things ever since.</p>
-          <p>Calvine Computers is one person, working out of a home workshop in Lake of the Woods. If something is past what I do, I'll say so and point you to someone who does it.</p>
-          <dl class="stats">
-            <div><dt>Years building PCs</dt><dd>12</dd></div>
-            <div><dt>PCs built</dt><dd>30+</dd></div>
-            <div><dt>Websites made</dt><dd>50+</dd></div>
-          </dl>
+          <p>I'm 27 now. In high school I was in the Colfax computer club, and teachers came to me when their tech broke. I've been building and fixing things ever since.</p>
+          <p>Calvine Computers is just me, in a home workshop in Lake of the Woods. If something is past what I do, I'll tell you and send you to someone who does it.</p>
+          <p class="local">I live up here too. Snow days, the drive down the grade, internet that comes from the sky. I have the same problems you do.</p>
         </div>
-        <ul class="log reveal">
-          <li>
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
-            <h3>PCs, servers, and Raspberry Pis</h3>
-            <p>Over 30 PCs built since I was 15, plus servers and Raspberry Pi projects.</p>
-            <p class="why"><b>For you</b>I know what's inside your computer, and which upgrade is worth the money.</p>
-          </li>
-          <li>
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>
-            <h3>Wi-Fi and security cameras</h3>
-            <p>More wireless camera and Wi-Fi setups than I can count, and a couple of wired camera systems.</p>
-            <p class="why"><b>For you</b>Signal in the back bedroom, and a camera on the gate that actually stays connected.</p>
-          </li>
-          <li>
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
-            <h3>Phones and game consoles</h3>
-            <p>Phone screens and batteries. Xbox and PlayStation repairs.</p>
-            <p class="why"><b>For you</b>One person for the phone, the console, and the computer.</p>
-          </li>
-          <li>
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></span>
-            <h3>Game servers, mods, and code</h3>
-            <p>Minecraft servers, modded ones too, and Source servers. Java mods and plugins, a few apps, and some small games.</p>
-            <p class="why"><b>For you</b>Running a server teaches networking and backups the hard way.</p>
-          </li>
-          <li>
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
-            <h3>Old computers, brought back</h3>
-            <p>Used desktops and laptops, rebuilt with a new SSD and a fresh Windows install.</p>
-            <p class="why"><b>For you</b>Often the cheaper fix. Sometimes a slow computer only needs a new drive.</p>
-          </li>
-          <li>
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
-            <h3>Websites</h3>
-            <p>Over 50 sites, in plain HTML and in Wix.</p>
-            <p class="why"><b>For you</b>A simple site that does the job, without paying an agency.</p>
-          </li>
-          <li>
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v20M17 2v20M7 6h10M7 11h10M7 16h10"/></svg></span>
-            <h3>Handyman work</h3>
-            <p>Ladders, roofs, mounts, running cable, and drilling through walls.</p>
-            <p class="why"><b>For you</b>Starlink on the roof and the router inside get done in one visit.</p>
-          </li>
-          <li>
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span>
-            <h3>I live up here</h3>
-            <p>Snow, long drives down the grade, and internet that has to come from the sky.</p>
-            <p class="why"><b>For you</b>I know the problems, because I have them too.</p>
-          </li>
-        </ul>
+        <div class="done reveal">
+          <h3>Things I've done</h3>
+          <ul>
+            <li>Built 30+ PCs, plus servers and Raspberry Pis</li>
+            <li>More Wi-Fi and wireless camera setups than I can count, and a couple of wired camera systems</li>
+            <li>Phone screens and batteries, and Xbox and PlayStation repairs</li>
+            <li>50+ simple websites, in plain HTML and Wix</li>
+            <li>Minecraft servers (modded too), Source servers, Java mods and plugins</li>
+            <li>Old desktops and laptops brought back with a new SSD and fresh Windows</li>
+            <li>Ladders, roofs, mounts, and cable runs through walls</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -1022,9 +846,8 @@
     <section class="block" id="questions" style="border-top:1px solid var(--line)">
       <div class="wrap faq-grid">
         <div class="head reveal">
-          <span class="label">Questions</span>
-          <h2>Common questions.</h2>
-          <p>Anything else, just ask. <a href="mailto:service@calvine.net">service@calvine.net</a></p>
+          <h2>Questions people ask.</h2>
+          <p>Anything else, just ask: <a href="mailto:service@calvine.net">service@calvine.net</a></p>
         </div>
         <div class="faq reveal">
           <details open>
@@ -1036,28 +859,20 @@
             <p>I copy your files off before I work on a drive, whenever that's possible. I don't go through them.</p>
           </details>
           <details>
-            <summary>How does the remote desk work?</summary>
-            <p>I email you a small app. You read me a code, and I can see your screen. You can watch the whole time and close it whenever you want. We can be on a call while we do it. I'll never call or email you out of the blue asking to connect. If someone does that claiming to be me, or Microsoft, or your bank, hang up.</p>
-          </details>
-          <details>
-            <summary>Do you come to the house?</summary>
-            <p>For repairs, deliveries, and installs: Starlink, Wi-Fi, a link out to the barn, and cameras. Viruses, email, printers, and websites I do from the shop.</p>
+            <summary>How do I know the screen share is really you?</summary>
+            <p>I only connect when you ask me to, and you read me the code yourself. I'll never call or email you out of the blue asking to get on your computer. If anyone does that claiming to be me, Microsoft, or your bank, hang up.</p>
           </details>
           <details>
             <summary>Do you sell computers?</summary>
-            <p>Sometimes. I rebuild used desktops and laptops in the workshop, with a new SSD and a fresh Windows install. I can deliver one. Email me and ask what I have.</p>
+            <p>Sometimes. I rebuild used desktops and laptops with a new SSD and a fresh Windows install, and I can deliver one. Email me and ask what I have.</p>
           </details>
           <details>
             <summary>Can you fix a circuit board?</summary>
-            <p>Not the tiny stuff. I can solder wiring, like car electrical, but I don't do board-level repair on phones, consoles, or laptops. If that's what your repair needs, I'll tell you up front and point you to someone who does it.</p>
+            <p>Not the tiny stuff. I can solder wiring, but I don't do board-level repair on phones, consoles, or laptops. If that's what it needs, I'll tell you up front and point you to someone who does.</p>
           </details>
           <details>
             <summary>Do I pay you for the internet?</summary>
-            <p>No. You sign up with the internet company and pay them every month. I only charge for the install and setup, and for any gear I bring at cost. I can help you pick a provider for free.</p>
-          </details>
-          <details>
-            <summary>Why no phone number?</summary>
-            <p>There's no shop number yet. Email lets you send a photo of the problem, and it means I can answer properly instead of from the top of a ladder.</p>
+            <p>No. You sign up with the internet company and pay them each month. I charge for the install and setup, and any gear I bring is at cost. Helping you pick a provider is free, and I'll walk you through signing up over a screen share if you want.</p>
           </details>
         </div>
       </div>
@@ -1068,11 +883,11 @@
       <svg class="ridges" aria-hidden="true"><use href="#ridge-set" width="100%" height="100%"/></svg>
       <div class="wrap close-grid">
         <div class="reveal">
-          <span class="label" style="color:var(--gold)">No shop number yet</span>
-          <h2 style="margin-top:14px">Email me.</h2>
-          <p>Tell me what's going on, and send a photo if the screen is showing an error. I usually write back within a few days. If it takes longer, I'm on a trail, on the bike, or out in the snow.</p>
+          <h2>Email me.</h2>
+          <p>Send a photo if the screen shows an error. There's no shop phone yet, so email is the way. I usually write back within a few days. If it takes longer, I'm on a trail or out in the snow.</p>
         </div>
         <div class="close-side reveal">
+          <span class="scrawl" aria-hidden="true">I read every one</span>
           <a class="address" href="mailto:service@calvine.net">service@calvine.net</a>
           <small>Lake of the Woods, California</small>
         </div>
@@ -1082,7 +897,7 @@
 
   <footer>
     <div class="wrap foot">
-      <p>Calvine Computers · Lake of the Woods, California<br>Frazier Park, Piñon Pines, Pine Mountain Club, Lebec, Gorman, Grapevine, Tejon Ranch, Bakersfield, and Santa Clarita.<br>Not a licensed contractor. On-site jobs stay under $1,000, labor and materials together.</p>
+      <p>Calvine Computers · Lake of the Woods, California<br>Serving Frazier Park, Piñon Pines, Pine Mountain Club, Lebec, Gorman, the Grapevine, Tejon Ranch, Bakersfield, and Santa Clarita.<br>Not a licensed contractor. On-site jobs stay under $1,000, labor and materials together.</p>
       <button class="theme-btn" id="themeBtn" type="button">Theme: auto</button>
     </div>
   </footer>
@@ -1108,37 +923,136 @@
       if (m === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', m);
       themeBtn.textContent = 'Theme: ' + m;
     }
-    var saved = store('calvine-theme') || 'auto';
-    applyTheme(saved);
+    applyTheme(store('calvine-theme') || 'auto');
     themeBtn.addEventListener('click', function () {
       var cur = root.getAttribute('data-theme') || 'auto';
       var next = modes[(modes.indexOf(cur) + 1) % 3];
       applyTheme(next); store('calvine-theme', next === 'auto' ? null : next);
     });
 
-    /* ---------- Local clock + sky ---------- */
+    /* ---------- The land: ridges and pines, drawn the same way on every visit ---------- */
+    function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+    function ridgeFn(seed, base, amp) {
+      var r = rng(seed), w = [];
+      for (var i = 0; i < 3; i++) w.push({ f: 2 * Math.PI / ([900, 320, 110][i] * (0.8 + r() * 0.4)), p: r() * 6.28, a: [0.6, 0.3, 0.1][i] });
+      return function (x) { var y = 0; w.forEach(function (o) { y += o.a * Math.sin(x * o.f + o.p); }); return base - amp * y; };
+    }
+    function pine(x, gy, h) {
+      var w = h * 0.46, t = gy - h, f = function (n) { return n.toFixed(1); };
+      return 'M' + f(x) + ' ' + f(t) +
+        'L' + f(x + w * .24) + ' ' + f(t + h * .32) + 'L' + f(x + w * .11) + ' ' + f(t + h * .32) +
+        'L' + f(x + w * .38) + ' ' + f(t + h * .62) + 'L' + f(x + w * .17) + ' ' + f(t + h * .62) +
+        'L' + f(x + w * .5) + ' ' + f(gy - h * .08) + 'L' + f(x + w * .07) + ' ' + f(gy - h * .08) + 'L' + f(x + w * .07) + ' ' + f(gy + 6) +
+        'L' + f(x - w * .07) + ' ' + f(gy + 6) + 'L' + f(x - w * .07) + ' ' + f(gy - h * .08) + 'L' + f(x - w * .5) + ' ' + f(gy - h * .08) +
+        'L' + f(x - w * .17) + ' ' + f(t + h * .62) + 'L' + f(x - w * .38) + ' ' + f(t + h * .62) +
+        'L' + f(x - w * .11) + ' ' + f(t + h * .32) + 'L' + f(x - w * .24) + ' ' + f(t + h * .32) + 'Z';
+    }
+    function ridgePath(fn, step) {
+      var d = 'M-60 270';
+      for (var x = -60; x <= 1500; x += step || 15) d += 'L' + x + ' ' + fn(x).toFixed(1);
+      return d + 'L1500 270Z';
+    }
+    function forest(fn, seed, minH, maxH, gapMin, gapMax, skip) {
+      var r = rng(seed), d = '', x = -50;
+      while (x < 1500) {
+        if (!skip || !skip.some(function (s) { return x >= s[0] && x <= s[1]; })) {
+          d += pine(x, fn(x), minH + r() * (maxH - minH));
+        }
+        x += gapMin + r() * (gapMax - gapMin);
+      }
+      return d;
+    }
+    // Smooth curve through hand-placed points.
+    function traced(pts) {
+      return function (x) {
+        for (var i = 1; i < pts.length; i++) if (x <= pts[i][0]) {
+          var a = pts[i - 1], b = pts[i], t = (1 - Math.cos(Math.PI * (x - a[0]) / (b[0] - a[0]))) / 2;
+          return a[1] + (b[1] - a[1]) * t;
+        }
+        return pts[pts.length - 1][1];
+      };
+    }
+    // Frazier Mountain as seen from the Lebec side: a long climb from the left up to a broad, flat, wooded top.
+    var FRAZIER = [[-60,178],[150,168],[243,142],[307,141],[363,121],[419,111],[476,92],[532,76],[589,62],[645,51],[730,45],[821,41],[892,34],[962,30],[1033,29],[1103,30],[1174,36],[1244,41],[1315,51],[1385,55],[1500,58]];
+    // The hazy range behind it, off to the left.
+    var HAZE = [[-60,128],[-18,120],[25,112],[60,117],[102,124],[144,114],[187,119],[243,127],[400,135],[1500,140]];
+    var LAND = {};
+    (function drawLand() {
+      // Frazier's shape, roughened with the same rolling noise as the other ridges.
+      var fz = traced(FRAZIER), roll = ridgeFn(11, 0, 9), far = function (x) { return fz(x) + roll(x); };
+      var mid = ridgeFn(29, 176, 30), near = ridgeFn(53, 226, 10), snowFn = ridgeFn(71, 250, 5);
+      var CAB = 940, BF = 700;
+      document.getElementById('l0').setAttribute('d', ridgePath(traced(HAZE)));
+      // Pines along the whole ridgeline, drawn like the hills in front of it.
+      // The summit stays clear for the fire lookout and the radio tower.
+      var LOOK = 995, MAST = 1026;
+      document.getElementById('l1').setAttribute('d', ridgePath(far) + forest(far, 41, 8, 18, 5, 12, [[LOOK - 22, MAST + 14]]));
+      document.getElementById('lookout').setAttribute('transform', 'translate(' + LOOK + ' ' + (far(LOOK) + 2).toFixed(1) + ')');
+      document.getElementById('mast').setAttribute('transform', 'translate(' + MAST + ' ' + (far(MAST) + 2).toFixed(1) + ')');
+      var gy = Math.min(far(LOOK), far(MAST)), area = document.getElementById('summitArea'), peak = document.getElementById('peak');
+      [['x', LOOK - 16], ['y', gy - 52], ['width', MAST - LOOK + 28], ['height', 56]].forEach(function (a) { area.setAttribute(a[0], a[1].toFixed(1)); });
+      peak.setAttribute('x', ((LOOK + MAST) / 2).toFixed(1)); peak.setAttribute('y', (gy - 58).toFixed(1));
+      document.getElementById('l2').setAttribute('d', ridgePath(mid) + forest(mid, 7, 7, 16, 5, 11));
+      document.getElementById('l3').setAttribute('d', ridgePath(near) + forest(near, 19, 20, 62, 9, 26, [[CAB - 70, CAB + 64], [BF - 8, BF + 64]]));
+      // The pine Bigfoot hides behind.
+      document.getElementById('coverTree').setAttribute('d', pine(BF + 2, near(BF + 2), 54));
+      LAND.near = near; LAND.far = far; LAND.bf = BF;
+      document.getElementById('ground').setAttribute('d', ridgePath(snowFn));
+      document.getElementById('cabin').setAttribute('transform', 'translate(' + CAB + ' ' + (near(CAB) + 2).toFixed(1) + ')');
+    })();
+
+    /* ---------- Local clock, sky, sun and moon ---------- */
     var hero = document.getElementById('hero');
+    var orb = document.getElementById('orb');
     var clockTime = document.getElementById('clockTime');
     var clockWords = document.getElementById('clockWords');
-    var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit', second: '2-digit' });
-    var hourFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' });
-    var monthFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: 'numeric' });
-    var minFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', minute: 'numeric' });
-    // Approximate local sunrise / sunset (clock hours, DST included) for Lake of the Woods, by month.
+    var TZ = 'America/Los_Angeles';
+    var fmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    var hourFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', hourCycle: 'h23' });
+    var monthFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'numeric' });
+    var minFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, minute: 'numeric' });
+    // Rough local sunrise and sunset (clock hours, DST included) for Lake of the Woods, by month.
     var SUN = [[6.95,17.1],[6.75,17.55],[7.0,18.95],[6.45,19.35],[5.95,19.75],[5.7,20.1],[5.85,20.1],[6.25,19.7],[6.7,19.1],[7.1,18.4],[6.45,16.9],[6.9,16.8]];
+    var sky = 'night';
+
+    // Tonight's real moon phase, from the length of a lunar month.
+    function moonPhase(d) { var syn = 29.530588853, days = d.getTime() / 864e5 - Date.UTC(2000, 0, 6, 18, 14) / 864e5; return ((days % syn) + syn) % syn / syn; }
+    function moonPath(p, r) {
+      var k = Math.cos(2 * Math.PI * p), rx = Math.abs(k) * r, waxing = p < 0.5, crescent = k > 0;
+      var s1 = waxing ? 1 : 0, s2 = waxing ? (crescent ? 0 : 1) : (crescent ? 1 : 0);
+      return 'M0 ' + (-r) + 'A' + r + ' ' + r + ' 0 0 ' + s1 + ' 0 ' + r + 'A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + s2 + ' 0 ' + (-r) + 'Z';
+    }
+    function phaseName(p) { return ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'][Math.round(p * 8) % 8]; }
+    var lastPhaseDay = -1;
+    function drawMoon(now) {
+      var day = Math.floor(now.getTime() / 36e5);
+      if (day === lastPhaseDay) return; lastPhaseDay = day;
+      var p = moonPhase(now);
+      document.getElementById('moonLit').setAttribute('d', moonPath(p, 30));
+      orb.setAttribute('title', phaseName(p) + ' tonight');
+    }
+
     function tick() {
       var now = new Date();
       var h = (parseInt(hourFmt.format(now), 10) % 24) + parseInt(minFmt.format(now), 10) / 60;
       var sun = SUN[parseInt(monthFmt.format(now), 10) - 1], rise = sun[0], set = sun[1];
-      var sky = h < rise - 0.75 || h > set + 0.75 ? 'night' : h < rise + 0.75 ? 'dawn' : h < set - 0.75 ? 'day' : 'dusk';
-      hero.setAttribute('data-sky', sky);
+      var next = h < rise - 0.75 || h > set + 0.75 ? 'night' : h < rise + 0.75 ? 'dawn' : h < set - 0.75 ? 'day' : 'dusk';
+      if (next !== sky) { sky = next; hero.setAttribute('data-sky', sky); kick(); }
+      // The sun crosses the sky between sunrise and sunset; the moon takes the night shift.
+      var isSun = h >= rise - 0.25 && h <= set + 0.25, f;
+      if (isSun) f = (h - rise) / (set - rise);
+      else { var into = h > set ? h - set : h + 24 - set; f = into / (24 - set + rise); }
+      f = Math.max(0, Math.min(1, f));
+      hero.style.setProperty('--ox', (10 + 80 * f).toFixed(2) + '%');
+      hero.style.setProperty('--oy', (74 - 56 * Math.sin(Math.PI * f)).toFixed(2) + '%');
+      orb.setAttribute('data-body', isSun ? 'sun' : 'moon');
+      drawMoon(now);
       var words = { night: 'after dark', dawn: h < rise ? 'first light' : 'sun’s coming up', day: '', dusk: h < set ? 'sun’s going down' : 'getting dark' }[sky];
       clockTime.textContent = fmt.format(now);
       clockTime.setAttribute('datetime', now.toISOString());
-      if (clockWords.textContent !== words) clockWords.textContent = words;
+      var w = words ? '· ' + words : '';
+      if (clockWords.textContent !== w) clockWords.textContent = w;
     }
-    // Tick on each whole second so the seconds never skip or stutter.
-    (function loop() { tick(); setTimeout(loop, 1000 - (Date.now() % 1000) + 5); })();
 
     /* ---------- Live temperature (Open-Meteo, no key). Hidden if it can't load. ---------- */
     var tempEl = document.getElementById('clockTemp');
@@ -1159,7 +1073,7 @@
           var t = d && d.current && d.current.temperature_2m;
           if (typeof t !== 'number') return;
           var w = wxWord(d.current.weather_code);
-          tempEl.textContent = Math.round(t) + '°F' + (w ? ' ' + w : '');
+          tempEl.textContent = '· ' + Math.round(t) + '°F' + (w ? ' ' + w : '');
           tempEl.title = 'Current temperature in Lake of the Woods';
           tempEl.hidden = false;
           if (w === 'snowing' && snowReady && !store('calvine-snow')) setSnow(true);
@@ -1167,15 +1081,394 @@
         .catch(function () { tempEl.hidden = true; });
     }
 
-    /* ---------- Header + mobile bar ---------- */
+    /* ---------- Night sky canvas: stars, the odd shooting star, and snow that drifts around your cursor ---------- */
+    var canvas = document.getElementById('sky');
+    var toggle = document.getElementById('snowToggle');
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    var snowReady = false, snowOn = false, visible = true, raf = 0, W = 0, H = 0, dpr = 1;
+    var stars = [], flakes = [], shoot = null, nextShoot = 0, starNow = 1, pointer = { x: -9999, y: -9999 }, train = null, sat = null, nextSat = 0;
+    function starTarget() { return sky === 'night' ? 1 : sky === 'day' ? 0 : 0.35; }
+    function mkFlake(any) {
+      var z = Math.random();
+      return { x: Math.random() * W, y: any ? Math.random() * H : -10, r: .6 + z * 2.2, s: .25 + z * .9, d: Math.random() * 6.28, o: .35 + z * .55, vx: 0, vy: 0 };
+    }
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var r = rng(5), n = Math.min(420, Math.round(W * H / 2600));
+      stars = [];
+      for (var i = 0; i < n; i++) stars.push({ x: r() * W, y: Math.pow(r(), 1.4) * H * 0.72, r: .35 + Math.pow(r(), 3) * 1.3, a: .4 + r() * .6, sp: .6 + r() * 2.2, ph: r() * 6.28 });
+      var fn = Math.round(Math.min(160, W / 9));
+      while (flakes.length < fn) flakes.push(mkFlake(true));
+      flakes.length = fn;
+      if (!raf) draw(performance.now());
+    }
+    function draw(ts) {
+      ctx.clearRect(0, 0, W, H);
+      starNow += (starTarget() - starNow) * (reduce ? 1 : 0.03);
+      if (starNow > 0.01) {
+        ctx.fillStyle = '#fff';
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          ctx.globalAlpha = s.a * starNow * (reduce ? .8 : .55 + .45 * Math.sin(ts * .001 * s.sp + s.ph));
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+        }
+      }
+      if (reduce) { ctx.globalAlpha = 1; return; }
+      // A shooting star every so often, only after dark.
+      // Shooting stars are rare and faint: one every 30 to 75 seconds after dark.
+      // About one in eight is a big, slow one with a long tail.
+      if (sky === 'night' && !shoot && ts > nextShoot) {
+        if (nextShoot) {
+          var big = Math.random() < .12;
+          shoot = { big: big, x: W * (.35 + Math.random() * .6), y: H * (.03 + Math.random() * (big ? .16 : .24)),
+            vx: -(big ? 5 + Math.random() * 3 : 6 + Math.random() * 4), vy: big ? 1.8 + Math.random() * 1.4 : 2 + Math.random() * 1.5,
+            life: 0, max: big ? 85 + Math.random() * 30 : 22 + Math.random() * 14 };
+        }
+        nextShoot = ts + 30000 + Math.random() * 45000;
+      }
+      if (shoot) {
+        shoot.life++; shoot.x += shoot.vx; shoot.y += shoot.vy;
+        var k = shoot.life / shoot.max, a = (k < .2 ? k / .2 : 1 - (k - .2) / .8) * (shoot.big ? .95 : .45);
+        var tail = shoot.big ? 16 : 6, tx = shoot.x - shoot.vx * tail, ty = shoot.y - shoot.vy * tail;
+        var g = ctx.createLinearGradient(shoot.x, shoot.y, tx, ty);
+        g.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = shoot.big ? 2 : 1; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(tx, ty); ctx.stroke();
+        if (shoot.big) {
+          var hg = ctx.createRadialGradient(shoot.x, shoot.y, 0, shoot.x, shoot.y, 6);
+          hg.addColorStop(0, 'rgba(255,250,235,' + (a * .8).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(255,250,235,0)');
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(shoot.x, shoot.y, 6, 0, 6.283); ctx.fill();
+        }
+        if (shoot.life >= shoot.max) shoot = null;
+      }
+      // A Starlink train: a neat line of satellites gliding across the sky.
+      if (train) {
+        train.f++;
+        var tk = train.f / train.max, ta = Math.min(1, tk * 6, (1 - tk) * 6) * (sky === 'day' ? .55 : 1);
+        ctx.fillStyle = '#fff';
+        for (var n = 0; n < 9; n++) {
+          var sx = train.x + train.vx * train.f - n * 17, sy = train.y + train.vy * train.f - n * 17 * (train.vy / train.vx);
+          ctx.globalAlpha = ta * (1 - n * .07);
+          ctx.beginPath(); ctx.arc(sx, sy, 1.5, 0, 6.283); ctx.fill();
+        }
+        if (train.f >= train.max) train = null;
+      }
+      // One satellite drifts over every 25 to 30 seconds. Partway across it pulses once, and the shop answers.
+      if (!sat && ts > nextSat) {
+        if (nextSat) {
+          var ltr = Math.random() < .5, sy0 = H * (.05 + Math.random() * .18);
+          sat = { t0: ts, dur: 13000 + Math.random() * 5000, x0: ltr ? -10 : W + 10, x1: ltr ? W + 10 : -10, y0: sy0, y1: sy0 + (Math.random() - .5) * H * .12, pulseAt: .3 + Math.random() * .4, pulseT: 0 };
+          nextSat = ts + 25000 + Math.random() * 5000;
+        } else nextSat = ts + 8000;
+      }
+      if (sat) {
+        var sp = (ts - sat.t0) / sat.dur;
+        if (sp >= 1) sat = null;
+        else {
+          var satX = sat.x0 + (sat.x1 - sat.x0) * sp, satY = sat.y0 + (sat.y1 - sat.y0) * sp;
+          var sa = Math.min(1, sp * 12, (1 - sp) * 12) * (sky === 'day' ? .5 : .9);
+          // A tiny satellite: a small body with a solar panel on each side, tilted along its path.
+          ctx.save(); ctx.translate(satX, satY); ctx.rotate(Math.atan2(sat.y1 - sat.y0, sat.x1 - sat.x0) + .5);
+          ctx.globalAlpha = sa;
+          ctx.fillStyle = '#9fb8c8'; ctx.fillRect(-5.2, -1, 3.4, 2); ctx.fillRect(1.8, -1, 3.4, 2);
+          ctx.fillStyle = '#e8ece9'; ctx.fillRect(-1.3, -1.3, 2.6, 2.6);
+          ctx.fillRect(-1.8, -.3, .5, .6); ctx.fillRect(1.3, -.3, .5, .6);
+          ctx.restore();
+          if (!sat.pulseT && sp >= sat.pulseAt) {
+            sat.pulseT = ts;
+            setTimeout(function () { replay(cabin, 'ring', 2200); }, 900);
+          }
+          var pk = sat.pulseT ? (ts - sat.pulseT) / 1200 : 1;
+          if (pk < 1) {
+            ctx.globalAlpha = (1 - pk) * .75; ctx.strokeStyle = '#ffe39e'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(satX, satY, 2 + pk * 16, 0, 6.283); ctx.stroke();
+          }
+        }
+      }
+      if (snowOn) {
+        var t = ts * .001;
+        ctx.fillStyle = '#fff';
+        for (var j = 0; j < flakes.length; j++) {
+          var f = flakes[j], dx = f.x - pointer.x, dy = f.y - pointer.y, d2 = dx * dx + dy * dy;
+          if (d2 < 12100 && d2 > 1) { var dist = Math.sqrt(d2), force = (1 - dist / 110) * 1.6; f.vx += dx / dist * force; f.vy += dy / dist * force * .6; }
+          f.vx *= .93; f.vy *= .9;
+          f.y += f.s + f.vy; f.x += Math.sin(t + f.d) * .35 + .15 + f.vx;
+          if (f.y > H + 5 || f.x > W + 8 || f.x < -8) { flakes[j] = mkFlake(false); continue; }
+          ctx.globalAlpha = f.o;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    function frame(ts) {
+      raf = 0;
+      if (!visible) return;
+      draw(ts);
+      // Always keep going: the next satellite is always on its way.
+      raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (ctx && !raf && visible) raf = requestAnimationFrame(reduce ? draw : frame); }
+    function setSnow(on) {
+      snowOn = on && !reduce; toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toggle.querySelector('span').textContent = on ? 'Snow on' : 'Snow off';
+      kick();
+    }
+    if (ctx) {
+      size();
+      window.addEventListener('resize', function () { size(); kick(); });
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }).observe(hero);
+      document.addEventListener('visibilitychange', function () { visible = !document.hidden; kick(); });
+      if (!reduce) {
+        var m = parseInt(monthFmt.format(new Date()), 10), winter = m === 12 || m <= 3, pref = store('calvine-snow');
+        toggle.hidden = false; snowReady = true;
+        setSnow(pref ? pref === 'on' : winter);
+        toggle.addEventListener('click', function () { var on = !snowOn; setSnow(on); store('calvine-snow', on ? 'on' : 'off'); });
+        if (window.matchMedia('(hover: hover)').matches) {
+          // The ridges drift toward the mouse and glide back to center when it leaves the window, never snapping.
+          var mxTarget = 0, mxNow = 0, mxRaf = 0;
+          function mxStep() {
+            mxNow += (mxTarget - mxNow) * 0.06;
+            if (Math.abs(mxTarget - mxNow) < 0.0005) mxNow = mxTarget;
+            hero.style.setProperty('--mx', mxNow.toFixed(4));
+            mxRaf = mxNow !== mxTarget ? requestAnimationFrame(mxStep) : 0;
+          }
+          function setMx(v) { mxTarget = v; if (!mxRaf) mxRaf = requestAnimationFrame(mxStep); }
+          window.addEventListener('pointermove', function (e) { setMx((e.clientX / window.innerWidth) * 2 - 1); }, { passive: true });
+          document.documentElement.addEventListener('mouseleave', function () { setMx(0); });
+          window.addEventListener('blur', function () { setMx(0); });
+          hero.addEventListener('pointermove', function (e) {
+            var r = canvas.getBoundingClientRect();
+            pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+          });
+          hero.addEventListener('pointerleave', function () { pointer.x = pointer.y = -9999; });
+        }
+      }
+    } else {
+      canvas.style.display = 'none';
+    }
+    /* ---------- Click the shop ---------- */
+    var cabin = document.getElementById('cabin'), mast = document.getElementById('mast'), replyTimer = 0;
+    // Restart a one-shot CSS animation class on an element.
+    function replay(el, cls, ms) {
+      el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
+      clearTimeout(el['_' + cls]); el['_' + cls] = setTimeout(function () { el.classList.remove(cls); }, ms);
+    }
+    // Click the tower: it calls, and the shop answers a moment later.
+    document.getElementById('summit').addEventListener('click', function () {
+      replay(mast, 'talk', 1800);
+      clearTimeout(replyTimer); replyTimer = setTimeout(function () { replay(cabin, 'ring', 2200); }, 900);
+    });
+    cabin.addEventListener('click', function () {
+      replay(cabin, 'ping', 2600); replay(cabin, 'ring', 2200);
+      // ...and when the shop calls, the tower answers.
+      clearTimeout(replyTimer); replyTimer = setTimeout(function () { replay(mast, 'talk', 1800); }, 1000);
+      if (ctx && !reduce) {
+        train = { f: 0, max: 320, x: -160, y: H * (.08 + Math.random() * .06), vx: (W + 340) / 320, vy: -.04 - Math.random() * .06 };
+        kick();
+      }
+    });
+
+    /* ---------- Rare visitors (only if you sit on the top of the page a while) ---------- */
+    var land = document.getElementById('land'), flashbulb = document.getElementById('flashbulb'), busy = false;
+    // The slice of the scene that's on screen, in scene units, plus screen pixels per scene unit.
+    function visRange() { var r = land.getBoundingClientRect(), s = Math.max(r.width / 1440, r.height / 270), w = r.width / s; return [720 - w / 2, 720 + w / 2, s]; }
+    function tween(ms, fn, done) {
+      var t0 = performance.now();
+      (function step(now) { var k = Math.min(1, Math.max(0, (now - t0) / ms)); fn(k); if (k < 1) requestAnimationFrame(step); else if (done) done(); })(t0);
+    }
+    function easeIO(k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+    function put(el, x, y, s) { el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' + (s ? ' scale(' + s + ')' : '')); }
+
+    // Bigfoot steps out from behind a pine, a camera flash goes off, and he's gone.
+    function bigfoot() {
+      if (busy) return; busy = true;
+      // Taller than wide, like the real thing. He starts hidden behind the pine; the clip reveals him as he steps out.
+      var bf = document.getElementById('bigfoot'), near = LAND.near, x0 = LAND.bf - 10, x1 = LAND.bf + 50, SC = '1.15 1.5', DUR = 3000, STEP = 420;
+      document.getElementById('bfClipRect').setAttribute('x', LAND.bf + 2);
+      bf.setAttribute('data-f', 'a'); put(bf, x0, near(x0) + 1, SC); bf.classList.add('on');
+      // One pose per step, moving forward about one stride per step so his feet don't slide,
+      // and rising a little as he steps through, like a heavy lumbering walk.
+      tween(DUR, function (k) {
+        var x = x0 + (x1 - x0) * k, f = Math.floor(k * DUR / STEP) % 2, lift = f ? -1.3 : 0;
+        bf.setAttribute('data-f', f ? 'b' : 'a');
+        put(bf, x, near(x) + 1 + lift, SC);
+      }, function () {
+        // The flash catches him mid-stride in the famous look-back pose, and he's gone.
+        bf.removeAttribute('data-f'); bf.classList.add('posed', 'lit');
+        if (flashbulb.animate) flashbulb.animate([{ opacity: 0 }, { opacity: .4, offset: .12 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
+        setTimeout(function () { bf.classList.remove('on', 'lit', 'posed'); busy = false; }, 140);
+      });
+    }
+
+    // A cow wanders just an inch or two in from the left edge and grazes.
+    // A UFO shows up far off, darts in short bursts that stop dead, hovers with a slight bob,
+    // tilts into each move, sinks over the cow, beams it up, then shoots off into the distance.
+    var U = { x: 0, y: 0, s: 1 };
+    function expoOut(k) { return k >= 1 ? 1 : 1 - Math.pow(2, -10 * k); }
+    function ufoDraw(vx) {
+      var t = performance.now(), tilt = Math.max(-18, Math.min(18, vx * 5)) + Math.sin(t / 410) * 1.4;
+      document.getElementById('ufo').setAttribute('transform', 'translate(' + U.x.toFixed(1) + ' ' + (U.y + Math.sin(t / 260) * 1.1).toFixed(1) + ') rotate(' + tilt.toFixed(1) + ') scale(' + U.s.toFixed(3) + ')');
+    }
+    function fly(x, y, s, ms, ez, done) {
+      var x0 = U.x, y0 = U.y, s0 = U.s, px = U.x;
+      tween(ms, function (k) { var e = ez(k); U.x = x0 + (x - x0) * e; U.y = y0 + (y - y0) * e; U.s = s0 + (s - s0) * e; ufoDraw(U.x - px); px = U.x; }, done);
+    }
+    function hover(ms, done) { tween(ms, function () { ufoDraw(0); }, done); }
+    /* ---------- The herd: three Holsteins and a calf grazing in the bottom-left corner, like the ranches up here ---------- */
+    // They stand on the little hill on the near ridge, just right of the corner. off is screen pixels from the hilltop,
+    // dy staggers them up and down the slope (scene units, bigger = lower). dir -1 faces left.
+    var HERD = [{ off: -46, dy: 3.5, dir: 1, size: 1 }, { off: -16, dy: .5, dir: -1, size: 1 }, { off: 6, dy: 5.5, dir: 1, size: .6, calf: true }, { off: 32, dy: 2, dir: 1, size: 1 }];
+    var cowTpl = document.getElementById('cow');
+    HERD.forEach(function (c, i) {
+      c.el = i ? cowTpl.cloneNode(true) : cowTpl;
+      c.el.removeAttribute('id'); c.el.classList.add('cow');
+      if (c.calf) c.el.classList.add('calf');
+      if (i) cowTpl.parentNode.insertBefore(c.el, cowTpl.nextSibling);
+    });
+    // Layer them by depth: higher up the slope (smaller dy) is farther back, so it's drawn first.
+    var ufoEl = document.getElementById('ufo');
+    HERD.slice().sort(function (a, b) { return a.dy - b.dy; }).forEach(function (c) { ufoEl.parentNode.insertBefore(c.el, ufoEl); });
+    function cowAt(c, x, y) {
+      c.el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (c.dir * c.size) + ' ' + c.size + ')');
+    }
+    function placeHerd() {
+      var v = visRange(), near = LAND.near, wpx = (v[1] - v[0]) * v[2], top = v[0] + Math.min(120, wpx * .2) / v[2];
+      // Find the highest point of the ridge near the left edge (up to 420px in, or a third of a narrow screen), clear of the shop.
+      var end = Math.min(v[0] + Math.min(420, wpx * .34) / v[2], 940 - 90);
+      for (var x = top; x <= end; x += 3) if (near(x) < near(top)) top = x;
+      HERD.forEach(function (c) {
+        c.x = top + c.off / v[2]; c.y = near(c.x) + 1 + c.dy;
+        if (!c.away) cowAt(c, c.x, c.y);
+      });
+    }
+    placeHerd();
+    window.addEventListener('resize', placeHerd);
+    // Now and then a cow lifts or lowers its head.
+    // Heads move by script, not CSS transitions: a CSS transform animating inside the scene gets drawn blurry until it ends.
+    function graze(c, on) {
+      var head = c.el.querySelector('.chead'), from = c.g || 0, to = on ? 1 : 0;
+      c.grazing = on;
+      tween(600, function (k) { var g = from + (to - from) * easeIO(k); c.g = g; head.setAttribute('transform', 'translate(0 ' + (2.5 * g).toFixed(2) + ') rotate(' + (30 * g).toFixed(1) + ' 7 -11)'); });
+    }
+    HERD.forEach(function (c, i) { if (i % 2 === 0) graze(c, true); });
+    setInterval(function () {
+      if (reduce) return;
+      var c = HERD[Math.floor(Math.random() * HERD.length)];
+      if (!c.away) graze(c, !c.grazing);
+    }, 2600);
+
+    // A UFO darts in low from the right, beams up one cow, and leaves.
+    // About 12 seconds later it comes back and gently sets her down in her spot.
+    function ufoArrive(x, gy, hy, done) {
+      var ufo = document.getElementById('ufo');
+      U.x = x + 460; U.y = gy - 150; U.s = .4; ufoDraw(0);
+      ufo.style.opacity = '0'; ufo.classList.add('on');
+      tween(700, function (k) { ufo.style.opacity = String(k); });
+      hover(800, function () {
+        fly(x + 230, gy - 122, .65, 650, expoOut, function () {
+          hover(800, function () {
+            fly(x + 45, gy - 96, .85, 520, expoOut, function () {
+              hover(450, function () { fly(x, hy, 1, 1700, easeIO, function () { hover(450, done); }); });
+            });
+          });
+        });
+      });
+    }
+    function ufoLeave(x, hy, done) {
+      var ufo = document.getElementById('ufo');
+      hover(650, function () {
+        fly(x + 6, hy - 24, 1, 550, easeIO, function () {
+          tween(750, function (k) { ufo.style.opacity = String(1 - Math.max(0, (k - .55) / .45)); });
+          fly(x + 760, hy - 150, .2, 750, function (k) { return k * k * k; }, function () {
+            ufo.classList.remove('on'); ufo.style.opacity = ''; if (done) done();
+          });
+        });
+      });
+    }
+    // Beam a cow up (dir 1) or down (dir -1), shrinking and spinning a little inside the beam.
+    function beamCow(c, gy, hy, dir, done) {
+      var inner = c.el.firstElementChild, lift = gy - hy - 3;
+      tween(2600, function (k) {
+        var e = easeIO(dir > 0 ? k : 1 - k);
+        ufoDraw(0);
+        cowAt(c, c.x, gy - lift * e);
+        inner.setAttribute('transform', 'scale(' + (1 - .55 * e).toFixed(3) + ') rotate(' + (Math.sin(k * 9) * 9).toFixed(1) + ')');
+        c.el.style.opacity = String(dir > 0 ? 1 - Math.max(0, (k - .8) / .2) : Math.min(1, k / .2));
+      }, function () { inner.removeAttribute('transform'); done(); });
+    }
+    function cowUfo() {
+      if (busy) return; busy = true;
+      placeHerd();
+      var adults = HERD.filter(function (c) { return !c.calf; }), c = adults[Math.floor(Math.random() * adults.length)];
+      var ufo = document.getElementById('ufo'), beam = document.getElementById('beam'), gy = c.y, hy = gy - 62;
+      beam.setAttribute('d', 'M-6 3L6 3L17 ' + (gy - hy + 2) + 'L-17 ' + (gy - hy + 2) + 'Z');
+      ufoArrive(c.x, gy, hy, function () {
+        ufo.classList.add('beaming'); graze(c, false); c.away = true;
+        setTimeout(function () {
+          beamCow(c, gy, hy, 1, function () {
+            c.el.style.opacity = '0';
+            ufo.classList.remove('beaming');
+            ufoLeave(c.x, hy, function () {
+              // ...and brings her back.
+              setTimeout(function () {
+                placeHerd(); gy = c.y; hy = gy - 62;
+                beam.setAttribute('d', 'M-6 3L6 3L17 ' + (gy - hy + 2) + 'L-17 ' + (gy - hy + 2) + 'Z');
+                ufoArrive(c.x, gy, hy, function () {
+                  ufo.classList.add('beaming');
+                  setTimeout(function () {
+                    beamCow(c, gy, hy, -1, function () {
+                      c.el.style.opacity = ''; c.away = false; cowAt(c, c.x, c.y);
+                      ufo.classList.remove('beaming');
+                      setTimeout(function () { graze(c, true); }, 1500);
+                      ufoLeave(c.x, hy, function () { busy = false; });
+                    });
+                  }, 500);
+                });
+              }, 12000);
+            });
+          });
+        }, 500);
+      });
+    }
+
+    var idle = 0, seen = { bf: false, ufo: false };
+    setInterval(function () {
+      var watching = visible && !document.hidden;
+      if (!watching || busy || reduce) return;
+      idle++;
+      if (!seen.bf && idle > 90 && Math.random() < .02) { seen.bf = true; bigfoot(); }
+      else if (!seen.ufo && idle > 150 && Math.random() < .015) { seen.ufo = true; cowUfo(); }
+    }, 1000);
+
+    // Secret links for showing these off: #bigfoot, #ufo
+    function hashEgg() {
+      if (reduce) return;
+      var h = location.hash;
+      if (h === '#bigfoot') setTimeout(bigfoot, 1200);
+      else if (h === '#ufo') setTimeout(cowUfo, 1200);
+    }
+    window.addEventListener('hashchange', hashEgg);
+    hashEgg();
+
+    // Tick on each whole second so the clock never skips.
+    (function loop() { tick(); setTimeout(loop, 1000 - (Date.now() % 1000) + 5); })();
+
+    /* ---------- Header, phone bar, and parallax ---------- */
     var header = document.getElementById('header');
     var mbar = document.getElementById('mbar');
+    var scrollQueued = false;
     function onScroll() {
+      scrollQueued = false;
       var y = window.scrollY;
       header.classList.toggle('solid', y > 40);
       mbar.classList.toggle('show', y > window.innerHeight * 0.7);
+      if (!reduce && y < hero.offsetHeight + 200) hero.style.setProperty('--sy', y.toFixed(0));
     }
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    window.addEventListener('scroll', function () { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
 
     /* ---------- Nav highlight + reveal ---------- */
     if ('IntersectionObserver' in window) {
@@ -1194,8 +1487,7 @@
           es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); revObs.unobserve(e.target); } });
         }, { rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.reveal').forEach(function (el) {
-          var r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight) return; // already on screen: leave it be
+          if (el.getBoundingClientRect().top < window.innerHeight) return;
           var sibs = el.parentElement.querySelectorAll(':scope > .reveal');
           el.style.transitionDelay = Math.min(Array.prototype.indexOf.call(sibs, el), 4) * 70 + 'ms';
           el.classList.add('pre');
@@ -1204,61 +1496,7 @@
       }
     }
 
-    /* ---------- Snow ---------- */
-    var canvas = document.getElementById('snow');
-    var toggle = document.getElementById('snowToggle');
-    var ctx = canvas.getContext && canvas.getContext('2d');
-    var snowReady = false;
-    var flakes = [], running = false, visible = true, raf = 0, W = 0, H = 0, dpr = 1;
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = hero.clientWidth; H = hero.clientHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(160, W / 9));
-      while (flakes.length < n) flakes.push(mk(true));
-      flakes.length = n;
-    }
-    function mk(any) {
-      var z = Math.random();
-      return { x: Math.random() * W, y: any ? Math.random() * H : -10, r: .6 + z * 2.2, s: .25 + z * .9, d: Math.random() * Math.PI * 2, o: .35 + z * .55 };
-    }
-    var t = 0;
-    function frame() {
-      if (!running || !visible) { raf = 0; return; }
-      t += 0.01;
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#fff';
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.y += f.s; f.x += Math.sin(t + f.d) * .35 + .15;
-        if (f.y > H + 5 || f.x > W + 5) { flakes[i] = mk(false); flakes[i].x = Math.random() * W; continue; }
-        ctx.globalAlpha = f.o;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
-      }
-      raf = requestAnimationFrame(frame);
-    }
-    function setSnow(on) {
-      running = on; toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-      toggle.querySelector('span').textContent = on ? 'Snow on' : 'Snow off';
-      if (on) { canvas.style.display = ''; if (!raf) raf = requestAnimationFrame(frame); }
-      else { canvas.style.display = 'none'; }
-    }
-    if (ctx && !reduce) {
-      size(); window.addEventListener('resize', size);
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && running && !raf) raf = requestAnimationFrame(frame); }).observe(hero);
-      document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible && running && !raf) raf = requestAnimationFrame(frame); });
-      var m = parseInt(monthFmt.format(new Date()), 10);
-      var winter = m === 12 || m <= 3;
-      var pref = store('calvine-snow');
-      toggle.hidden = false; snowReady = true;
-      setSnow(pref ? pref === 'on' : winter);
-      toggle.addEventListener('click', function () { var on = !running; setSnow(on); store('calvine-snow', on ? 'on' : 'off'); });
-    } else {
-      canvas.style.display = 'none';
-    }
-
-    /* ---------- Composer ---------- */
+    /* ---------- Email builder ---------- */
     var items = [
       { id: 'isp',     g: 'remote', label: 'Which internet provider should I get?', price: 0, show: 'Free' },
       { id: 'virus',   g: 'remote', label: 'Virus or slow computer', price: 99,  show: '$99' },
@@ -1296,6 +1534,8 @@
     var titleEl = document.getElementById('ticketTitle');
     var fineEl = document.getElementById('fine');
     var send = document.getElementById('send');
+    var lastMsg = '';
+    var fallback = document.getElementById('msgFallback');
 
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -1311,10 +1551,9 @@
       });
       if (picked.length) {
         if (needsVisit) {
-          // Trip is free once the work itself reaches $400 (parts and gear aren't in these prices).
+          // The trip is free once the work itself reaches $400 (parts and gear aren't in these prices).
           var waived = fee > 0 && sum >= 400;
-          var feeTxt = fee < 0 ? 'Ask' : fee === 0 || waived ? 'Free' : '$' + fee;
-          if (waived) feeTxt = 'Free on $400+ jobs';
+          var feeTxt = fee < 0 ? 'Ask' : fee === 0 ? 'Free' : waived ? 'Free on $400+ jobs' : '$' + fee;
           html += '<li><span>Trip fee, ' + esc(town) + '</span><b>' + feeTxt + '</b></li>';
           if (fee > 0 && !waived) sum += fee;
           if (fee < 0) quoted = true;
@@ -1323,9 +1562,9 @@
         }
       }
       linesEl.innerHTML = html || '<li class="empty">Nothing picked yet.</li>';
-      titleEl.textContent = !picked.length ? 'Pick something to start' : needsVisit ? (picked.every(function (p) { return p.g === 'visit'; }) ? 'A trip out to you' : 'Some remote, some on site') : 'All from the workshop';
+      titleEl.textContent = !picked.length ? 'Pick something to start' : needsVisit ? (picked.every(function (p) { return p.g === 'visit'; }) ? 'A trip out to you' : 'Some remote, some on site') : 'All from my desk';
       totalEl.textContent = !picked.length ? '—' : sum ? '$' + sum + (from || quoted ? '+' : '') : quoted ? 'Quoted' : 'Free';
-      fineEl.textContent = quoted && sum ? 'Plus whatever I quote for the rest. I’ll write back with the real number before I start.' : 'A rough idea from the price sheet. I’ll write back with the real number before I start.';
+      fineEl.textContent = quoted && sum ? 'Plus whatever I quote for the rest. I’ll write back with the real number before I start.' : 'A rough idea from the price list. I’ll write back with the real number before I start.';
 
       var subject = picked.length ? 'Help with: ' + picked.map(function (p) { return p.label.toLowerCase(); }).join(', ') : 'Computer help';
       var body = 'Hi,\n\n' +
@@ -1337,8 +1576,6 @@
       lastMsg = 'To: ' + EMAIL + '\nSubject: ' + subject + '\n\n' + body;
       if (!fallback.hidden) fallback.value = lastMsg;
     }
-    var lastMsg = '';
-    var fallback = document.getElementById('msgFallback');
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     form.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -1347,9 +1584,7 @@
     // Copy buttons. If the clipboard is refused, show the text selected so it can be copied by hand.
     function copyText(btn, text, label, okMsg, onFail) {
       function done() { btn.textContent = okMsg; setTimeout(function () { btn.textContent = label; }, 2400); }
-      try {
-        navigator.clipboard.writeText(text).then(done, onFail);
-      } catch (e) { onFail(); }
+      try { navigator.clipboard.writeText(text).then(done, onFail); } catch (e) { onFail(); }
     }
     var copyBtn = document.getElementById('copy');
     copyBtn.addEventListener('click', function () {
@@ -1363,7 +1598,7 @@
     });
     weather(); setInterval(weather, 15 * 60 * 1000);
 
-    /* ---------- Provider finder ---------- */
+    /* ---------- Internet quiz ---------- */
     var TYPES = {
       wire: { name: 'Fiber or cable', what: 'A line run right to the house, like a phone line.', who: 'Zito Media, AT&T Fiber, where they reach',
         pick: 'Go with whichever company runs the line on your street, Zito Media or AT&T Fiber.',
@@ -1387,7 +1622,11 @@
     };
     var finder = document.getElementById('finder');
     var picksEl = document.getElementById('picks');
-    function val(n) { var i = finder.querySelector('input[name="' + n + '"]:checked'); return i ? i.value : ''; }
+    // How much the house downloads comes from the same answer as what it's used for.
+    function val(n) {
+      var i = finder.querySelector('input[name="' + (n === 'data' ? 'use' : n) + '"]:checked');
+      return !i ? '' : n === 'data' ? i.getAttribute('data-load') || '' : i.value;
+    }
     function rankProviders() {
       var a = { use: val('use'), signal: val('signal'), sky: val('sky'), spot: val('spot'), wire: val('wire'), data: val('data') };
       var s = { wire: 0, local: 30, cell: 25, star: 35, geo: 5 };
@@ -1416,7 +1655,6 @@
 
       if (a.spot === 'high') add('local', 20, 'Up on a ridge you’re likely to see one of their towers.');
       if (a.spot === 'low') { s.local -= 25; s.cell -= 10; add('star', 10, 'In a canyon, the sky is often easier to reach than a tower.'); }
-
 
       return Object.keys(s).filter(function (k) { return s[k] > 0; })
         .sort(function (x, y) { return s[y] - s[x]; }).slice(0, 3)
@@ -1464,7 +1702,7 @@
       lastPlan = { top: top.k, jobs: mine.jobs, notes: mine.notes };
 
       var card = el('article', 'pick best plan');
-      var head = el('div', 'pick-head'); head.appendChild(el('h3', null, 'Your plan')); head.appendChild(el('span', 'rank', 'From your answers'));
+      var head = el('div', 'pick-head'); head.appendChild(el('h3', null, 'Your plan')); head.appendChild(el('span', 'rank', 'from your answers'));
       card.appendChild(head);
 
       var s1 = el('div', 'step'); s1.appendChild(el('span', 'num', '1'));
@@ -1496,7 +1734,6 @@
         var tot = el('div', 'total'); tot.appendChild(el('span', null, 'My part starts around'));
         tot.appendChild(el('b', null, sum ? '$' + sum + (quoted || gear ? '+' : '') : 'Quoted')); foot.appendChild(tot);
       }
-      // What happens after they email: who signs up for what, and when I come out.
       var signUp = {
         star: 'You order the Starlink kit online or at a store, and it ships to you.',
         cell: 'You order the box from the carrier, and it ships to you. No install needed.',
@@ -1516,11 +1753,10 @@
       foot.appendChild(go);
       card.appendChild(foot);
       picksEl.appendChild(card);
-
     }
     // "Send me this plan" fills in the email builder: ticks the matching jobs and writes the plan out.
     function sendPlan(e) {
-      // Scroll here ourselves instead of following the #write link, which can misbehave inside embedded viewers.
+      // Scroll by script instead of following the #write link, which can misbehave inside embedded viewers.
       if (e) e.preventDefault();
       var p = lastPlan || { jobs: [], notes: [] };
       Array.prototype.forEach.call(form.querySelectorAll('.chips input'), function (i) { i.checked = false; });
@@ -1560,7 +1796,9 @@
       renderPicks();
       document.getElementById('provider').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
-    finder.addEventListener('change', function () {
+    // Listen for clicks, not changes, so tapping the answer you already had still moves on after Back.
+    finder.addEventListener('click', function (e) {
+      if (!e.target.matches || !e.target.matches('input[type="radio"]')) return;
       clearTimeout(qTimer);
       qTimer = setTimeout(function () { if (qCur < qList.length - 1) showQ(qCur + 1); else finishQuiz(); }, reduce ? 0 : 260);
     });

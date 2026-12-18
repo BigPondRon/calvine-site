@@ -276,6 +276,8 @@
     .sign dt small { display: block; font-weight: 700; font-size: .9rem; opacity: .8; }
     .sign dt small span { white-space: nowrap; }
     .sign dt small span:not(:last-child)::after { content: "·"; margin: 0 .4em; }
+    .sign dt small span.end::after { content: none; }
+    .sign dt small span.nl { display: block; }
     .sign dd { font-family: var(--road); font-weight: 900; font-size: 1.45rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .sign dd.free { background: var(--gold); color: var(--gold-ink); border-radius: 5px; padding: 3px 9px 0; font-size: 1.05rem; letter-spacing: .08em; }
 
@@ -643,7 +645,7 @@
           <div class="sign"><div class="sign-in">
             <div class="sign-head"><span>Trip fee</span></div>
             <dl>
-              <div><dt>Lake of the Woods<small><span>Frazier Park</span> <span>Piñon Pines / Cuddy Valley</span> <span>Lockwood Valley</span></small></dt><dd class="free">FREE</dd></div>
+              <div><dt>Lake of the Woods<small><span>Frazier Park</span> <span class="end">Lockwood Valley</span> <span class="nl">Piñon Pines / Cuddy Valley</span></small></dt><dd class="free">FREE</dd></div>
               <div><dt>Pine Mountain Club<small><span>Lebec</span> <span>Gorman</span></small></dt><dd>$20</dd></div>
               <div><dt>Grapevine<small><span>Tejon Ranch</span> <span>Neenach</span></small></dt><dd>$30</dd></div>
               <div><dt>Bakersfield<small><span>Santa Clarita</span> <span>Lancaster</span></small></dt><dd>$75</dd></div>

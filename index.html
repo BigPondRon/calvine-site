@@ -297,6 +297,9 @@
     .qs .chip:hover span { border-color: var(--sign); }
     @keyframes qin { from { opacity: 0; transform: translateX(14px); } }
     .js .qs fieldset:not([hidden]) { animation: qin .3s ease; }
+    .qs .chip input[type="checkbox"]:checked + span::after { content: "✓"; margin-left: auto; color: var(--gold); font-size: 1.2rem; }
+    .qnext-row { display: flex; justify-content: flex-end; margin-top: 16px; }
+    .qnext:disabled { opacity: .45; cursor: not-allowed; transform: none; }
     .qs .qhint { color: var(--muted); font-size: 1rem; margin: -8px 0 16px; max-width: 52ch; }
     .finder-note { margin-top: 22px; color: var(--muted); font-size: .95rem; max-width: 62ch; }
 
@@ -660,7 +663,7 @@
       <div class="wrap">
         <div class="head reveal">
           <h2>Which internet works at your place?</h2>
-          <p>Up here it comes down to trees, canyons, and your cell signal. Seven quick taps and you get one answer, plus what I'd do to make it work. It's free.</p>
+          <p>Up here it comes down to trees, canyons, and your cell signal. Seven quick questions and you get one answer, plus what I'd do to make it work. It's free.</p>
         </div>
         <div class="finder">
           <div class="qwrap reveal" id="qwrap">
@@ -668,15 +671,17 @@
             <div class="qprog" aria-hidden="true"><i id="qprog"></i></div>
           <form class="qs" id="finder" novalidate>
             <fieldset>
-              <legend class="flabel">What does the house do online?</legend>
+              <legend class="flabel">What do you use the internet for?</legend>
+              <p class="qhint">Pick everything that fits, then tap Next.</p>
               <div class="chips">
-                <label class="chip"><input type="radio" name="use" value="basic" data-load="light"><span>Email, browsing, a little TV</span></label>
-                <label class="chip"><input type="radio" name="use" value="basic" data-load="medium"><span>Streaming TV most nights</span></label>
-                <label class="chip"><input type="radio" name="use" value="calls" data-load="medium"><span>Working from home, video calls</span></label>
-                <label class="chip"><input type="radio" name="use" value="gaming" data-load="heavy"><span>Online gaming, big downloads</span></label>
-                <label class="chip"><input type="radio" name="use" value="mixed" data-load="medium"><span>A bit of everything</span></label>
-                <label class="chip"><input type="radio" name="use" value="mixed" data-load="heavy"><span>A full house, all at once</span></label>
+                <label class="chip"><input type="checkbox" name="use" value="basic"><span>Email, Facebook, browsing</span></label>
+                <label class="chip"><input type="checkbox" name="use" value="stream"><span>Watching shows and movies</span></label>
+                <label class="chip"><input type="checkbox" name="use" value="calls"><span>Working from home or video calls</span></label>
+                <label class="chip"><input type="checkbox" name="use" value="school"><span>Kids doing school online</span></label>
+                <label class="chip"><input type="checkbox" name="use" value="gaming"><span>Online gaming</span></label>
+                <label class="chip"><input type="checkbox" name="use" value="crowd"><span>Lots of people on it at once</span></label>
               </div>
+              <div class="qnext-row"><button type="button" class="btn btn-gold qnext" id="qnext" disabled>Next →</button></div>
             </fieldset>
             <fieldset>
               <legend class="flabel">How many bars does your phone get inside the house?</legend>
@@ -1639,9 +1644,20 @@
     var picksEl = document.getElementById('picks');
     // How much the house downloads comes from the same answer as what it's used for.
     function val(n) {
-      var i = finder.querySelector('input[name="' + (n === 'data' ? 'use' : n) + '"]:checked');
-      return !i ? '' : n === 'data' ? i.getAttribute('data-load') || '' : i.value;
+      if (n === 'use') return uses();
+      if (n === 'data') {
+        // How hard the internet gets used comes from everything ticked in question 1.
+        var u = uses();
+        if (!u.length) return '';
+        if (u.indexOf('gaming') > -1 || u.indexOf('crowd') > -1 || u.length >= 4) return 'heavy';
+        if (u.length === 1 && u[0] === 'basic') return 'light';
+        return 'medium';
+      }
+      var i = finder.querySelector('input[name="' + n + '"]:checked');
+      return i ? i.value : '';
     }
+    function uses() { return Array.prototype.map.call(finder.querySelectorAll('input[name="use"]:checked'), function (i) { return i.value; }); }
+    function has(list, v) { return list.indexOf(v) > -1; }
     function rankProviders() {
       var a = { use: val('use'), signal: val('signal'), sky: val('sky'), spot: val('spot'), wire: val('wire'), data: val('data') };
       var s = { wire: 0, local: 30, cell: 25, star: 35, geo: 5 };
@@ -1652,10 +1668,11 @@
       else if (a.wire === 'no') s.wire = -999;
       else add('wire', 5, 'Worth checking. If it reaches you, it’s the best option.');
 
-      if (a.use === 'basic') { add('local', 10, 'Plenty for streaming and browsing.'); add('cell', 10, 'Plenty for streaming and browsing.'); add('star', 5); }
-      if (a.use === 'calls') { add('wire', 20, 'Steadiest for video calls.'); add('star', 10, 'Low enough delay for video calls.'); add('local', 5); add('cell', 5); s.geo -= 30; }
-      if (a.use === 'gaming') { add('wire', 25, 'Lowest ping for gaming.'); add('star', 5, 'Good enough for most online games.'); add('cell', 5); s.geo -= 60; }
-      if (a.use === 'mixed') { add('local', 5); add('cell', 5); add('star', 5); s.geo -= 10; }
+      var easyOnly = a.use.length && a.use.every(function (u) { return u === 'basic' || u === 'stream'; });
+      if (easyOnly) { add('local', 10, 'Plenty for streaming and browsing.'); add('cell', 10, 'Plenty for streaming and browsing.'); add('star', 5); }
+      if (has(a.use, 'calls') || has(a.use, 'school')) { add('wire', 20, 'Steadiest for video calls.'); add('star', 10, 'Low enough delay for video calls.'); add('local', 5); add('cell', 5); s.geo -= 30; }
+      if (has(a.use, 'gaming')) { add('wire', 25, 'Lowest ping for gaming.'); add('star', 5, 'Good enough for most online games.'); add('cell', 5); s.geo -= 60; }
+      if (a.use.length >= 3) { add('local', 5); add('cell', 5); add('star', 5); s.geo -= 10; }
 
       if (a.signal === 'good') add('cell', 35, 'Your phone signal is good, which is what 5G home internet runs on.');
       if (a.signal === 'weak') s.cell -= 15;
@@ -1696,8 +1713,8 @@
       if (power === 'critical') {
         jobs.push({ id: 'failover', name: (alt ? 'Backup ' + (alt === 'star' ? 'Starlink' : TYPES[alt].name.charAt(0).toLowerCase() + TYPES[alt].name.slice(1)) : 'A second internet connection') + ' that takes over automatically when the main one drops', price: 99, show: '$99 + gear', gear: true });
       }
-      if (use === 'gaming') jobs.push({ id: 'cable', name: 'A cable run to the gaming PC or console', price: 125, show: 'from $125', gear: true });
-      if (use === 'calls') jobs.push({ id: 'cable', name: 'A cable run to your desk, for steady video calls', price: 125, show: 'from $125', gear: true });
+      if (has(use, 'gaming')) jobs.push({ id: 'cable', name: 'A cable run to the gaming PC or console', price: 125, show: 'from $125', gear: true });
+      else if (has(use, 'calls')) jobs.push({ id: 'cable', name: 'A cable run to your desk, for steady video calls', price: 125, show: 'from $125', gear: true });
       return { jobs: jobs, notes: notes, tips: tips };
     }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -1778,9 +1795,10 @@
       ['isp'].concat(p.jobs.map(function (j) { return j.id; })).forEach(function (id) {
         var box = id && form.querySelector('input[value="' + id + '"]'); if (box) box.checked = true;
       });
-      var answers = Array.prototype.map.call(finder.querySelectorAll('input:checked'), function (i) {
-        return '- ' + i.closest('fieldset').querySelector('legend').textContent + ' ' + i.nextElementSibling.textContent;
-      });
+      var answers = Array.prototype.map.call(qList, function (f) {
+        var picked = Array.prototype.map.call(f.querySelectorAll('input:checked'), function (i) { return i.nextElementSibling.textContent; });
+        return picked.length ? '- ' + f.querySelector('legend').textContent + ' ' + picked.join(', ') : '';
+      }).filter(Boolean);
       details.value = 'Here’s the plan the site gave me. Can you check it against my address?\n\nMy address: \n\n' +
         (p.top ? 'Internet: ' + TYPES[p.top].name + (TYPES[p.top].who !== TYPES[p.top].name ? ' (' + TYPES[p.top].who + ')' : '') + '\n' : '') +
         (p.jobs.length ? 'Your part:\n' + p.jobs.map(function (j) { return '- ' + j.name + ' (' + j.show + ')'; }).join('\n') + '\n' : '') +
@@ -1817,6 +1835,9 @@
       clearTimeout(qTimer);
       qTimer = setTimeout(function () { if (qCur < qList.length - 1) showQ(qCur + 1); else finishQuiz(); }, reduce ? 0 : 260);
     });
+    var qNext = document.getElementById('qnext');
+    finder.addEventListener('change', function (e) { if (e.target.type === 'checkbox') qNext.disabled = !uses().length; });
+    qNext.addEventListener('click', function () { if (uses().length) showQ(qCur + 1); });
     qBack.addEventListener('click', function () { if (qCur > 0) showQ(qCur - 1); });
     document.getElementById('qredo').addEventListener('click', function () {
       results.hidden = true; qWrap.hidden = false; showQ(0);

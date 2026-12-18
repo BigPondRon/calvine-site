@@ -432,6 +432,23 @@
     .theme-btn:hover { color: var(--pine-ink); border-color: var(--pine-muted); }
 
     /* ---------- Phone bar ---------- */
+    /* ---------- Screens: one part of the site at a time ---------- */
+    .menu { padding-block: 40px 56px; background: var(--snow); }
+    .menu h2 { font-family: var(--road); font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 18px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+    .menu-card { display: grid; gap: 4px; padding: 20px 22px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); color: var(--ink); text-decoration: none; min-height: 92px; align-content: center; transition: border-color .15s ease; }
+    .menu-card b { font-family: var(--road); font-weight: 900; font-size: 1.3rem; line-height: 1.15; }
+    .menu-card b::after { content: " →"; color: var(--sign); }
+    .menu-card span { color: var(--muted); font-size: 1.02rem; }
+    .menu-card:hover, .menu-card:focus-visible { border-color: var(--sign); }
+    .menu-card.gold { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+    .menu-card.gold span { color: var(--gold-ink); opacity: .85; }
+    .menu-card.gold b::after { color: var(--gold-ink); }
+    .viewbar { padding-top: calc(100px + env(safe-area-inset-top, 0px)); background: var(--snow); }
+    .viewbar .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 6px 0; }
+    .home-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 2px solid var(--sign); color: var(--sign); font-family: var(--road); font-weight: 900; font-size: 1.1rem; text-decoration: none; }
+    .home-btn:hover { background: var(--sign); color: var(--sign-ink); }
+    #viewtitle { font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
     .mbar { display: none; }
     @media (max-width: 640px) {
       .mbar { display: flex; gap: 10px; position: fixed; inset: auto 0 0 0; z-index: 15;
@@ -439,7 +456,11 @@
         background: color-mix(in srgb, var(--pine) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
         transform: translateY(110%); transition: transform .3s ease; }
       .mbar.show { transform: none; }
-      .mbar .btn { flex: 1; }
+      .mbar { gap: 6px; transform: none; padding-top: 8px; }
+      .mbar a { flex: 1; display: grid; place-items: center; min-height: 50px; border-radius: 10px; color: var(--pine-ink); text-decoration: none; font-family: var(--road); font-weight: 900; font-size: 1rem; border: 1.5px solid rgba(237,242,238,.25); }
+      .mbar a[aria-current] { background: rgba(237,242,238,.14); border-color: var(--pine-ink); }
+      .mbar a.go { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+      main { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
       .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
 
@@ -491,7 +512,7 @@
   <header class="top" id="header">
     <div class="wrap bar">
       <a class="logo" href="#top" aria-label="Calvine Computers, back to top">
-        <svg viewBox="4.9 8 222.1 112" aria-hidden="true"><path d="M12.94 112 L66.7 38 L100 83.84 L149.29 16 L219.04 112 Z" fill="#79c49c" stroke="#79c49c" stroke-width="10" stroke-linejoin="round"/><path d="M94.6 56.6 A9.2 9.2 0 0 1 105.4 56.6" fill="none" stroke="#e9b949" stroke-width="4.32" stroke-linecap="round"/><path d="M89.9 50.1 A17.2 17.2 0 0 1 110.1 50.1" fill="none" stroke="#e9b949" stroke-width="4.32" stroke-linecap="round"/><path d="M85.2 43.6 A25.2 25.2 0 0 1 114.8 43.6" fill="none" stroke="#e9b949" stroke-width="4.32" stroke-linecap="round"/><circle cx="100" cy="64" r="3.44" fill="#e9b949"/></svg>
+        <svg viewBox="-2.8 8 237.6 112" aria-hidden="true"><path d="M87.3 112 L157.04 16 L226.79 112 Z" fill="#3f8a64" stroke="#3f8a64" stroke-width="10" stroke-linejoin="round"/><path d="M5.19 112 L58.95 38 L112.7 112 Z" fill="#79c49c" stroke="#79c49c" stroke-width="10" stroke-linejoin="round"/><path d="M100 78 L95.00 71.12 A8.5 8.5 0 0 1 105.00 71.12 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M92.06 67.08 L88.54 62.22 A19.5 19.5 0 0 1 111.46 62.22 L107.94 67.08 A13.5 13.5 0 0 0 92.06 67.08 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M85.60 58.18 L82.07 53.32 A30.5 30.5 0 0 1 117.93 53.32 L114.40 58.18 A24.5 24.5 0 0 0 85.60 58.18 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M79.13 49.28 L75.61 44.43 A41.5 41.5 0 0 1 124.39 44.43 L120.87 49.28 A35.5 35.5 0 0 0 79.13 49.28 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/></svg>
         Calvine Computers
       </a>
       <nav aria-label="On this page">
@@ -594,6 +615,22 @@
         <path class="ground" id="ground" d="M-40 270V246l360-6 360 6 360-6 400 4V270z"/>
       </svg>
     </div>
+
+    <!-- Home menu: one big button per part of the site -->
+    <section class="menu" id="menu" aria-label="What do you need?">
+      <div class="wrap">
+        <h2>What do you need?</h2>
+        <div class="menu-grid">
+          <a class="menu-card" href="#prices"><b>Something’s broken or slow</b><span>See what repairs and help cost</span></a>
+          <a class="menu-card" href="#provider"><b>Which internet should I get?</b><span>7 easy questions, one answer for your house</span></a>
+          <a class="menu-card" href="#trip"><b>Do you come to my town?</b><span>Trip fees by town, free for most of the mountain</span></a>
+          <a class="menu-card gold" href="#write"><b>Email me</b><span>Tell me what’s wrong and get a rough price</span></a>
+          <a class="menu-card" href="#about"><b>Who is Calvine?</b><span>About me, and common questions</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="viewbar" id="viewbar" hidden><div class="wrap"><a class="home-btn" href="#top">← Home</a><span id="viewtitle"></span></div></div>
 
     <!-- Prices -->
     <section class="block" id="prices">
@@ -921,10 +958,12 @@
     </div>
   </footer>
 
-  <div class="mbar" id="mbar">
-    <a class="btn btn-gold" href="#write">Email me</a>
-    <a class="btn btn-line" href="#prices">Prices</a>
-  </div>
+  <nav class="mbar show" id="mbar" aria-label="Main">
+    <a href="#top">Home</a>
+    <a href="#prices">Prices</a>
+    <a href="#provider">Internet</a>
+    <a class="go" href="#write">Email me</a>
+  </nav>
 
   <script>
   (function () {
@@ -1480,6 +1519,42 @@
     window.addEventListener('hashchange', hashEgg);
     hashEgg();
 
+    /* ---------- Screens: show one part of the site at a time, so it's never one endless page ---------- */
+    (function () {
+      var VIEWS = {
+        home:     { show: ['hero', 'menu', 'contact'], title: '' },
+        prices:   { show: ['prices', 'contact'], title: 'Prices' },
+        trip:     { show: ['trip', 'contact'], title: 'Trip fees' },
+        provider: { show: ['provider'], title: 'Internet quiz' },
+        write:    { show: ['write'], title: 'Email me' },
+        about:    { show: ['about', 'questions', 'contact'], title: 'About and questions' }
+      };
+      var ALIAS = { questions: 'about', contact: 'write', top: 'home', '': 'home', bigfoot: 'home', ufo: 'home' };
+      var all = ['hero', 'menu', 'prices', 'trip', 'provider', 'write', 'about', 'questions', 'contact'];
+      var bar = document.getElementById('viewbar'), title = document.getElementById('viewtitle'), header = document.getElementById('header');
+      var current = null;
+      function show(name, keepScroll) {
+        name = VIEWS[name] ? name : (ALIAS[name] || 'home');
+        var v = VIEWS[name];
+        all.forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = v.show.indexOf(id) < 0; });
+        bar.hidden = name === 'home';
+        title.textContent = v.title;
+        document.body.setAttribute('data-view', name);
+        document.querySelectorAll('.top nav a, .mbar a').forEach(function (a) {
+          var t = a.getAttribute('href').slice(1); t = VIEWS[t] ? t : (ALIAS[t] || t);
+          if (t === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+        if (!keepScroll && name !== current) window.scrollTo({ top: 0, behavior: 'instant' });
+        document.querySelectorAll('.reveal.pre').forEach(function (el) { el.classList.remove('pre'); });
+        if (header) header.classList.toggle('solid', name !== 'home' || window.scrollY > 10);
+        current = name;
+      }
+      window.calvineView = function (name) { if (location.hash.slice(1) !== name) history.pushState(null, '', '#' + name); show(name); };
+      window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+      window.addEventListener('scroll', function () { if (header && current !== 'home') header.classList.add('solid'); }, { passive: true });
+      show(location.hash.slice(1), true);
+    })();
+
     // Tick on each whole second so the clock never skips.
     (function loop() { tick(); setTimeout(loop, 1000 - (Date.now() % 1000) + 5); })();
 
@@ -1490,8 +1565,8 @@
     function onScroll() {
       scrollQueued = false;
       var y = window.scrollY;
-      header.classList.toggle('solid', y > 40);
-      mbar.classList.toggle('show', y > window.innerHeight * 0.7);
+      header.classList.toggle('solid', y > 40 || (document.body.getAttribute('data-view') || 'home') !== 'home');
+
       if (!reduce && y < hero.offsetHeight + 200) hero.style.setProperty('--sy', y.toFixed(0));
     }
     window.addEventListener('scroll', function () { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -1797,6 +1872,7 @@
     function sendPlan(e) {
       // Scroll by script instead of following the #write link, which can misbehave inside embedded viewers.
       if (e) e.preventDefault();
+      if (window.calvineView) window.calvineView('write');
       var p = lastPlan || { jobs: [], notes: [] };
       Array.prototype.forEach.call(form.querySelectorAll('.chips input'), function (i) { i.checked = false; });
       ['isp'].concat(p.jobs.map(function (j) { return j.id; })).forEach(function (id) {

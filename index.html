@@ -274,6 +274,8 @@
     .sign dl div + div { border-top: 1.5px solid rgba(255,255,255,.28); }
     .sign dt { font-family: var(--road); font-weight: 700; font-size: 1.2rem; line-height: 1.2; min-width: 0; }
     .sign dt small { display: block; font-weight: 700; font-size: .9rem; opacity: .8; }
+    .sign dt small span { white-space: nowrap; }
+    .sign dt small span:not(:last-child)::after { content: "·"; margin: 0 .4em; }
     .sign dd { font-family: var(--road); font-weight: 900; font-size: 1.45rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .sign dd.free { background: var(--gold); color: var(--gold-ink); border-radius: 5px; padding: 3px 9px 0; font-size: 1.05rem; letter-spacing: .08em; }
 
@@ -641,10 +643,10 @@
           <div class="sign"><div class="sign-in">
             <div class="sign-head"><span>Trip fee</span></div>
             <dl>
-              <div><dt>Lake of the Woods<small>Frazier Park · Piñon Pines / Cuddy Valley · Lockwood Valley</small></dt><dd class="free">FREE</dd></div>
-              <div><dt>Pine Mountain Club<small>Lebec · Gorman</small></dt><dd>$20</dd></div>
-              <div><dt>Grapevine<small>Tejon Ranch · Neenach</small></dt><dd>$30</dd></div>
-              <div><dt>Bakersfield<small>Santa Clarita</small></dt><dd>$75</dd></div>
+              <div><dt>Lake of the Woods<small><span>Frazier Park</span> <span>Piñon Pines / Cuddy Valley</span> <span>Lockwood Valley</span></small></dt><dd class="free">FREE</dd></div>
+              <div><dt>Pine Mountain Club<small><span>Lebec</span> <span>Gorman</span></small></dt><dd>$20</dd></div>
+              <div><dt>Grapevine<small><span>Tejon Ranch</span> <span>Neenach</span></small></dt><dd>$30</dd></div>
+              <div><dt>Bakersfield<small><span>Santa Clarita</span> <span>Lancaster</span></small></dt><dd>$75</dd></div>
             </dl>
           </div></div>
         </div>
@@ -780,6 +782,7 @@
                   <option value="30|Neenach">Neenach</option>
                   <option value="75|Bakersfield">Bakersfield</option>
                   <option value="75|Santa Clarita">Santa Clarita</option>
+                  <option value="75|Lancaster">Lancaster</option>
                   <option value="-1|Somewhere else">Somewhere else</option>
                 </select>
               </div>
@@ -899,7 +902,7 @@
 
   <footer>
     <div class="wrap foot">
-      <p>Calvine Computers · Lake of the Woods, California<br>Serving Frazier Park, Piñon Pines, Cuddy Valley, Lockwood Valley, Pine Mountain Club, Lebec, Gorman, the Grapevine, Tejon Ranch, Neenach, Bakersfield, and Santa Clarita.<br>Not a licensed contractor. On-site jobs stay under $1,000, labor and materials together.</p>
+      <p>Calvine Computers · Lake of the Woods, California<br>Serving Frazier Park, Piñon Pines, Cuddy Valley, Lockwood Valley, Pine Mountain Club, Lebec, Gorman, the Grapevine, Tejon Ranch, Neenach, Bakersfield, Santa Clarita, and Lancaster.<br>Not a licensed contractor. On-site jobs stay under $1,000, labor and materials together.</p>
       <button class="theme-btn" id="themeBtn" type="button">Theme: auto</button>
     </div>
   </footer>

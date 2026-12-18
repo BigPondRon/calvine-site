@@ -6,7 +6,11 @@
   <title>Mountain Internet Check-In · Calvine Computers</title>
   <meta name="description" content="Tell me what internet you have on your street and how it really works. I'm building a street-by-street guide for the Mountain Communities.">
   <meta name="theme-color" content="#10201c">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310201c'/%3E%3Cpath fill='%23eef2ef' d='M0 23l7-9 6 6 8-11 11 9v7a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z'/%3E%3Cpath fill='%23e9b949' d='M21 9l3 2.4-3 .9-2.2-1.4z'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="How’s the internet on your street?">
+  <meta property="og:description" content="Two minutes to help your neighbors, and you could win a $25 Frazier Park Market gift card.">
+  <meta property="og:image" content="https://calvine.net/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass+Mono:wght@500;700&family=Overpass:wght@700;900&display=swap">
@@ -72,12 +76,14 @@
     .hp { position: absolute; left: -9999px; }
     footer { color: var(--muted); font-size: .9rem; padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
     @media (max-width: 560px) { .choices, .row2 { grid-template-columns: minmax(0, 1fr); } }
+      .prize { margin: 0 0 18px; padding: 14px 18px; border-radius: 12px; background: var(--gold); color: #241a00; font-size: 1.05rem; line-height: 1.45; max-width: 62ch; }
+    .prize b { font-weight: 900; display: block; font-size: 1.2rem; }
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#eef2ef" fill-opacity=".1"/><path fill="#eef2ef" d="M2 25l6-8 5 5 8-12 9 8v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="#e9b949" d="M21 10l3 2.6-3 .8-2.4-1.4z"/></svg>Calvine Computers</a>
+      <a class="logo" href="/"><svg viewBox="-4 8 216 112" aria-hidden="true" style="width:46px;height:24px"><path d="M2 112 L61.51 42 L100 80.49 L162.49 18 L206 112 Z" fill="#79c49c" stroke="#79c49c" stroke-width="10" stroke-linejoin="round"/><path d="M93.5 57.5 A9.2 9.2 0 0 1 106.5 57.5" fill="none" stroke="#e9b949" stroke-width="4.32" stroke-linecap="round"/><path d="M87.8 51.8 A17.2 17.2 0 0 1 112.2 51.8" fill="none" stroke="#e9b949" stroke-width="4.32" stroke-linecap="round"/><path d="M82.2 46.2 A25.2 25.2 0 0 1 117.8 46.2" fill="none" stroke="#e9b949" stroke-width="4.32" stroke-linecap="round"/><circle cx="100" cy="64" r="3.44" fill="#e9b949"/></svg>Calvine Computers</a>
       <a class="back" href="/">Back to the site</a>
     </div>
   </header>
@@ -87,6 +93,7 @@
       <span class="label">Mountain internet check-in</span>
       <h1>How’s the internet on your street?</h1>
       <p>The providers’ maps say they cover everything. They don’t. I’m building a street-by-street guide to what actually works up here, from people who live with it. Two minutes, and it helps your neighbors.</p>
+      <div class="prize"><b>Win a $25 Frazier Park Market gift card.</b> Fill this out by January 31 and you’re entered. I’ll draw one winner at random on February 1 and email them.</div>
       <div class="promise"><span>Street only, no house number</span><span>I never post anyone’s answers</span><span>Not paid by any provider</span></div>
     </div>
   </section>
@@ -207,13 +214,13 @@
       </div>
 
       <div class="field">
-        <label class="q" for="email">Want to hear what I find for your street? <span class="opt">(optional)</span></label>
-        <input type="email" id="email" name="email" autocomplete="email" placeholder="Your email">
-        <p class="hint">Only for that. No newsletter, and I don’t share it.</p>
+        <label class="q" for="email">Your email, so I can reach you if you win</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="Your email" required>
+        <p class="hint">I’ll also send you what I find for your street. No newsletter, and I never share it.</p>
       </div>
 
       <button class="btn" type="submit">Send my answers</button>
-      <p class="fine">Questions? Email <a href="mailto:service@calvine.net">service@calvine.net</a>.</p>
+      <p class="fine">Drawing rules: one entry per household, 18 or older, living in the Mountain Communities. No purchase needed. Ends January 31, 2027. Winner picked at random and contacted by email; if they don’t answer within a week, I draw again.<br>Questions? Email <a href="mailto:service@calvine.net">service@calvine.net</a>.</p>
     </form>
   </main>
 

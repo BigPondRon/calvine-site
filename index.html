@@ -141,8 +141,8 @@
 
     .hero-copy {
       position: relative; z-index: 2; display: grid; gap: 22px; max-width: 52rem;
-      padding-top: calc(env(safe-area-inset-top, 0px) + clamp(116px, 15vw, 168px));
-      padding-bottom: max(20px, calc(72px - 4vw));
+      padding-top: calc(env(safe-area-inset-top, 0px) + clamp(92px, 10vw, 124px));
+      padding-bottom: 8px;
     }
     .now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-family: var(--mono); font-size: .82rem; color: var(--pine-muted); text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 0 10px rgba(0,0,0,.45); }
     .now b { color: var(--pine-ink); font-weight: 700; }
@@ -150,12 +150,12 @@
     .now .sep { opacity: .5; }
     /* Two lines on every screen: "The computer shop" / "on the mountain." That first line is about 8.6× the font size wide. */
     .hero h1 .h1-line { display: block; white-space: nowrap; }
-    .hero h1 { font-size: min(5.6rem, calc((100vw - 48px) / 9)); line-height: .92; letter-spacing: -.035em; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+    .hero h1 { font-size: min(4.6rem, calc((100vw - 48px) / 9)); line-height: .92; letter-spacing: -.035em; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
     .hero h1 em { display: block; font-style: italic; color: var(--gold); }
     .deck { max-width: 34rem; font-size: 1.2rem; line-height: 1.5; color: #f4f7f5; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .land { position: relative; z-index: 1; display: block; width: 100%; height: clamp(150px, 21vw, 270px); margin-top: -12px; }
+    .land { position: relative; z-index: 1; display: block; width: 100%; height: clamp(150px, 21vw, 270px); margin-top: clamp(-120px, -6vw, -12px); }
     .land { overflow: visible; }
     .land .l0 { fill: color-mix(in srgb, var(--far) 45%, var(--sky-bot)); transform: translate(calc(var(--mx) * -3px), calc(var(--sy) * .26px)); transition: fill .8s ease; }
     .land .lat { fill: none; stroke: var(--far); stroke-width: 1.1; stroke-linecap: round; transition: stroke .8s ease; }
@@ -431,29 +431,33 @@
     .theme-btn { background: none; border: 1px solid rgba(237,242,238,.25); color: var(--pine-muted); border-radius: 99px; padding: 6px 14px; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
     .theme-btn:hover { color: var(--pine-ink); border-color: var(--pine-muted); }
 
-    /* ---------- Tabs under the scene, with the parts of the site side by side ---------- */
-    .tabs { position: sticky; top: var(--hh, 68px); z-index: 12; background: var(--snow); border-bottom: 1px solid var(--line); }
-    .tab-row { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding-block: 10px 0; }
-    .tab { display: grid; gap: 2px; align-content: center; justify-items: center; text-align: center; min-height: 64px; padding: 8px 6px 12px; border-radius: 12px 12px 0 0; color: var(--muted); text-decoration: none; transition: color .15s ease, background-color .15s ease; }
+    /* ---------- Tabs under the scene: one part of the site shows at a time ---------- */
+    .tabs { position: sticky; top: 0; z-index: 12; background: var(--snow); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+    .tab-row { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding-block: 8px 0; }
+    .tab { display: grid; gap: 2px; align-content: center; justify-items: center; text-align: center; min-height: 60px; padding: 8px 6px 12px; border-radius: 12px 12px 0 0; color: var(--muted); text-decoration: none; transition: color .15s ease, background-color .15s ease; }
     .tab b { font-family: var(--road); font-weight: 900; font-size: 1.15rem; line-height: 1.1; }
     .tab small { font-size: .9rem; line-height: 1.25; }
     .tab:hover { color: var(--ink); background: color-mix(in srgb, var(--line) 45%, transparent); }
     .tab[aria-selected="true"] { color: var(--ink); }
     .tab[aria-selected="true"] b { color: var(--link); }
     .tab .short { display: none; }
-    .tab-line { position: absolute; left: 0; bottom: -1px; height: 4px; width: var(--lw, 0); border-radius: 4px 4px 0 0; background: var(--gold); transform: translateX(var(--lx, 0)); pointer-events: none; }
-    .slider { position: relative; display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: height .35s ease; }
-    .slider::-webkit-scrollbar { display: none; }
-    .panel { position: relative; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+    .tab-line { position: absolute; left: 0; bottom: -1px; height: 4px; width: var(--lw, 0); border-radius: 4px 4px 0 0; background: var(--gold); transform: translateX(var(--lx, 0)); transition: transform .3s cubic-bezier(.2,.8,.2,1), width .3s ease; pointer-events: none; }
+    .tab-line.still { transition: none; }
+    .panel { position: relative; }
+    .js .panel.fade { animation: panelIn .28s ease-out; }
+    @keyframes panelIn { from { opacity: 0; } to { opacity: 1; } }
+    /* Once the tabs reach the top, the header tucks away so the two bars never stack. */
+    .top { transition: background-color .3s ease, box-shadow .3s ease, transform .25s ease; }
+    body.docked .top { transform: translateY(-100%); box-shadow: none; }
     .panel-next { display: flex; justify-content: flex-end; margin-top: 48px; }
     .panel-next a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 2px solid var(--link); color: var(--link); font-family: var(--road); font-weight: 900; font-size: 1.1rem; text-decoration: none; }
-    .panel-next a:hover { background: var(--sign); color: var(--sign-ink); }
+    .panel-next a:hover { background: var(--sign); color: var(--sign-ink); border-color: var(--sign); }
     .band .panel-next a { border-color: var(--gold); color: var(--gold); }
     .band .panel-next a:hover { background: var(--gold); color: var(--gold-ink); }
     body[data-view="write"] #contact, body[data-view="provider"] #contact { display: none; }
     @media (max-width: 860px) {
       .tab small { display: none; }
-      .tab { min-height: 54px; padding-inline: 2px; }
+      .tab { min-height: 52px; padding-inline: 2px; }
     }
     @media (max-width: 560px) {
       .tab-row { gap: 2px; }
@@ -476,6 +480,7 @@
       body { font-size: 1.0625rem; }
       .row2, .qs .chips { grid-template-columns: minmax(0, 1fr); }
       .actions .btn { flex: 1 1 auto; }
+      .hero-copy { padding-top: calc(env(safe-area-inset-top, 0px) + 124px); }
       .sign-in { padding: 12px 14px 16px; }
       .sign dt { font-size: 1.05rem; }
       .sign dd { font-size: 1.25rem; }
@@ -483,7 +488,7 @@
 
     @media print {
       .top, .actions, .skip, .land, #sky, .orb, .snow-toggle, .tabs, .panel-next, #write { display: none !important; }
-      .slider { display: block; height: auto !important; overflow: visible; }
+      .panel[hidden] { display: block !important; }
       body, .hero, .band, .close, footer { background: #fff !important; color: #000 !important; }
       .hero *, .band *, .close * { color: #000 !important; }
     }
@@ -621,7 +626,7 @@
       </div>
     </nav>
 
-    <div class="slider" id="slider">
+    <div class="panels" id="slider">
     <div class="panel" id="panel-prices" role="tabpanel" aria-labelledby="tab-prices" data-name="prices">
     <!-- Prices -->
     <section class="block" id="prices">
@@ -1519,106 +1524,79 @@
     window.addEventListener('hashchange', hashEgg);
     hashEgg();
 
-    /* ---------- Tabs: the parts of the site sit side by side under the scene, and a tab slides to one ---------- */
+    /* ---------- Tabs: one part of the site shows at a time, right under the scene ---------- */
     (function () {
-      var slider = document.getElementById('slider'), tabsBar = document.getElementById('tabs'), line = document.getElementById('tabLine');
+      var box = document.getElementById('slider'), tabsBar = document.getElementById('tabs'), line = document.getElementById('tabLine');
       var header = document.getElementById('header');
-      var panels = Array.prototype.slice.call(slider.querySelectorAll('.panel'));
+      var panels = Array.prototype.slice.call(box.querySelectorAll('.panel'));
       var names = panels.map(function (p) { return p.getAttribute('data-name'); });
+      var tabEls = names.map(function (n) { return document.getElementById('tab-' + n); });
       var titles = { prices: 'Prices', trip: 'Trip fees', provider: 'Internet quiz', write: 'Email me', about: 'About' };
       var ALIAS = { questions: 'about' };
-      var cur = -1, target = -1, settleTimer = 0;
+      var cur = -1;
 
-      // A "Next" button at the bottom of each part keeps the side-to-side idea obvious.
+      // A "Next" button at the bottom of each part.
       panels.forEach(function (p, i) {
         if (i === panels.length - 1) return;
         var secs = p.querySelectorAll('section'), last = secs[secs.length - 1];
-        var box = document.createElement('div'); box.className = 'panel-next';
-        var a = document.createElement('a'); a.href = '#' + names[i + 1]; a.textContent = 'Next: ' + titles[names[i + 1]] + ' →';
-        box.appendChild(a); (last.querySelector(':scope > .wrap') || last).appendChild(box);
+        var nb = document.createElement('div'); nb.className = 'panel-next';
+        var a = document.createElement('a'); a.href = '#' + names[i + 1]; a.textContent = 'Next: ' + titles[names[i + 1]] + ' \u2192';
+        nb.appendChild(a); (last.querySelector(':scope > .wrap') || last).appendChild(nb);
       });
 
-      function setHeader() { document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px'); }
-      function fit() { if (cur >= 0) slider.style.height = panels[cur].offsetHeight + 'px'; }
-      function mark(i) {
+      function placeLine() {
+        var t = tabEls[Math.max(cur, 0)];
+        line.style.setProperty('--lx', t.offsetLeft + 'px');
+        line.style.setProperty('--lw', t.offsetWidth + 'px');
+      }
+      // Where the page sits when the tabs are at the very top (measured from the panels, since sticky tabs move).
+      function tabsTop() { return box.getBoundingClientRect().top + window.scrollY - tabsBar.offsetHeight; }
+      function dock() { document.body.classList.toggle('docked', window.scrollY >= tabsTop() - header.offsetHeight); }
+      function show(i, fade) {
         if (i === cur) return;
         cur = i;
-        names.forEach(function (n, j) { document.getElementById('tab-' + n).setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+        panels.forEach(function (p, j) { p.hidden = j !== i; p.classList.toggle('fade', j === i && !!fade && !reduce); });
+        tabEls.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
         document.body.setAttribute('data-view', names[i]);
-        fit();
-        if (location.hash.slice(1) !== names[i] && (location.hash || i > 0)) history.replaceState(null, '', '#' + names[i]);
-      }
-      // Bring the tabs to the top of the screen, unless they're already in view near the top.
-      function toTabs(force) {
-        // Measured from the slider, since the sticky tabs report where they're stuck, not where they sit.
-        var top = slider.getBoundingClientRect().top + window.scrollY - tabsBar.offsetHeight - header.offsetHeight;
-        if (force || window.scrollY > top + 1) window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+        placeLine();
       }
       function go(name, opts) {
         opts = opts || {};
         name = ALIAS[name] || name;
         var i = names.indexOf(name); if (i < 0) return false;
-        target = i; mark(i);
-        var left = i * slider.clientWidth;
-        if (opts.instant || reduce) slider.scrollLeft = left; else slider.scrollTo({ left: left, behavior: 'smooth' });
-        if (opts.scroll !== false) toTabs(opts.force);
+        var wasBelow = window.scrollY > tabsTop() + 1;
+        show(i, true);
+        if (location.hash.slice(1) !== names[i]) history.replaceState(null, '', '#' + names[i]);
+        // Go to the top of the new part if you were down in the old one, or if a button elsewhere asked for it.
+        if (opts.force || wasBelow) window.scrollTo({ top: tabsTop(), behavior: (wasBelow || reduce) ? 'auto' : 'smooth' });
+        dock();
         return true;
       }
       window.calvineView = function (name) { go(name, { force: true }); };
 
-      // Follow swipes and trackpad scrolls: the gold line tracks the slide, the tab changes once it settles.
-      var tabEls = names.map(function (n) { return document.getElementById('tab-' + n); });
-      function placeLine() {
-        var at = Math.max(0, Math.min(names.length - 1, slider.scrollLeft / (slider.clientWidth || 1)));
-        var i = Math.floor(at), f = at - i, a = tabEls[i], b = tabEls[Math.min(i + 1, names.length - 1)];
-        line.style.setProperty('--lx', (a.offsetLeft + (b.offsetLeft - a.offsetLeft) * f).toFixed(1) + 'px');
-        line.style.setProperty('--lw', (a.offsetWidth + (b.offsetWidth - a.offsetWidth) * f).toFixed(1) + 'px');
-      }
-      slider.addEventListener('scroll', function () {
-        var w = slider.clientWidth || 1;
-        placeLine();
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(function () {
-          var i = Math.round(slider.scrollLeft / w);
-          if (target >= 0 && i !== target) return;   // still sliding toward a tab that was clicked
-          target = -1; mark(i);
-        }, 120);
-      }, { passive: true });
-
-      // Every in-page link that names a part slides to it instead of jumping.
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
         var h = a.getAttribute('href').slice(1);
         if (h === 'top' || h === '') { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
         if (go(h, { force: !a.classList.contains('tab') })) e.preventDefault();
       });
-      window.addEventListener('hashchange', function () { go(location.hash.slice(1)); });
-      // Tabbing into a part that's off to the side brings it into view.
-      slider.addEventListener('focusin', function (e) {
-        var p = e.target.closest('.panel'); var i = panels.indexOf(p);
-        if (i >= 0 && i !== cur) go(names[i], { scroll: false, instant: true });
-      });
+      window.addEventListener('hashchange', function () { go(location.hash.slice(1), { force: true }); });
+      window.addEventListener('scroll', dock, { passive: true });
+      window.addEventListener('resize', function () { line.classList.add('still'); placeLine(); dock(); requestAnimationFrame(function () { line.classList.remove('still'); }); });
 
-      if ('ResizeObserver' in window) {
-        var ro = new ResizeObserver(fit); panels.forEach(function (p) { ro.observe(p); });
-        new ResizeObserver(setHeader).observe(header);
-      }
-      window.addEventListener('resize', function () { setHeader(); if (cur >= 0) slider.scrollLeft = cur * slider.clientWidth; fit(); placeLine(); });
-
-      setHeader();
       var start = ALIAS[location.hash.slice(1)] || location.hash.slice(1);
+      line.classList.add('still');
+      show(Math.max(names.indexOf(start), 0), false);
       if (names.indexOf(start) >= 0) {
-        go(start, { instant: true, scroll: false });
         // A link straight to one part (calvine.net/#trip) lands on the tabs, once fonts settle the scene's height.
-        var land = function () { if (window.scrollY < 5 || Math.abs(slider.getBoundingClientRect().top - header.offsetHeight - tabsBar.offsetHeight) < 120) window.scrollTo({ top: slider.getBoundingClientRect().top + window.scrollY - tabsBar.offsetHeight - header.offsetHeight, behavior: 'auto' }); };
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var land = function () { window.scrollTo({ top: tabsTop(), behavior: 'auto' }); dock(); };
         requestAnimationFrame(land);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(land); });
-        window.addEventListener('load', function () { requestAnimationFrame(land); });
       }
-      else mark(0);
-      placeLine();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLine);
+      requestAnimationFrame(function () { line.classList.remove('still'); });
+      dock();
     })();
 
     // Tick on each whole second so the clock never skips.

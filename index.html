@@ -431,37 +431,35 @@
     .theme-btn { background: none; border: 1px solid rgba(237,242,238,.25); color: var(--pine-muted); border-radius: 99px; padding: 6px 14px; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
     .theme-btn:hover { color: var(--pine-ink); border-color: var(--pine-muted); }
 
-    /* ---------- Phone bar ---------- */
-    /* ---------- Screens: one part of the site at a time ---------- */
-    .menu { padding-block: 40px 56px; background: var(--snow); }
-    .menu h2 { font-family: var(--road); font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 18px; }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
-    .menu-card { display: grid; gap: 4px; padding: 20px 22px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); color: var(--ink); text-decoration: none; min-height: 92px; align-content: center; transition: border-color .15s ease; }
-    .menu-card b { font-family: var(--road); font-weight: 900; font-size: 1.3rem; line-height: 1.15; }
-    .menu-card b::after { content: " →"; color: var(--sign); }
-    .menu-card span { color: var(--muted); font-size: 1.02rem; }
-    .menu-card:hover, .menu-card:focus-visible { border-color: var(--sign); }
-    .menu-card.gold { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
-    .menu-card.gold span { color: var(--gold-ink); opacity: .85; }
-    .menu-card.gold b::after { color: var(--gold-ink); }
-    .viewbar { padding-top: calc(100px + env(safe-area-inset-top, 0px)); background: var(--snow); }
-    .viewbar .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 6px 0; }
-    .home-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 2px solid var(--sign); color: var(--sign); font-family: var(--road); font-weight: 900; font-size: 1.1rem; text-decoration: none; }
-    .home-btn:hover { background: var(--sign); color: var(--sign-ink); }
-    #viewtitle { font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .mbar { display: none; }
-    @media (max-width: 640px) {
-      .mbar { display: flex; gap: 10px; position: fixed; inset: auto 0 0 0; z-index: 15;
-        padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
-        background: color-mix(in srgb, var(--pine) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-        transform: translateY(110%); transition: transform .3s ease; }
-      .mbar.show { transform: none; }
-      .mbar { gap: 6px; transform: none; padding-top: 8px; }
-      .mbar a { flex: 1; display: grid; place-items: center; min-height: 50px; border-radius: 10px; color: var(--pine-ink); text-decoration: none; font-family: var(--road); font-weight: 900; font-size: 1rem; border: 1.5px solid rgba(237,242,238,.25); }
-      .mbar a[aria-current] { background: rgba(237,242,238,.14); border-color: var(--pine-ink); }
-      .mbar a.go { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
-      main { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
-      .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+    /* ---------- Tabs under the scene, with the parts of the site side by side ---------- */
+    .tabs { position: sticky; top: var(--hh, 68px); z-index: 12; background: var(--snow); border-bottom: 1px solid var(--line); }
+    .tab-row { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding-block: 10px 0; }
+    .tab { display: grid; gap: 2px; align-content: center; justify-items: center; text-align: center; min-height: 64px; padding: 8px 6px 12px; border-radius: 12px 12px 0 0; color: var(--muted); text-decoration: none; transition: color .15s ease, background-color .15s ease; }
+    .tab b { font-family: var(--road); font-weight: 900; font-size: 1.15rem; line-height: 1.1; }
+    .tab small { font-size: .9rem; line-height: 1.25; }
+    .tab:hover { color: var(--ink); background: color-mix(in srgb, var(--line) 45%, transparent); }
+    .tab[aria-selected="true"] { color: var(--ink); }
+    .tab[aria-selected="true"] b { color: var(--link); }
+    .tab .short { display: none; }
+    .tab-line { position: absolute; left: 0; bottom: -1px; height: 4px; width: var(--lw, 0); border-radius: 4px 4px 0 0; background: var(--gold); transform: translateX(var(--lx, 0)); pointer-events: none; }
+    .slider { position: relative; display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: height .35s ease; }
+    .slider::-webkit-scrollbar { display: none; }
+    .panel { position: relative; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+    .panel-next { display: flex; justify-content: flex-end; margin-top: 48px; }
+    .panel-next a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 2px solid var(--link); color: var(--link); font-family: var(--road); font-weight: 900; font-size: 1.1rem; text-decoration: none; }
+    .panel-next a:hover { background: var(--sign); color: var(--sign-ink); }
+    .band .panel-next a { border-color: var(--gold); color: var(--gold); }
+    .band .panel-next a:hover { background: var(--gold); color: var(--gold-ink); }
+    body[data-view="write"] #contact, body[data-view="provider"] #contact { display: none; }
+    @media (max-width: 860px) {
+      .tab small { display: none; }
+      .tab { min-height: 54px; padding-inline: 2px; }
+    }
+    @media (max-width: 560px) {
+      .tab-row { gap: 2px; }
+      .tab b { font-size: 1rem; }
+      .tab .long { display: none; }
+      .tab .short { display: inline; }
     }
 
     /* ---------- Responsive ---------- */
@@ -484,14 +482,15 @@
     }
 
     @media print {
-      .top, .actions, .skip, .land, #sky, .orb, .snow-toggle, .mbar, #write { display: none !important; }
+      .top, .actions, .skip, .land, #sky, .orb, .snow-toggle, .tabs, .panel-next, #write { display: none !important; }
+      .slider { display: block; height: auto !important; overflow: visible; }
       body, .hero, .band, .close, footer { background: #fff !important; color: #000 !important; }
       .hero *, .band *, .close * { color: #000 !important; }
     }
   </style>
 </head>
 <body id="top">
-  <a class="skip" href="#prices">Skip to prices</a>
+  <a class="skip" href="#prices">Skip to the tabs</a>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -515,12 +514,6 @@
         <svg viewBox="-2.8 8 237.6 112" aria-hidden="true"><path d="M87.3 112 L157.04 16 L226.79 112 Z" fill="#3f8a64" stroke="#3f8a64" stroke-width="10" stroke-linejoin="round"/><path d="M5.19 112 L58.95 38 L112.7 112 Z" fill="#79c49c" stroke="#79c49c" stroke-width="10" stroke-linejoin="round"/><path d="M100 78 L95.00 71.12 A8.5 8.5 0 0 1 105.00 71.12 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M92.06 67.08 L88.54 62.22 A19.5 19.5 0 0 1 111.46 62.22 L107.94 67.08 A13.5 13.5 0 0 0 92.06 67.08 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M85.60 58.18 L82.07 53.32 A30.5 30.5 0 0 1 117.93 53.32 L114.40 58.18 A24.5 24.5 0 0 0 85.60 58.18 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M79.13 49.28 L75.61 44.43 A41.5 41.5 0 0 1 124.39 44.43 L120.87 49.28 A35.5 35.5 0 0 0 79.13 49.28 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/></svg>
         Calvine Computers
       </a>
-      <nav aria-label="On this page">
-        <a href="#prices">Prices</a>
-        <a href="#trip">Trip fees</a>
-        <a href="#provider">Internet quiz</a>
-        <a href="#about">About</a>
-      </nav>
       <a class="btn btn-gold btn-sm" href="#write">Email me</a>
     </div>
   </header>
@@ -616,22 +609,20 @@
       </svg>
     </div>
 
-    <!-- Home menu: one big button per part of the site -->
-    <section class="menu" id="menu" aria-label="What do you need?">
-      <div class="wrap">
-        <h2>What do you need?</h2>
-        <div class="menu-grid">
-          <a class="menu-card" href="#prices"><b>Something’s broken or slow</b><span>See what repairs and help cost</span></a>
-          <a class="menu-card" href="#provider"><b>Which internet should I get?</b><span>7 easy questions, one answer for your house</span></a>
-          <a class="menu-card" href="#trip"><b>Do you come to my town?</b><span>Trip fees by town, free for most of the mountain</span></a>
-          <a class="menu-card gold" href="#write"><b>Email me</b><span>Tell me what’s wrong and get a rough price</span></a>
-          <a class="menu-card" href="#about"><b>Who is Calvine?</b><span>About me, and common questions</span></a>
-        </div>
+    <!-- Tabs: every part of the site sits side by side below the scene; a tab slides to it -->
+    <nav class="tabs" id="tabs" aria-label="Parts of the site">
+      <div class="wrap tab-row" role="tablist">
+        <a class="tab" role="tab" id="tab-prices" href="#prices" aria-controls="panel-prices" aria-selected="false"><b><span class="long">Prices</span><span class="short">Prices</span></b><small>What repairs cost</small></a>
+        <a class="tab" role="tab" id="tab-trip" href="#trip" aria-controls="panel-trip" aria-selected="false"><b><span class="long">Trip fees</span><span class="short">Trips</span></b><small>Do I come to you?</small></a>
+        <a class="tab" role="tab" id="tab-provider" href="#provider" aria-controls="panel-provider" aria-selected="false"><b><span class="long">Internet quiz</span><span class="short">Internet</span></b><small>Which internet to get</small></a>
+        <a class="tab" role="tab" id="tab-write" href="#write" aria-controls="panel-write" aria-selected="false"><b><span class="long">Email me</span><span class="short">Email</span></b><small>Get a rough price</small></a>
+        <a class="tab" role="tab" id="tab-about" href="#about" aria-controls="panel-about" aria-selected="false"><b><span class="long">About</span><span class="short">About</span></b><small>Who I am, questions</small></a>
+        <span class="tab-line" id="tabLine" aria-hidden="true"></span>
       </div>
-    </section>
+    </nav>
 
-    <div class="viewbar" id="viewbar" hidden><div class="wrap"><a class="home-btn" href="#top">← Home</a><span id="viewtitle"></span></div></div>
-
+    <div class="slider" id="slider">
+    <div class="panel" id="panel-prices" role="tabpanel" aria-labelledby="tab-prices" data-name="prices">
     <!-- Prices -->
     <section class="block" id="prices">
       <div class="wrap">
@@ -684,6 +675,9 @@
       </div>
     </section>
 
+    </div>
+
+    <div class="panel" id="panel-trip" role="tabpanel" aria-labelledby="tab-trip" data-name="trip">
     <!-- Trip fees -->
     <section class="block band" id="trip">
       <div class="wrap trip">
@@ -705,6 +699,9 @@
       </div>
     </section>
 
+    </div>
+
+    <div class="panel" id="panel-provider" role="tabpanel" aria-labelledby="tab-provider" data-name="provider">
     <!-- Internet quiz -->
     <section class="block" id="provider">
       <div class="wrap">
@@ -793,8 +790,11 @@
       </div>
     </section>
 
+    </div>
+
+    <div class="panel" id="panel-write" role="tabpanel" aria-labelledby="tab-write" data-name="write">
     <!-- Email builder -->
-    <section class="block" id="write" style="border-top:1px solid var(--line)">
+    <section class="block" id="write">
       <div class="wrap">
         <div class="head reveal">
           <h2>Tell me what's going on.</h2>
@@ -874,8 +874,11 @@
       </div>
     </section>
 
+    </div>
+
+    <div class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-name="about">
     <!-- About -->
-    <section class="block" id="about" style="border-top:1px solid var(--line)">
+    <section class="block" id="about">
       <div class="wrap about">
         <div class="about-intro reveal">
           <h2>I built my first PC at 15.</h2>
@@ -934,6 +937,9 @@
       </div>
     </section>
 
+    </div>
+    </div>
+
     <!-- Close -->
     <section class="close" id="contact">
       <svg class="ridges" aria-hidden="true"><use href="#ridge-set" width="100%" height="100%"/></svg>
@@ -958,12 +964,6 @@
     </div>
   </footer>
 
-  <nav class="mbar show" id="mbar" aria-label="Main">
-    <a href="#top">Home</a>
-    <a href="#prices">Prices</a>
-    <a href="#provider">Internet</a>
-    <a class="go" href="#write">Email me</a>
-  </nav>
 
   <script>
   (function () {
@@ -1519,40 +1519,106 @@
     window.addEventListener('hashchange', hashEgg);
     hashEgg();
 
-    /* ---------- Screens: show one part of the site at a time, so it's never one endless page ---------- */
+    /* ---------- Tabs: the parts of the site sit side by side under the scene, and a tab slides to one ---------- */
     (function () {
-      var VIEWS = {
-        home:     { show: ['hero', 'menu', 'contact'], title: '' },
-        prices:   { show: ['prices', 'contact'], title: 'Prices' },
-        trip:     { show: ['trip', 'contact'], title: 'Trip fees' },
-        provider: { show: ['provider'], title: 'Internet quiz' },
-        write:    { show: ['write'], title: 'Email me' },
-        about:    { show: ['about', 'questions', 'contact'], title: 'About and questions' }
-      };
-      var ALIAS = { questions: 'about', contact: 'write', top: 'home', '': 'home', bigfoot: 'home', ufo: 'home' };
-      var all = ['hero', 'menu', 'prices', 'trip', 'provider', 'write', 'about', 'questions', 'contact'];
-      var bar = document.getElementById('viewbar'), title = document.getElementById('viewtitle'), header = document.getElementById('header');
-      var current = null;
-      function show(name, keepScroll) {
-        name = VIEWS[name] ? name : (ALIAS[name] || 'home');
-        var v = VIEWS[name];
-        all.forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = v.show.indexOf(id) < 0; });
-        bar.hidden = name === 'home';
-        title.textContent = v.title;
-        document.body.setAttribute('data-view', name);
-        document.querySelectorAll('.top nav a, .mbar a').forEach(function (a) {
-          var t = a.getAttribute('href').slice(1); t = VIEWS[t] ? t : (ALIAS[t] || t);
-          if (t === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-        });
-        if (!keepScroll && name !== current) window.scrollTo({ top: 0, behavior: 'instant' });
-        document.querySelectorAll('.reveal.pre').forEach(function (el) { el.classList.remove('pre'); });
-        if (header) header.classList.toggle('solid', name !== 'home' || window.scrollY > 10);
-        current = name;
+      var slider = document.getElementById('slider'), tabsBar = document.getElementById('tabs'), line = document.getElementById('tabLine');
+      var header = document.getElementById('header');
+      var panels = Array.prototype.slice.call(slider.querySelectorAll('.panel'));
+      var names = panels.map(function (p) { return p.getAttribute('data-name'); });
+      var titles = { prices: 'Prices', trip: 'Trip fees', provider: 'Internet quiz', write: 'Email me', about: 'About' };
+      var ALIAS = { questions: 'about' };
+      var cur = -1, target = -1, settleTimer = 0;
+
+      // A "Next" button at the bottom of each part keeps the side-to-side idea obvious.
+      panels.forEach(function (p, i) {
+        if (i === panels.length - 1) return;
+        var secs = p.querySelectorAll('section'), last = secs[secs.length - 1];
+        var box = document.createElement('div'); box.className = 'panel-next';
+        var a = document.createElement('a'); a.href = '#' + names[i + 1]; a.textContent = 'Next: ' + titles[names[i + 1]] + ' →';
+        box.appendChild(a); (last.querySelector(':scope > .wrap') || last).appendChild(box);
+      });
+
+      function setHeader() { document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px'); }
+      function fit() { if (cur >= 0) slider.style.height = panels[cur].offsetHeight + 'px'; }
+      function mark(i) {
+        if (i === cur) return;
+        cur = i;
+        names.forEach(function (n, j) { document.getElementById('tab-' + n).setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+        document.body.setAttribute('data-view', names[i]);
+        fit();
+        if (location.hash.slice(1) !== names[i] && (location.hash || i > 0)) history.replaceState(null, '', '#' + names[i]);
       }
-      window.calvineView = function (name) { if (location.hash.slice(1) !== name) history.pushState(null, '', '#' + name); show(name); };
-      window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
-      window.addEventListener('scroll', function () { if (header && current !== 'home') header.classList.add('solid'); }, { passive: true });
-      show(location.hash.slice(1), true);
+      // Bring the tabs to the top of the screen, unless they're already in view near the top.
+      function toTabs(force) {
+        // Measured from the slider, since the sticky tabs report where they're stuck, not where they sit.
+        var top = slider.getBoundingClientRect().top + window.scrollY - tabsBar.offsetHeight - header.offsetHeight;
+        if (force || window.scrollY > top + 1) window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      function go(name, opts) {
+        opts = opts || {};
+        name = ALIAS[name] || name;
+        var i = names.indexOf(name); if (i < 0) return false;
+        target = i; mark(i);
+        var left = i * slider.clientWidth;
+        if (opts.instant || reduce) slider.scrollLeft = left; else slider.scrollTo({ left: left, behavior: 'smooth' });
+        if (opts.scroll !== false) toTabs(opts.force);
+        return true;
+      }
+      window.calvineView = function (name) { go(name, { force: true }); };
+
+      // Follow swipes and trackpad scrolls: the gold line tracks the slide, the tab changes once it settles.
+      var tabEls = names.map(function (n) { return document.getElementById('tab-' + n); });
+      function placeLine() {
+        var at = Math.max(0, Math.min(names.length - 1, slider.scrollLeft / (slider.clientWidth || 1)));
+        var i = Math.floor(at), f = at - i, a = tabEls[i], b = tabEls[Math.min(i + 1, names.length - 1)];
+        line.style.setProperty('--lx', (a.offsetLeft + (b.offsetLeft - a.offsetLeft) * f).toFixed(1) + 'px');
+        line.style.setProperty('--lw', (a.offsetWidth + (b.offsetWidth - a.offsetWidth) * f).toFixed(1) + 'px');
+      }
+      slider.addEventListener('scroll', function () {
+        var w = slider.clientWidth || 1;
+        placeLine();
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () {
+          var i = Math.round(slider.scrollLeft / w);
+          if (target >= 0 && i !== target) return;   // still sliding toward a tab that was clicked
+          target = -1; mark(i);
+        }, 120);
+      }, { passive: true });
+
+      // Every in-page link that names a part slides to it instead of jumping.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+        var h = a.getAttribute('href').slice(1);
+        if (h === 'top' || h === '') { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+        if (go(h, { force: !a.classList.contains('tab') })) e.preventDefault();
+      });
+      window.addEventListener('hashchange', function () { go(location.hash.slice(1)); });
+      // Tabbing into a part that's off to the side brings it into view.
+      slider.addEventListener('focusin', function (e) {
+        var p = e.target.closest('.panel'); var i = panels.indexOf(p);
+        if (i >= 0 && i !== cur) go(names[i], { scroll: false, instant: true });
+      });
+
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(fit); panels.forEach(function (p) { ro.observe(p); });
+        new ResizeObserver(setHeader).observe(header);
+      }
+      window.addEventListener('resize', function () { setHeader(); if (cur >= 0) slider.scrollLeft = cur * slider.clientWidth; fit(); placeLine(); });
+
+      setHeader();
+      var start = ALIAS[location.hash.slice(1)] || location.hash.slice(1);
+      if (names.indexOf(start) >= 0) {
+        go(start, { instant: true, scroll: false });
+        // A link straight to one part (calvine.net/#trip) lands on the tabs, once fonts settle the scene's height.
+        var land = function () { if (window.scrollY < 5 || Math.abs(slider.getBoundingClientRect().top - header.offsetHeight - tabsBar.offsetHeight) < 120) window.scrollTo({ top: slider.getBoundingClientRect().top + window.scrollY - tabsBar.offsetHeight - header.offsetHeight, behavior: 'auto' }); };
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        requestAnimationFrame(land);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(land); });
+        window.addEventListener('load', function () { requestAnimationFrame(land); });
+      }
+      else mark(0);
+      placeLine();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLine);
     })();
 
     // Tick on each whole second so the clock never skips.
@@ -1560,12 +1626,11 @@
 
     /* ---------- Header, phone bar, and parallax ---------- */
     var header = document.getElementById('header');
-    var mbar = document.getElementById('mbar');
     var scrollQueued = false;
     function onScroll() {
       scrollQueued = false;
       var y = window.scrollY;
-      header.classList.toggle('solid', y > 40 || (document.body.getAttribute('data-view') || 'home') !== 'home');
+      header.classList.toggle('solid', y > 40);
 
       if (!reduce && y < hero.offsetHeight + 200) hero.style.setProperty('--sy', y.toFixed(0));
     }
@@ -1589,7 +1654,7 @@
           es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); revObs.unobserve(e.target); } });
         }, { rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.reveal').forEach(function (el) {
-          if (el.getBoundingClientRect().top < window.innerHeight) return;
+          if (el.closest('.panel') || el.getBoundingClientRect().top < window.innerHeight) return;
           var sibs = el.parentElement.querySelectorAll(':scope > .reveal');
           el.style.transitionDelay = Math.min(Array.prototype.indexOf.call(sibs, el), 4) * 70 + 'ms';
           el.classList.add('pre');

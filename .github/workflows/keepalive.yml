@@ -1,0 +1,16 @@
+# Free Supabase projects pause after a week with no traffic.
+# This pings the desk database twice a week so it stays awake. It reads nothing.
+name: Keep the desk awake
+on:
+  schedule:
+    - cron: "17 16 * * 1,4"   # Mondays and Thursdays, about 8-9am Pacific
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the desk database
+        run: |
+          curl -fsS -X POST "https://ebyareqkyoduvjztsewj.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_X9OpJjPo6buUWfdDBCUdkQ_6MsFnzyZ" \
+            -H "Content-Type: application/json" -d '{}'

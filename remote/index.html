@@ -60,6 +60,15 @@
     .tip { color: var(--muted); font-size: 1rem; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 8px; border: 2px solid transparent; background: var(--gold); color: var(--gold-ink); font-family: var(--road); font-weight: 900; font-size: 1.05rem; text-decoration: none; cursor: pointer; justify-self: start; }
     .btn:disabled { opacity: .6; cursor: default; }
+    .dl { display: grid; gap: 8px; margin-top: 4px; }
+    .btn-big { min-height: 64px; padding: 10px 28px; line-height: 1.2; text-align: left; font-size: 1.25rem; border-radius: 12px; box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+    .btn-big:hover { filter: brightness(1.05); }
+    .btn-big:active { transform: translateY(1px); box-shadow: none; }
+    .dl-meta { color: var(--muted); font-size: .95rem; }
+    .dl-other { font-size: .95rem; color: var(--muted); }
+    .dl-other a { white-space: nowrap; }
+    .steps details { margin-top: 2px; }
+    @media (max-width: 560px) { .btn-big { justify-self: stretch; padding: 0 16px; font-size: 1.1rem; } }
     details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-top: 12px; }
     summary { font-family: var(--road); font-weight: 700; cursor: pointer; }
     details > *:not(summary) { margin-top: 10px; }
@@ -113,12 +122,30 @@
       </li>
       <li>
         <h2>Get RustDesk</h2>
-        <p>Go to <a href="https://rustdesk.com/" rel="noopener noreferrer" target="_blank">rustdesk.com</a> and press <strong>Download</strong>. It's free.</p>
-        <ul>
-          <li><strong>Windows:</strong> pick the file that ends in <span style="font-family:var(--mono)">x86_64.exe</span>. Most computers use that one.</li>
-          <li><strong>Mac:</strong> pick the <span style="font-family:var(--mono)">.dmg</span> file. Open it and drag RustDesk into Applications.</li>
-        </ul>
-        <p class="tip">Only download it from rustdesk.com. If a site asks you to pay for it, close it.</p>
+        <p id="dlLead">Press the button. It picks the right file for your computer and downloads the newest version. It's free.</p>
+        <div class="dl" id="dl">
+          <a class="btn btn-big" id="dlBtn" href="https://rustdesk.com/" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="dlLabel">Download RustDesk</span>
+          </a>
+          <p class="dl-meta" id="dlMeta">Free, from RustDesk's official download page.</p>
+          <p id="dlNext"></p>
+          <p class="dl-other" id="dlOther">On a different computer?
+            <a href="#" data-os="win">Windows</a> ·
+            <a href="#" data-os="mac-arm">Mac (2021 or newer)</a> ·
+            <a href="#" data-os="mac-intel">Mac (2020 or older)</a> ·
+            <a href="https://rustdesk.com/" rel="noopener noreferrer" target="_blank">something else</a>
+          </p>
+        </div>
+        <details id="dlManual">
+          <summary>Rather get it yourself?</summary>
+          <p>Go to <a href="https://rustdesk.com/" rel="noopener noreferrer" target="_blank">rustdesk.com</a> and press <strong>Download</strong>. You'll see a long list of files. You only need one:</p>
+          <ul>
+            <li><strong>Windows:</strong> the file that ends in <span style="font-family:var(--mono)">x86_64.exe</span>. Most computers use that one.</li>
+            <li><strong>Mac:</strong> the file that ends in <span style="font-family:var(--mono)">aarch64.dmg</span> (Macs from 2021 on) or <span style="font-family:var(--mono)">x86_64.dmg</span> (older Macs). Open it and drag RustDesk into Applications.</li>
+          </ul>
+        </details>
+        <p class="tip">Only get it from this button or rustdesk.com. If a site asks you to pay for it, close it.</p>
       </li>
       <li>
         <h2>Open it and find your two codes</h2>
@@ -207,6 +234,94 @@
 
   <footer><div class="wrap">Calvine Computers · Lake of the Woods, California · <a href="mailto:service@calvine.net">service@calvine.net</a></div></footer>
 
+  <script>
+  // One download button: works out the computer, then asks GitHub for the newest RustDesk file.
+  (function () {
+    var KNOWN = '1.5.5'; // used if GitHub can't be reached; these files stay up for good
+    var GH = 'https://github.com/rustdesk/rustdesk/releases/download/';
+    var KINDS = {
+      'win':       { label: 'Download RustDesk for Windows', end: '-x86_64.exe',
+                     next: 'When it finishes, open the file in your Downloads. You don\'t have to install it.' },
+      'win-arm':   { label: 'Download RustDesk for Windows', end: '-aarch64.exe',
+                     next: 'When it finishes, open the file in your Downloads. You don\'t have to install it.' },
+      'mac-arm':   { label: 'Download RustDesk for Mac', end: '-aarch64.dmg',
+                     next: 'When it finishes, open the file in your Downloads and drag RustDesk into Applications.' },
+      'mac-intel': { label: 'Download RustDesk for older Macs', end: '-x86_64.dmg',
+                     next: 'When it finishes, open the file in your Downloads and drag RustDesk into Applications.' }
+    };
+    var btn = document.getElementById('dlBtn'), label = document.getElementById('dlLabel');
+    var meta = document.getElementById('dlMeta'), next = document.getElementById('dlNext'), lead = document.getElementById('dlLead');
+    var release = null, current = null;
+
+    function guess() {
+      var ua = navigator.userAgent || '', plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      if (/android|iphone|ipod|ipad/i.test(ua) || (/mac/i.test(plat) && navigator.maxTouchPoints > 1)) return 'phone';
+      if (/win/i.test(plat) || /windows/i.test(ua)) return /arm/i.test(ua) ? 'win-arm' : 'win';
+      if (/mac/i.test(plat) || /mac os x/i.test(ua)) return macChip();
+      return 'other';
+    }
+    // Safari never says which chip a Mac has, so ask the graphics card. Most Macs since 2021 are Apple chips.
+    function macChip() {
+      try {
+        var gl = document.createElement('canvas').getContext('webgl');
+        var ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        var r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+        if (/intel|amd|radeon|nvidia/i.test(r)) return 'mac-intel';
+      } catch (e) {}
+      return 'mac-arm';
+    }
+    function mb(n) { return Math.round(n / 1048576) + ' MB'; }
+
+    function show(kind) {
+      current = kind;
+      var k = KINDS[kind];
+      if (!k) {
+        btn.hidden = true; next.textContent = '';
+        lead.textContent = kind === 'phone'
+          ? 'Screen shares are for Windows and Mac computers. Open this page on the computer that needs help, or pick it below to download it from here.'
+          : 'Go to rustdesk.com and press Download, or pick your computer below.';
+        meta.innerHTML = '<a href="https://rustdesk.com/" rel="noopener noreferrer" target="_blank">Open rustdesk.com</a>';
+        return;
+      }
+      btn.hidden = false;
+      lead.textContent = 'Press the button. It picks the right file for your computer and downloads the newest version. It\'s free.';
+      label.textContent = k.label;
+      next.textContent = k.next;
+      var asset = release && release.assets.filter(function (a) { return a.name.slice(-k.end.length) === k.end && !/sciter/.test(a.name); })[0];
+      if (asset) {
+        btn.href = asset.browser_download_url;
+        meta.textContent = 'Version ' + release.tag + ' · ' + mb(asset.size) + ' · free, straight from RustDesk';
+      } else {
+        btn.href = GH + KNOWN + '/rustdesk-' + KNOWN + k.end;
+        meta.textContent = 'Version ' + KNOWN + ' · free, straight from RustDesk';
+      }
+    }
+
+    document.getElementById('dlOther').addEventListener('click', function (e) {
+      var os = e.target.getAttribute && e.target.getAttribute('data-os');
+      if (!os) return;
+      e.preventDefault(); show(os); btn.focus();
+    });
+
+    show(guess());
+
+    function use(r) { release = r; if (current) show(current); }
+    try { var c = JSON.parse(sessionStorage.getItem('rdRel') || 'null'); if (c && c.assets) use(c); } catch (e) {}
+    if (!release && window.fetch) {
+      fetch('https://api.github.com/repos/rustdesk/rustdesk/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) {
+          var r = { tag: String(j.tag_name || '').replace(/^v/, ''), assets: (j.assets || [])
+            .filter(function (a) { return /^https:\/\/github\.com\/rustdesk\/rustdesk\/releases\/download\//.test(a.browser_download_url || ''); })
+            .map(function (a) { return { name: a.name, size: a.size, browser_download_url: a.browser_download_url }; }) };
+          if (!r.assets.length) return;
+          try { sessionStorage.setItem('rdRel', JSON.stringify(r)); } catch (e) {}
+          use(r);
+        })
+        .catch(function () { /* keep the known-good version */ });
+    }
+  })();
+  </script>
   <script src="../desk/config.js"></script>
   <script>
   (function () {

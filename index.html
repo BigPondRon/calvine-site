@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Calvine Computers: the computer shop on the mountain.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://calvine.net/">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ComputerStore", "name": "Calvine Computers", "alternateName": "CalVine Computer Solutions", "url": "https://calvine.net/", "image": "https://calvine.net/og-image.png", "logo": "https://calvine.net/apple-touch-icon.png", "email": "service@calvine.net", "description": "Computer repair, Wi-Fi, Starlink and internet help from a workshop in Lake of the Woods, California. Screen-share fixes and house calls for the Mountain Communities.", "address": {"@type": "PostalAddress", "addressLocality": "Lake of the Woods", "addressRegion": "CA", "postalCode": "93225", "addressCountry": "US"}, "areaServed": [{"@type": "Place", "name": "Lake of the Woods, CA"}, {"@type": "Place", "name": "Frazier Park, CA"}, {"@type": "Place", "name": "Pinon Pines, CA"}, {"@type": "Place", "name": "Cuddy Valley, CA"}, {"@type": "Place", "name": "Lockwood Valley, CA"}, {"@type": "Place", "name": "Pine Mountain Club, CA"}, {"@type": "Place", "name": "Lebec, CA"}, {"@type": "Place", "name": "Gorman, CA"}, {"@type": "Place", "name": "Tejon Ranch, CA"}, {"@type": "Place", "name": "Neenach, CA"}, {"@type": "Place", "name": "Bakersfield, CA"}, {"@type": "Place", "name": "Santa Clarita, CA"}, {"@type": "Place", "name": "Lancaster, CA"}], "priceRange": "$$"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ComputerStore", "name": "Calvine Computers", "alternateName": "CalVine Computer Solutions", "url": "https://calvine.net/", "image": "https://calvine.net/og-image.png", "logo": "https://calvine.net/apple-touch-icon.png", "email": "service@calvine.net", "description": "Computer repair, Wi-Fi, Starlink and internet help from a workshop in Lake of the Woods, California. Screen-share fixes and house calls for the Mountain Communities.", "address": {"@type": "PostalAddress", "addressLocality": "Frazier Park", "addressRegion": "CA", "postalCode": "93225", "addressCountry": "US"}, "areaServed": [{"@type": "Place", "name": "Lake of the Woods, CA"}, {"@type": "Place", "name": "Frazier Park, CA"}, {"@type": "Place", "name": "Pinon Pines, CA"}, {"@type": "Place", "name": "Cuddy Valley, CA"}, {"@type": "Place", "name": "Lockwood Valley, CA"}, {"@type": "Place", "name": "Pine Mountain Club, CA"}, {"@type": "Place", "name": "Lebec, CA"}, {"@type": "Place", "name": "Gorman, CA"}, {"@type": "Place", "name": "Tejon Ranch, CA"}, {"@type": "Place", "name": "Neenach, CA"}, {"@type": "Place", "name": "Bakersfield, CA"}, {"@type": "Place", "name": "Santa Clarita, CA"}, {"@type": "Place", "name": "Lancaster, CA"}], "priceRange": "$$"}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -689,6 +689,7 @@
         <div class="head reveal">
           <h2>How far I'll drive.</h2>
           <p>Repairs, installs, and deliveries have a trip fee based on your town. <strong>It's free when the work comes to $400 or more</strong>, not counting parts or gear. Screen shares never have one.</p>
+          <p><strong>Dropping something off is always free.</strong> For a laptop, phone, Xbox, or PlayStation, we meet at Mountain View Market in Frazier Park or at the Lake of the Woods mailboxes, at a time we pick by email. I hand it back the same way.</p>
         </div>
         <div class="signpost reveal">
           <div class="sign"><div class="sign-in">
@@ -848,6 +849,15 @@
               </div>
             </div>
 
+            <div id="handoffBox" hidden>
+              <label class="flabel" for="handoff">How should it get to me? Drop-off is free.</label>
+              <select id="handoff">
+                <option value="visit">Come to my house</option>
+                <option value="market">Meet at Mountain View Market</option>
+                <option value="mailbox">Meet at Lake of the Woods mailboxes</option>
+              </select>
+            </div>
+
             <div>
               <label class="flabel" for="details">Tell me more</label>
               <textarea id="details" placeholder="What happened, what the screen says, what kind of computer it is. Attach a photo of the error once your email opens."></textarea>
@@ -925,6 +935,10 @@
           <details>
             <summary>How do I know the screen share is really you?</summary>
             <p>I only connect when you ask me to, and you read me the code yourself. I'll never call or email you out of the blue asking to get on your computer. If anyone does that claiming to be me, Microsoft, or your bank, hang up.</p>
+          </details>
+          <details>
+            <summary>Can I drop it off at your shop?</summary>
+            <p>My shop is at home, so I keep the address private. Instead we meet at Mountain View Market in Frazier Park or the Lake of the Woods mailboxes. It's free, and we set the time by email.</p>
           </details>
           <details>
             <summary>Do you sell computers?</summary>
@@ -1095,6 +1109,41 @@
       orb.setAttribute('title', phaseName(p) + ' tonight');
     }
 
+    // If the sun or moon would sit on the headline or the words, slide it right of them at the same height.
+    // On narrow screens there's no room beside the words, so it rises into the sky above the headline instead.
+    function dodge() {
+      var copy = document.querySelector('.hero-copy'); if (!copy) return;
+      var hr = hero.getBoundingClientRect(); if (!hr.width) return;
+      var ox = parseFloat(hero.style.getPropertyValue('--ox')) / 100 * hr.width;
+      var oy = parseFloat(hero.style.getPropertyValue('--oy')) / 100 * hr.height;
+      var r = orb.offsetWidth * 0.75, pad = 14;
+      var box = null;
+      Array.prototype.forEach.call(copy.querySelectorAll('.now, h1, .deck, .actions'), function (el) {
+        var b = el.getBoundingClientRect();
+        if (!b.width) return;
+        var t = b.top - hr.top, l = b.left - hr.left, rr = b.right - hr.left, bb = b.bottom - hr.top;
+        if (el.matches('h1, .deck, .now')) { var rg = document.createRange(), w = 0; rg.selectNodeContents(el); Array.prototype.forEach.call(rg.getClientRects(), function (c) { w = Math.max(w, c.right - hr.left); }); if (w) rr = Math.min(rr, w); }
+        box = box ? { t: Math.min(box.t, t), l: Math.min(box.l, l), r: Math.max(box.r, rr), b: Math.max(box.b, bb) } : { t: t, l: l, r: rr, b: bb };
+      });
+      if (!box) return;
+      var hits = ox + r > box.l - pad && ox - r < box.r + pad && oy + r > box.t - pad && oy - r < box.b + pad;
+      if (!hits) { orb.style.left = ''; orb.style.top = ''; return; }
+      var room = hr.width - (box.r + pad + r);
+      if (room > r) {
+        // Beside the words: halfway into the open sky on the right, never past the edge.
+        orb.style.left = Math.min(hr.width - r - 8, box.r + pad + r + room * 0.35).toFixed(0) + 'px';
+        orb.style.top = '';
+      } else {
+        // Phones: top right, under the header and the Snow button.
+        var snow = document.getElementById('snowToggle');
+        var below = snow && !snow.hidden ? snow.getBoundingClientRect().bottom - hr.top : 96;
+        orb.style.left = (hr.width - r - 12).toFixed(0) + 'px';
+        orb.style.top = Math.max(below + r * 0.9, box.t - r).toFixed(0) + 'px';
+      }
+    }
+    window.addEventListener('resize', function () { dodge(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dodge(); });
+
     function tick() {
       var now = new Date();
       var h = (parseInt(hourFmt.format(now), 10) % 24) + parseInt(minFmt.format(now), 10) / 60;
@@ -1110,6 +1159,7 @@
       hero.style.setProperty('--ox', (isSun ? 10 + 80 * f : 18 + 76 * f).toFixed(2) + '%');
       hero.style.setProperty('--oy', (74 - 56 * Math.sin(Math.PI * f)).toFixed(2) + '%');
       orb.setAttribute('data-body', isSun ? 'sun' : 'moon');
+      dodge();
       drawMoon(now);
       var words = { night: 'after dark', dawn: h < rise ? 'first light' : 'sun’s coming up', day: '', dusk: h < set ? 'sun’s going down' : 'getting dark' }[sky];
       clockTime.textContent = fmt.format(now);
@@ -1648,18 +1698,18 @@
       { id: 'help',    g: 'remote', label: 'Printer, email, or password', price: 35, show: '$35 first 30 min' },
       { id: 'web',     g: 'remote', label: 'A website', price: 400, show: 'from $400', from: true },
       { id: 'biz',     g: 'remote', label: 'Monthly business care', price: 99, show: 'from $99/mo', from: true },
-      { id: 'broken',  g: 'visit',  label: 'Something is broken', price: 40, show: '$40 diagnostic' },
-      { id: 'ssd',     g: 'visit',  label: 'Faster new drive (SSD)', price: 89, show: '$89 + part', from: true },
-      { id: 'newpc',   g: 'visit',  label: 'Set up a new computer', price: 99, show: '$99' },
-      { id: 'build',   g: 'visit',  label: 'Build me a gaming PC', price: 150, show: '$150 + parts', from: true },
+      { id: 'broken',  g: 'visit',  label: 'Something is broken', price: 40, show: '$40 diagnostic' , drop: true },
+      { id: 'ssd',     g: 'visit',  label: 'Faster new drive (SSD)', price: 89, show: '$89 + part', from: true , drop: true },
+      { id: 'newpc',   g: 'visit',  label: 'Set up a new computer', price: 99, show: '$99' , drop: true },
+      { id: 'build',   g: 'visit',  label: 'Build me a gaming PC', price: 150, show: '$150 + parts', from: true , drop: true },
       { id: 'starlink',g: 'visit',  label: 'Starlink', price: 175, show: 'from $175', from: true },
       { id: 'wifi',    g: 'visit',  label: 'Wi-Fi that reaches', price: 99, show: '$99 + gear', from: true },
       { id: 'ups',     g: 'visit',  label: 'Battery backup for internet', price: 49, show: '$49 + gear', from: true },
       { id: 'cable',   g: 'visit',  label: 'A cable to a desk or game console', price: 125, show: 'from $125', from: true },
       { id: 'failover',g: 'visit',  label: 'A second internet for when one goes down', price: 99, show: '$99 + gear', from: true },
       { id: 'barn',    g: 'visit',  label: 'Internet to the barn', price: 250, show: 'from $250 + gear', from: true },
-      { id: 'phone',   g: 'visit',  label: 'Phone screen or battery', price: null, show: 'Quoted + part' },
-      { id: 'console', g: 'visit',  label: 'Xbox or PlayStation', price: null, show: 'Quoted' },
+      { id: 'phone',   g: 'visit',  label: 'Phone screen or battery', price: null, show: 'Quoted + part' , drop: true },
+      { id: 'console', g: 'visit',  label: 'Xbox or PlayStation', price: null, show: 'Quoted' , drop: true },
       { id: 'cams',    g: 'visit',  label: 'Cameras', price: null, show: 'Quoted' }
     ];
     var byId = {};
@@ -1672,6 +1722,8 @@
 
     var form = document.getElementById('composer');
     var townSel = document.getElementById('town');
+    var handoff = document.getElementById('handoff'), handoffBox = document.getElementById('handoffBox');
+    var MEET = { market: 'Mountain View Market in Frazier Park', mailbox: 'the Lake of the Woods mailboxes' };
     var nameIn = document.getElementById('name');
     var details = document.getElementById('details');
     var linesEl = document.getElementById('lines');
@@ -1687,7 +1739,12 @@
     function update() {
       var picked = Array.prototype.map.call(form.querySelectorAll('.chips input:checked'), function (i) { return byId[i.value]; });
       var tv = townSel.value.split('|'), fee = parseInt(tv[0], 10), town = tv[1];
-      var needsVisit = picked.some(function (p) { return p.g === 'visit'; });
+      var visits = picked.filter(function (p) { return p.g === 'visit'; });
+      // Laptops, phones, and consoles can be handed off at a meeting spot instead, with no trip fee.
+      var canDrop = visits.length > 0 && visits.every(function (p) { return p.drop; });
+      handoffBox.hidden = !canDrop;
+      var meet = canDrop && handoff.value !== 'visit' ? MEET[handoff.value] : '';
+      var needsVisit = visits.length > 0 && !meet;
       var html = '', sum = 0, quoted = false, from = false;
       picked.forEach(function (p) {
         html += '<li><span>' + esc(p.label) + '</span><b>' + esc(p.show) + '</b></li>';
@@ -1702,12 +1759,14 @@
           html += '<li><span>Trip fee, ' + esc(town) + '</span><b>' + feeTxt + '</b></li>';
           if (fee > 0 && !waived) sum += fee;
           if (fee < 0) quoted = true;
+        } else if (meet) {
+          html += '<li><span>Drop-off at ' + esc(meet) + '</span><b>Free</b></li>';
         } else {
           html += '<li><span>Trip fee</span><b>None, it’s remote</b></li>';
         }
       }
       linesEl.innerHTML = html || '<li class="empty">Nothing picked yet.</li>';
-      titleEl.textContent = !picked.length ? 'Pick something to start' : needsVisit ? (picked.every(function (p) { return p.g === 'visit'; }) ? 'A trip out to you' : 'Some remote, some on site') : 'All from my desk';
+      titleEl.textContent = !picked.length ? 'Pick something to start' : meet ? 'You drop it off' : needsVisit ? (picked.every(function (p) { return p.g === 'visit'; }) ? 'A trip out to you' : 'Some remote, some on site') : 'All from my desk';
       totalEl.textContent = !picked.length ? '—' : sum ? '$' + sum + (from || quoted ? '+' : '') : quoted ? 'Quoted' : 'Free';
       fineEl.textContent = quoted && sum ? 'Plus whatever I quote for the rest. I’ll write back with the real number before I start.' : 'A rough idea from the price list. I’ll write back with the real number before I start.';
 
@@ -1715,7 +1774,7 @@
       var body = 'Hi,\n\n' +
         (details.value.trim() ? details.value.trim() + '\n\n' : 'Here’s what’s going on:\n\n\n') +
         (picked.length ? 'What I picked on the site:\n' + picked.map(function (p) { return '- ' + p.label + ' (' + p.show + ')'; }).join('\n') + '\n\n' : '') +
-        'I’m in: ' + town + '\n\n' +
+        'I’m in: ' + town + '\n' + (meet ? 'I’d like to drop it off at ' + meet + '. When works for you?\n' : '') + '\n' +
         'Thanks,\n' + (nameIn.value.trim() || '');
       send.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       lastMsg = 'To: ' + EMAIL + '\nSubject: ' + subject + '\n\n' + body;

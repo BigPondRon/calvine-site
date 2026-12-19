@@ -387,6 +387,10 @@
     .total b { font-family: var(--road); font-size: 2rem; font-weight: 900; letter-spacing: -.02em; }
     .ticket .fine { font-size: .9rem; color: var(--pine-muted); }
     .ticket .btn { width: 100%; }
+    .opt-note { font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: .9rem; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .sent-msg { background: rgba(233,185,73,.14); border: 1px solid rgba(233,185,73,.5); border-radius: 10px; padding: 12px 14px; font-size: .98rem; color: var(--pine-ink); }
+    .sent-msg.err { background: rgba(240,140,120,.14); border-color: rgba(240,140,120,.55); }
     .copy { background: none; border: 0; padding: 0; color: var(--pine-muted); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     .copy:hover { color: var(--pine-ink); }
     .copies { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; }
@@ -648,7 +652,7 @@
             <div class="rate"><span class="name">A simple website</span><span class="leader" aria-hidden="true"></span><span class="cost">from $400</span></div>
             <div class="rate"><span class="name">Monthly care for a small business</span><span class="leader" aria-hidden="true"></span><span class="cost">from $99/mo</span></div>
             <div class="rate"><span class="name">Picking an internet provider</span><span class="leader" aria-hidden="true"></span><span class="cost">Free</span></div>
-            <p class="note">I email you a small app, you read me a code, and I'm on your screen. You can watch and close it any time. I'll never call you first asking to connect.</p>
+            <p class="note">I email you a small app, you read me a code, and I'm on your screen. You can watch and close it any time. I'll never call you first asking to connect. <a href="/remote/">How a screen share works</a></p>
           </div>
 
           <div class="col reveal">
@@ -804,12 +808,12 @@
       <div class="wrap">
         <div class="head reveal">
           <h2>Tell me what's going on.</h2>
-          <p>Check what fits and I'll write the email for you, with a rough price. It opens in your email app, ready to send.</p>
+          <p>Check what fits and you'll see a rough price. Send it straight to me from here, or open it in your email app.</p>
         </div>
 
         <div class="composer">
           <form class="form reveal" id="composer" novalidate>
-            <p class="planned" id="planned" tabindex="-1" hidden><strong>Your internet plan is filled in.</strong> The jobs are ticked and the plan is in the message box. Add your address there, then press “Open in my email.”</p>
+            <p class="planned" id="planned" tabindex="-1" hidden><strong>Your internet plan is filled in.</strong> The jobs are ticked and the plan is in the message box. Add your email and street address, then press “Send it to me.”</p>
             <fieldset>
               <legend>What do you need?</legend>
               <p class="hint">Pick as many as fit.</p>
@@ -849,6 +853,18 @@
               </div>
             </div>
 
+            <div class="row2">
+              <div>
+                <label class="flabel" for="email">Your email</label>
+                <input type="email" id="email" autocomplete="email" placeholder="So I can write back" maxlength="254">
+              </div>
+              <div>
+                <label class="flabel" for="phone">Phone <span class="opt-note">(optional)</span></label>
+                <input type="tel" id="phone" autocomplete="tel" placeholder="If a call or text is easier" maxlength="40">
+              </div>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+
             <div id="handoffBox" hidden>
               <label class="flabel" for="handoff">How should it get to me? Drop-off is free.</label>
               <select id="handoff">
@@ -874,10 +890,12 @@
             <div class="ticket-bot">
               <div class="total"><span>Starts around</span><b id="total">—</b></div>
               <p class="fine" id="fine">A rough idea from the price list. I'll write back with the real number before I start.</p>
-              <a class="btn btn-gold" id="send" href="mailto:service@calvine.net">
+              <button class="btn btn-gold" id="sendDesk" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-                Open in my email
-              </a>
+                Send it to me
+              </button>
+              <p class="sent-msg" id="deskMsg" role="status" tabindex="-1" hidden></p>
+              <a class="btn btn-line" id="send" href="mailto:service@calvine.net">Open in my email instead</a>
               <div class="copies">
                 <button class="copy" type="button" id="copyMsg">Copy the message</button>
                 <button class="copy" type="button" id="copy">Copy service@calvine.net</button>
@@ -1782,6 +1800,40 @@
     }
     form.addEventListener('input', update);
     form.addEventListener('change', update);
+
+    // "Send it to me" puts the request straight into the shop's desk as a ticket.
+    var DESK = { url: 'https://ebyareqkyoduvjztsewj.supabase.co', key: 'sb_publishable_X9OpJjPo6buUWfdDBCUdkQ_6MsFnzyZ' };
+    var sendDesk = document.getElementById('sendDesk'), deskMsg = document.getElementById('deskMsg');
+    var emailIn = document.getElementById('email'), phoneIn = document.getElementById('phone');
+    function deskSay(text, err) { deskMsg.textContent = text; deskMsg.className = 'sent-msg' + (err ? ' err' : ''); deskMsg.hidden = false; deskMsg.focus(); }
+    sendDesk.addEventListener('click', function () {
+      var picked = Array.prototype.map.call(form.querySelectorAll('.chips input:checked'), function (i) { return byId[i.value]; });
+      var tv = townSel.value.split('|');
+      if (!nameIn.value.trim()) { deskSay('Add your name first, so I know who’s writing.', true); nameIn.focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailIn.value.trim())) { deskSay('Add your email so I can write back. Or use “Open in my email instead.”', true); emailIn.focus(); return; }
+      if (!picked.length && !details.value.trim()) { deskSay('Pick what you need, or tell me what’s going on.', true); return; }
+      var visits = picked.filter(function (p) { return p.g === 'visit'; });
+      var drop = !handoffBox.hidden && handoff.value !== 'visit';
+      var payload = {
+        name: nameIn.value.trim(), email: emailIn.value.trim(), phone: phoneIn.value.trim(), town: tv[1],
+        details: details.value.trim(), website: document.getElementById('website').value,
+        picks: picked.map(function (p) { return { label: p.label, show: p.show }; }),
+        where: drop ? 'dropoff' : visits.length ? 'onsite' : picked.length ? 'remote' : 'unsure',
+        handoff: drop ? MEET[handoff.value] : ''
+      };
+      sendDesk.disabled = true;
+      fetch(DESK.url + '/rest/v1/rpc/submit_request', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: DESK.key }, body: JSON.stringify({ p: payload }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Something went wrong.'); return j; }); })
+        .then(function (j) {
+          deskSay('Got it, thanks! Your request is in' + (j.ticket ? ' (number ' + j.ticket + ')' : '') + '. I’ll write back to ' + payload.email + ' within a few days.');
+          // A heads-up email to the shop, only from the live site.
+          if (location.hostname === 'calvine.net' || location.hostname === 'www.calvine.net') {
+            try { fetch('https://formsubmit.co/ajax/service@calvine.net', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'New request #' + j.ticket + ' from the website', _template: 'table', _captcha: 'false', ticket: j.ticket, name: payload.name, wants: payload.picks.map(function (p) { return p.label; }).join(', '), note: 'Open the desk: https://calvine.net/desk/' }) }); } catch (e) {}
+          }
+        })
+        .catch(function (e) { deskSay((e.message || 'Something went wrong.') + ' You can use “Open in my email instead.”', true); })
+        .then(function () { sendDesk.disabled = false; });
+    });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     update();
 

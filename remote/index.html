@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Screen Share Help · Calvine Computers</title>
+  <meta name="description" content="How a Calvine Computers screen share works, step by step, in plain English. You stay in control the whole time.">
+  <meta name="theme-color" content="#10201c">
+  <link rel="canonical" href="https://calvine.net/remote/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:title" content="Screen share help · Calvine Computers">
+  <meta property="og:description" content="How a screen share works, step by step. You stay in control the whole time.">
+  <meta property="og:image" content="https://calvine.net/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nanum+Pen+Script&family=Overpass+Mono:wght@500;700&family=Overpass:wght@700;900&display=swap">
+  <style>
+    :root {
+      --snow: #eef2ef; --card: #f9fbf9; --ink: #14201c; --muted: #4b5a55; --line: #d3dcd7;
+      --pine: #10201c; --pine-ink: #edf2ee; --pine-muted: #b9c8c1; --sign: #0d5c3f; --sign-ink: #fff;
+      --gold: #e9b949; --gold-ink: #241a00; --link: #0d5c3f; --red: #a3361f; --amber: #fdf3d8;
+      --road: "Overpass", "Segoe UI", system-ui, sans-serif;
+      --sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+      --mono: "Overpass Mono", ui-monospace, Consolas, monospace;
+      --hand: "Nanum Pen Script", "Segoe Print", cursive;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --snow: #0e1513; --card: #151f1c; --ink: #e5ece8; --muted: #a8b7b0; --line: #2a3833; --pine: #0a1210; --sign: #0f6646; --link: #8fd6b0; --red: #f0a08c; --amber: #3a3014; color-scheme: dark; }
+    }
+    :root[data-theme="dark"] { --snow: #0e1513; --card: #151f1c; --ink: #e5ece8; --muted: #a8b7b0; --line: #2a3833; --pine: #0a1210; --sign: #0f6646; --link: #8fd6b0; --red: #f0a08c; --amber: #3a3014; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--snow); color: var(--ink); font-family: var(--sans); font-size: 1.125rem; line-height: 1.6; }
+    a { color: var(--link); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { font-family: var(--road); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(760px, 100% - 32px); margin-inline: auto; }
+    .top { background: var(--pine); color: var(--pine-ink); padding-top: env(safe-area-inset-top); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+    .logo { color: var(--pine-ink); text-decoration: none; font-family: var(--road); font-weight: 900; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+    .top a.back { color: var(--pine-muted); font-size: .95rem; }
+    .intro { background: var(--pine); color: var(--pine-ink); padding-block: 18px 44px; }
+    .intro .wrap { display: grid; gap: 14px; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3rem); }
+    .intro p { color: var(--pine-muted); font-size: 1.15rem; max-width: 36rem; }
+    .scrawl { font-family: var(--hand); font-size: 1.8rem; color: var(--gold); line-height: 1; }
+    main { padding-bottom: 56px; }
+    .safe { background: var(--card); border: 2px solid var(--gold); border-radius: 14px; padding: 18px 20px; margin-top: -24px; position: relative; display: grid; gap: 6px; }
+    .safe h2 { font-size: 1.25rem; }
+    .steps { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 14px; counter-reset: s; }
+    .steps > li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 18px 74px; position: relative; display: grid; gap: 8px; }
+    .steps > li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--sign); color: var(--sign-ink); font-family: var(--road); font-weight: 900; font-size: 1.3rem; display: grid; place-items: center; }
+    .steps h2 { font-size: 1.3rem; }
+    .steps ul { margin: 0; padding-left: 1.2em; }
+    .mock { font-family: var(--mono); background: var(--snow); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: .95rem; display: grid; gap: 2px; max-width: 320px; }
+    .mock b { font-size: 1.15rem; letter-spacing: .05em; }
+    .tip { color: var(--muted); font-size: 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 8px; border: 2px solid transparent; background: var(--gold); color: var(--gold-ink); font-family: var(--road); font-weight: 900; font-size: 1.05rem; text-decoration: none; cursor: pointer; justify-self: start; }
+    .btn:disabled { opacity: .6; cursor: default; }
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-top: 12px; }
+    summary { font-family: var(--road); font-weight: 700; cursor: pointer; }
+    details > *:not(summary) { margin-top: 10px; }
+    h2.sec { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-top: 48px; }
+    .sec + p { color: var(--muted); margin-top: 8px; }
+    form { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 4vw, 28px); display: grid; gap: 16px; margin-top: 18px; }
+    label.fl { display: block; font-family: var(--road); font-weight: 700; margin-bottom: 6px; }
+    .opt { color: var(--muted); font-family: var(--sans); font-weight: 400; font-size: .9rem; }
+    input[type=text], input[type=email], input[type=tel], textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--snow); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--sign); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } .steps > li { padding-left: 20px; padding-top: 70px; } }
+    .consent { background: var(--snow); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 1rem; display: grid; gap: 8px; }
+    .consent ul { margin: 0; padding-left: 1.2em; }
+    .agree { display: flex; gap: 12px; align-items: flex-start; font-weight: 700; }
+    .agree input { width: 24px; height: 24px; margin-top: 3px; flex: none; accent-color: var(--sign); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .msg { padding: 12px 14px; border-radius: 10px; }
+    .msg.err { background: var(--amber); color: var(--ink); }
+    .done { background: var(--card); border: 2px solid var(--sign); border-radius: 16px; padding: 22px; margin-top: 18px; display: grid; gap: 8px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/"><svg viewBox="-2.8 8 237.6 112" aria-hidden="true" style="width:46px;height:24px"><path d="M87.3 112 L157.04 16 L226.79 112 Z" fill="#3f8a64" stroke="#3f8a64" stroke-width="10" stroke-linejoin="round"/><path d="M5.19 112 L58.95 38 L112.7 112 Z" fill="#79c49c" stroke="#79c49c" stroke-width="10" stroke-linejoin="round"/><path d="M100 78 L95.00 71.12 A8.5 8.5 0 0 1 105.00 71.12 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M92.06 67.08 L88.54 62.22 A19.5 19.5 0 0 1 111.46 62.22 L107.94 67.08 A13.5 13.5 0 0 0 92.06 67.08 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M85.60 58.18 L82.07 53.32 A30.5 30.5 0 0 1 117.93 53.32 L114.40 58.18 A24.5 24.5 0 0 0 85.60 58.18 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/><path d="M79.13 49.28 L75.61 44.43 A41.5 41.5 0 0 1 124.39 44.43 L120.87 49.28 A35.5 35.5 0 0 0 79.13 49.28 Z" fill="#e9b949" stroke="#e9b949" stroke-width="1.4" stroke-linejoin="round"/></svg>Calvine Computers</a>
+      <a class="back" href="/">Back to the site</a>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <span class="scrawl" aria-hidden="true">you're in charge</span>
+      <h1>How a screen share works.</h1>
+      <p>I fix your computer from my desk while you watch. You install a free app called RustDesk, read me two codes, and I can see your screen. You can stop it any time. No trip fee.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="safe" role="note">
+      <h2>First, a safety rule</h2>
+      <p><strong>I will never call, text, or email you out of the blue asking to get on your computer.</strong> A screen share only happens when you asked for it and we set a time. If anyone calls saying they're me, Microsoft, Amazon, or your bank and wants to connect, hang up.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h2>Ask me for help</h2>
+        <p>Fill out the form at the bottom of this page, or email <a href="mailto:service@calvine.net">service@calvine.net</a>. I'll write back to set a time and tell you the price before I start.</p>
+      </li>
+      <li>
+        <h2>Get RustDesk</h2>
+        <p>Go to <a href="https://rustdesk.com/" rel="noopener noreferrer" target="_blank">rustdesk.com</a> and press <strong>Download</strong>. It's free.</p>
+        <ul>
+          <li><strong>Windows:</strong> pick the file that ends in <span style="font-family:var(--mono)">x86_64.exe</span>. Most computers use that one.</li>
+          <li><strong>Mac:</strong> pick the <span style="font-family:var(--mono)">.dmg</span> file. Open it and drag RustDesk into Applications.</li>
+        </ul>
+        <p class="tip">Only download it from rustdesk.com. If a site asks you to pay for it, close it.</p>
+      </li>
+      <li>
+        <h2>Open it and find your two codes</h2>
+        <p>On Windows you don't have to install it, just open it. If Windows asks whether to let it run, click <strong>Yes</strong>. On the left side you'll see:</p>
+        <div class="mock" aria-label="Example of the RustDesk window"><span>ID</span><b>123 456 789</b><span>One-time password</span><b>ab3x9k</b></div>
+        <p class="tip">The password changes every time you open RustDesk, so an old one can't be used again.</p>
+      </li>
+      <li>
+        <h2>Read me the codes, only when we're talking</h2>
+        <p>At the time we set, I'll call or text from my number. Read me the ID and the password. Don't send them to anyone else, ever.</p>
+      </li>
+      <li>
+        <h2>Watch me work</h2>
+        <p>You'll see my mouse move on your screen. A small RustDesk box shows that I'm connected. If a box asks you to <strong>Accept</strong>, click it. I'll tell you what I'm doing as I go.</p>
+        <p class="tip">On a Mac, the first time, it asks for permission to share the screen and allow control. Open System Settings, then Privacy &amp; Security, and turn RustDesk on under <strong>Screen Recording</strong> and <strong>Accessibility</strong>. I'll talk you through it.</p>
+      </li>
+      <li>
+        <h2>Stop it any time</h2>
+        <p>Click <strong>Disconnect</strong> in the small RustDesk box, or just close RustDesk. Turning the computer off works too. I'm off your screen right away.</p>
+      </li>
+      <li>
+        <h2>When we're done</h2>
+        <p>I disconnect and have you close RustDesk. You can keep it for next time (it can't connect without a new password from you), or remove it:</p>
+        <ul>
+          <li><strong>Windows:</strong> Start, then Settings, then Apps. Find RustDesk and click Uninstall. If you never installed it, just delete the file from Downloads.</li>
+          <li><strong>Mac:</strong> drag RustDesk from Applications to the Trash.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <details>
+      <summary>Can you see my files and passwords?</summary>
+      <p>I can see what's on your screen while we're connected, the same as if I were sitting next to you. I only open what I need for the fix, and I don't copy your files unless you ask me to (like a backup). If you want, close anything private before we start. I never ask for your bank or email passwords.</p>
+    </details>
+    <details>
+      <summary>Is the connection private?</summary>
+      <p>Yes. RustDesk encrypts the connection from end to end. Once you close it, nobody can connect without a new password from you.</p>
+    </details>
+    <details>
+      <summary>What does it cost?</summary>
+      <p>$35 for the first 30 minutes, then $60 an hour. A virus or slow-computer cleanup is $99. You get the price before I start, and there's no trip fee.</p>
+    </details>
+    <details>
+      <summary>What if I'm not good with computers?</summary>
+      <p>That's fine, most people aren't. I'll stay on the phone and walk you through every click. If it doesn't work, we'll set up a drop-off or a visit instead.</p>
+    </details>
+
+    <h2 class="sec" id="ask">Ask for a screen share</h2>
+    <p>I'll write back within a few days to set a time. Nothing happens until we talk.</p>
+
+    <form id="remoteForm" novalidate>
+      <div class="row2">
+        <div><label class="fl" for="rName">Your name</label><input type="text" id="rName" autocomplete="name" required maxlength="200"></div>
+        <div><label class="fl" for="rPhone">Phone <span class="opt">(so I can call at the set time)</span></label><input type="tel" id="rPhone" autocomplete="tel" maxlength="40"></div>
+      </div>
+      <div><label class="fl" for="rEmail">Email</label><input type="email" id="rEmail" autocomplete="email" maxlength="254"></div>
+      <div><label class="fl" for="rProblem">What's going on?</label><textarea id="rProblem" maxlength="5000" placeholder="What happened, what the screen says, what kind of computer it is."></textarea></div>
+      <div><label class="fl" for="rWhen">Good times to reach you <span class="opt">(optional)</span></label><input type="text" id="rWhen" maxlength="300" placeholder="Weekday mornings, after 5, Saturdays…"></div>
+      <div><label class="fl" for="rId">RustDesk ID <span class="opt">(optional, the 9 or 10 numbers, not the password)</span></label><input type="text" id="rId" inputmode="numeric" maxlength="20" placeholder="123 456 789"></div>
+      <div class="hp" aria-hidden="true"><label for="rWebsite">Leave this empty</label><input type="text" id="rWebsite" tabindex="-1" autocomplete="off"></div>
+
+      <div class="consent">
+        <strong>Before I connect, you agree that:</strong>
+        <ul>
+          <li>You own this computer or have permission to let me work on it.</li>
+          <li>I'll only connect at a time we set, while you're there, using a password you read me.</li>
+          <li>I'll see your screen while connected and only open what the fix needs. You can stop it at any time.</li>
+          <li>Back up anything important first if you can. I'll tell you before I do anything that could lose files.</li>
+          <li>When we're done, I disconnect and you close or remove RustDesk.</li>
+          <li>I keep a short record of the session (date, time, what I did) for my records.</li>
+        </ul>
+        <label class="agree"><input type="checkbox" id="rConsent"> I agree to a screen share on these terms.</label>
+      </div>
+
+      <p class="msg err" id="rErr" role="alert" hidden></p>
+      <button class="btn" type="submit" id="rSend">Send my request</button>
+      <p class="tip">Rather email? Write to <a href="mailto:service@calvine.net?subject=Screen%20share%20request">service@calvine.net</a>.</p>
+    </form>
+
+    <div class="done" id="rDone" tabindex="-1" hidden>
+      <h2>Got it, thanks.</h2>
+      <p id="rDoneMsg">Your request is in. I'll write back within a few days to set a time.</p>
+      <p class="tip">Until we talk, nobody can connect to your computer. Keep RustDesk closed until then.</p>
+    </div>
+  </main>
+
+  <footer><div class="wrap">Calvine Computers · Lake of the Woods, California · <a href="mailto:service@calvine.net">service@calvine.net</a></div></footer>
+
+  <script src="../desk/config.js"></script>
+  <script>
+  (function () {
+    var f = document.getElementById('remoteForm');
+    var err = document.getElementById('rErr'), btn = document.getElementById('rSend');
+    function v(id) { return document.getElementById(id).value.trim(); }
+    function show(m) { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); err.hidden = true;
+      if (!v('rName')) return show('Please add your name.');
+      if (!v('rEmail') && !v('rPhone')) return show('Please add an email or phone number so I can reach you.');
+      if (v('rEmail') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rEmail'))) return show('That email address looks off.');
+      var id = v('rId').replace(/\D/g, '');
+      if (id && (id.length < 8 || id.length > 12)) return show('The RustDesk ID is 9 or 10 numbers. You can leave it blank.');
+      if (!document.getElementById('rConsent').checked) return show('Please tick the box that says you agree to the screen share.');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var cfg = window.DESK_CONFIG;
+      fetch(cfg.url + '/rest/v1/rpc/submit_remote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: cfg.key },
+        body: JSON.stringify({ p: { name: v('rName'), email: v('rEmail'), phone: v('rPhone'), problem: v('rProblem'), when: v('rWhen'), rustdesk_id: id, consent: true, website: v('rWebsite') } })
+      }).then(function (r) {
+        return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Something went wrong.'); return j; });
+      }).then(function (j) {
+        notify(j.ticket);
+        f.hidden = true;
+        var d = document.getElementById('rDone'); d.hidden = false;
+        if (j.ticket) document.getElementById('rDoneMsg').textContent = 'Your request is in (number ' + j.ticket + '). I\'ll write back within a few days to set a time.';
+        d.focus();
+      }).catch(function (e2) {
+        show((e2.message || 'Something went wrong.') + ' You can also email service@calvine.net.');
+      }).then(function () { btn.disabled = false; btn.textContent = 'Send my request'; });
+    });
+    // A heads-up email to the shop (FormSubmit), only from the live site.
+    function notify(ticket) {
+      if (location.hostname !== 'calvine.net' && location.hostname !== 'www.calvine.net') return;
+      try {
+        fetch('https://formsubmit.co/ajax/service@calvine.net', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: 'New screen-share request #' + ticket, _template: 'table', _captcha: 'false', ticket: ticket, name: v('rName'), note: 'Open the desk to see it: https://calvine.net/desk/' }) });
+      } catch (e) {}
+    }
+  })();
+  </script>
+</body>
+</html>
